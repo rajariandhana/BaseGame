@@ -7,6 +7,7 @@ const doors_scene: String = "res://game.tscn"
 const loading_scene: String = "res://UI/loading/loading.tscn"
 
 const level_0_scene: String ="res://levels/level_0/level_0.tscn"
+const level_1_scene: String ="res://levels/level_1/level_1.tscn"
 
 func _ready() -> void:
 	pass

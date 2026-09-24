@@ -1,0 +1,130 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interactables/sliding_door/sliding_door.gd" id="11_sliding_door"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.55, 0.38, 0.22, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.9, 0.86, 0.74, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
+albedo_color = Color(0.2, 0.15, 0.1, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(1.9, 0.02, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(0.02, 1.88, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(0.03, 1.86, 0.025)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(0.89, 0.03, 0.025)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+size = Vector3(0.89, 1.8, 0.015)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_9"]
+top_radius = 0.025
+bottom_radius = 0.025
+height = 0.027
+radial_segments = 10
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_10"]
+size = Vector3(0.95, 1.86, 0.025)
+
+[node name="ClosetDoor190" type="Node3D"]
+
+[node name="Frame" type="Node3D" parent="."]
+
+[node name="Head" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.89, 0)
+material_override = SubResource("StandardMaterial3D_1")
+mesh = SubResource("BoxMesh_4")
+
+[node name="JambL" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.94, 0.94, 0)
+material_override = SubResource("StandardMaterial3D_1")
+mesh = SubResource("BoxMesh_5")
+
+[node name="JambR" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.94, 0.94, 0)
+material_override = SubResource("StandardMaterial3D_1")
+mesh = SubResource("BoxMesh_5")
+
+[node name="FixedPanel" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.455, 0.01, 0.02)
+
+[node name="StileL" type="MeshInstance3D" parent="FixedPanel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46, 0.93, 0)
+material_override = SubResource("StandardMaterial3D_1")
+mesh = SubResource("BoxMesh_6")
+
+[node name="StileR" type="MeshInstance3D" parent="FixedPanel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, 0.93, 0)
+material_override = SubResource("StandardMaterial3D_1")
+mesh = SubResource("BoxMesh_6")
+
+[node name="RailTop" type="MeshInstance3D" parent="FixedPanel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.845, 0)
+material_override = SubResource("StandardMaterial3D_1")
+mesh = SubResource("BoxMesh_7")
+
+[node name="RailBottom" type="MeshInstance3D" parent="FixedPanel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+material_override = SubResource("StandardMaterial3D_1")
+mesh = SubResource("BoxMesh_7")
+
+[node name="Paper" type="MeshInstance3D" parent="FixedPanel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93, 0)
+material_override = SubResource("StandardMaterial3D_2")
+mesh = SubResource("BoxMesh_8")
+
+[node name="Pull" type="MeshInstance3D" parent="FixedPanel"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.395, 0.9, 0)
+material_override = SubResource("StandardMaterial3D_3")
+mesh = SubResource("CylinderMesh_9")
+
+[node name="Shape" type="CollisionShape3D" parent="FixedPanel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93, 0)
+shape = SubResource("BoxShape3D_10")
+
+[node name="SlidingPanel" type="AnimatableBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.455, 0.01, -0.02)
+script = ExtResource("11_sliding_door")
+display_name = "Closet"
+slide_distance = 0.91
+
+[node name="StileL" type="MeshInstance3D" parent="SlidingPanel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46, 0.93, 0)
+material_override = SubResource("StandardMaterial3D_1")
+mesh = SubResource("BoxMesh_6")
+
+[node name="StileR" type="MeshInstance3D" parent="SlidingPanel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, 0.93, 0)
+material_override = SubResource("StandardMaterial3D_1")
+mesh = SubResource("BoxMesh_6")
+
+[node name="RailTop" type="MeshInstance3D" parent="SlidingPanel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.845, 0)
+material_override = SubResource("StandardMaterial3D_1")
+mesh = SubResource("BoxMesh_7")
+
+[node name="RailBottom" type="MeshInstance3D" parent="SlidingPanel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+material_override = SubResource("StandardMaterial3D_1")
+mesh = SubResource("BoxMesh_7")
+
+[node name="Paper" type="MeshInstance3D" parent="SlidingPanel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93, 0)
+material_override = SubResource("StandardMaterial3D_2")
+mesh = SubResource("BoxMesh_8")
+
+[node name="Pull" type="MeshInstance3D" parent="SlidingPanel"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.395, 0.9, 0)
+material_override = SubResource("StandardMaterial3D_3")
+mesh = SubResource("CylinderMesh_9")

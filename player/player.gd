@@ -19,8 +19,29 @@ const RAY_LENGTH: float = 1000.0
 @onready var dialogue_panel: CanvasLayer = $DialoguePanel
 @onready var menu: CanvasLayer = $Menu
 
+# Mouse look smoothing: higher = snappier, 0 = raw input
+@export_range(0.0, 60.0) var look_smoothing: float = 30.0
+
+const PITCH_LIMIT: float = deg_to_rad(60.0)
+
+# The camera is placed every rendered frame (not every physics tick) at the body's
+# interpolated position, so movement and mouse look stay smooth at any refresh rate.
+var camera_offset: Vector3
+var target_yaw: float
+var target_pitch: float
+var yaw: float
+var pitch: float
+
 func _ready() -> void:
 	#return
+	camera_offset = camera_3d.position
+	target_yaw = rotation.y
+	target_pitch = camera_3d.rotation.x
+	yaw = target_yaw
+	pitch = target_pitch
+	camera_3d.top_level = true
+	camera_3d.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	update_camera()
 	GameManager.set_player(self)
 	if not inventory.request_drop_equipped.is_connected(drop_item_to_world):
 		inventory.request_drop_equipped.connect(drop_item_to_world)
@@ -29,6 +50,25 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	state_machine.process_input(event)
+
+func _process(delta: float) -> void:
+	if look_smoothing > 0.0:
+		var weight: float = 1.0 - exp(-look_smoothing * delta)
+		yaw = lerp_angle(yaw, target_yaw, weight)
+		pitch = lerp(pitch, target_pitch, weight)
+	else:
+		yaw = target_yaw
+		pitch = target_pitch
+	update_camera()
+
+# Mouse deltas in radians
+func add_look(delta_yaw: float, delta_pitch: float) -> void:
+	target_yaw += delta_yaw
+	target_pitch = clamp(target_pitch + delta_pitch, -PITCH_LIMIT, PITCH_LIMIT)
+
+func update_camera() -> void:
+	var origin: Vector3 = get_global_transform_interpolated().origin
+	camera_3d.global_transform = Transform3D(Basis.from_euler(Vector3(pitch, yaw, 0.0)), origin + camera_offset)
 
 func handle_equipped() -> void:
 	var item: Item = get_equipped()
@@ -95,6 +135,7 @@ func drop_item_to_world(item: Item):
 	item.reparent(get_parent())
 	item.global_position = hand.global_position
 	item.rotation_degrees.x = -45
+	item.reset_physics_interpolation()
 	set_item(item, false)
 
 func is_equipped() -> bool:

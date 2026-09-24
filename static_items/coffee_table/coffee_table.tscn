@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://static_items/auto_collision.gd" id="1_auto_collisi"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.52, 0.34, 0.19, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(0.9, 0.03, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(0.8, 0.02, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(0.04, 0.37, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6"]
+albedo_color = Color(0.8, 0.3, 0.25, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(0.21, 0.01, 0.28)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8"]
+albedo_color = Color(0.7, 0.8, 0.85, 0.6)
+transparency = 1
+roughness = 0.1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_9"]
+top_radius = 0.06
+bottom_radius = 0.05
+height = 0.025
+radial_segments = 24
+
+[node name="CoffeeTable" type="StaticBody3D"]
+script = ExtResource("1_auto_collisi")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.385, 0)
+material_override = SubResource("StandardMaterial3D_2")
+mesh = SubResource("BoxMesh_3")
+
+[node name="Shelf" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+material_override = SubResource("StandardMaterial3D_2")
+mesh = SubResource("BoxMesh_4")
+
+[node name="Leg1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.185, -0.22)
+material_override = SubResource("StandardMaterial3D_2")
+mesh = SubResource("BoxMesh_5")
+
+[node name="Leg2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.185, -0.22)
+material_override = SubResource("StandardMaterial3D_2")
+mesh = SubResource("BoxMesh_5")
+
+[node name="Leg3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.185, 0.22)
+material_override = SubResource("StandardMaterial3D_2")
+mesh = SubResource("BoxMesh_5")
+
+[node name="Leg4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.185, 0.22)
+material_override = SubResource("StandardMaterial3D_2")
+mesh = SubResource("BoxMesh_5")
+
+[node name="Magazine" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.97815, 0, 0.20791, 0, 1, 0, -0.20791, 0, 0.97815, -0.2, 0.115, 0.02)
+material_override = SubResource("StandardMaterial3D_6")
+mesh = SubResource("BoxMesh_7")
+
+[node name="Ashtray" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.4125, -0.1)
+material_override = SubResource("StandardMaterial3D_8")
+mesh = SubResource("CylinderMesh_9")

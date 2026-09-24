@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://world/materials/wood_floor.gdshader" id="1_wood"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_wood")
+shader_parameter/color_a = Color(0.6, 0.4, 0.23, 1)
+shader_parameter/color_b = Color(0.45, 0.28, 0.15, 1)
+shader_parameter/tones = 3
+shader_parameter/plank_width = 0.15
+shader_parameter/plank_length = 1.2
+shader_parameter/gap = 0.006
+shader_parameter/seam_color = Color(0.25, 0.15, 0.08, 1)
+shader_parameter/roughness_value = 0.9

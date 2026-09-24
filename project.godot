@@ -36,8 +36,7 @@ gdscript/warnings/inferred_declaration=1
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
-window/stretch/mode="viewport"
-window/stretch/aspect="expand"
+window/size/mode=2
 
 [global_group]
 
@@ -105,6 +104,10 @@ pause_menu={
 "deadzone": 0.2,
 "events": []
 }
+
+[physics]
+
+common/physics_interpolation=true
 
 [rendering]
 

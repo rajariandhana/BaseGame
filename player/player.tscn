@@ -24,8 +24,12 @@
 [ext_resource type="PackedScene" uid="uid://ygi2imxu6i2c" path="res://UI/controls_guide.tscn" id="22_bjvpn"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_sh265"]
+radius = 0.25
+height = 1.7
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4flbx"]
+radius = 0.25
+height = 1.7
 
 [node name="Player" type="CharacterBody3D" unique_id=1975655470]
 collision_layer = 2
@@ -66,7 +70,7 @@ debug_fill = false
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=2111177270]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
 far = 1000.0
 
 [node name="InteractRay" type="RayCast3D" parent="Camera3D" unique_id=1841791481 node_paths=PackedStringArray("player", "moveable_state", "talking_state")]

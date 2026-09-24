@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://static_items/auto_collision.gd" id="1_auto_collisi"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.45, 0.47, 0.28, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
+albedo_color = Color(0.5, 0.52, 0.31, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4"]
+albedo_color = Color(0.3, 0.19, 0.1, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(1.4, 0.25, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(1.4, 0.5, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(0.12, 0.28, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+size = Vector3(0.57, 0.14, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+size = Vector3(0.56, 0.36, 0.12)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_10"]
+top_radius = 0.02
+bottom_radius = 0.015
+height = 0.05
+radial_segments = 8
+
+[node name="Sofa" type="StaticBody3D"]
+script = ExtResource("1_auto_collisi")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, 0)
+material_override = SubResource("StandardMaterial3D_2")
+mesh = SubResource("BoxMesh_5")
+
+[node name="Back" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, -0.31)
+material_override = SubResource("StandardMaterial3D_2")
+mesh = SubResource("BoxMesh_6")
+
+[node name="ArmLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.64, 0.44, 0)
+material_override = SubResource("StandardMaterial3D_2")
+mesh = SubResource("BoxMesh_7")
+
+[node name="ArmRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.44, 0)
+material_override = SubResource("StandardMaterial3D_2")
+mesh = SubResource("BoxMesh_7")
+
+[node name="SeatCushion1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29, 0.37, 0.09)
+material_override = SubResource("StandardMaterial3D_3")
+mesh = SubResource("BoxMesh_8")
+
+[node name="BackCushion1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.99027, 0.13917, 0, -0.13917, 0.99027, -0.29, 0.62, -0.17)
+material_override = SubResource("StandardMaterial3D_3")
+mesh = SubResource("BoxMesh_9")
+
+[node name="SeatCushion2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29, 0.37, 0.09)
+material_override = SubResource("StandardMaterial3D_3")
+mesh = SubResource("BoxMesh_8")
+
+[node name="BackCushion2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.99027, 0.13917, 0, -0.13917, 0.99027, 0.29, 0.62, -0.17)
+material_override = SubResource("StandardMaterial3D_3")
+mesh = SubResource("BoxMesh_9")
+
+[node name="Leg1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 0.025, -0.32)
+material_override = SubResource("StandardMaterial3D_4")
+mesh = SubResource("CylinderMesh_10")
+
+[node name="Leg2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 0.025, -0.32)
+material_override = SubResource("StandardMaterial3D_4")
+mesh = SubResource("CylinderMesh_10")
+
+[node name="Leg3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 0.025, 0.32)
+material_override = SubResource("StandardMaterial3D_4")
+mesh = SubResource("CylinderMesh_10")
+
+[node name="Leg4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 0.025, 0.32)
+material_override = SubResource("StandardMaterial3D_4")
+mesh = SubResource("CylinderMesh_10")

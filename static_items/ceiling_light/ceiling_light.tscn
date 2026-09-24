@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://static_items/ceiling_light/ceiling_light.gd" id="1_ceiling_ligh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.95, 0.95, 0.93, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.03
+radial_segments = 24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4"]
+albedo_color = Color(0.97, 0.97, 0.95, 1)
+roughness = 0.4
+emission_enabled = false
+emission = Color(1, 0.97, 0.9, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
+top_radius = 0.2
+bottom_radius = 0.24
+height = 0.08
+radial_segments = 32
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6"]
+albedo_color = Color(0.75, 0.6, 0.35, 1)
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7"]
+top_radius = 0.25
+bottom_radius = 0.25
+height = 0.012
+radial_segments = 32
+
+[node name="CeilingLight" type="Node3D"]
+script = ExtResource("1_ceiling_ligh")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.015, 0)
+material_override = SubResource("StandardMaterial3D_2")
+mesh = SubResource("CylinderMesh_3")
+
+[node name="Shade" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07, 0)
+material_override = SubResource("StandardMaterial3D_4")
+mesh = SubResource("CylinderMesh_5")
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0)
+material_override = SubResource("StandardMaterial3D_6")
+mesh = SubResource("CylinderMesh_7")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+shadow_enabled = true
+omni_range = 4.0

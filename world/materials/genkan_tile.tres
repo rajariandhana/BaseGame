@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://world/materials/tile.gdshader" id="1_tile"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_tile")
+shader_parameter/tile_color = Color(0.32, 0.31, 0.3, 1)
+shader_parameter/tile_color_alt = Color(0.26, 0.25, 0.24, 1)
+shader_parameter/grout_color = Color(0.17, 0.17, 0.16, 1)
+shader_parameter/tile_size = 0.3
+shader_parameter/grout_width = 0.01
+shader_parameter/alt_ratio = 0.4
+shader_parameter/roughness_value = 0.9
