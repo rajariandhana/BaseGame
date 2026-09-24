@@ -9,5 +9,16 @@ func get_player() -> Player:
 	return player
 
 func change_scene(scene: String) -> void:
-	# print("change_scene", scene)
-	get_tree().change_scene_to_file(scene)
+	get_tree().change_scene_to_file(Scenes.loading_scene)
+
+	ResourceLoader.load_threaded_request(scene)
+
+	await get_tree().create_timer(0.5).timeout
+
+	while ResourceLoader.load_threaded_get_status(scene) != ResourceLoader.THREAD_LOAD_LOADED:
+		await get_tree().process_frame
+
+	var packed_scene: PackedScene = ResourceLoader.load_threaded_get(scene) as PackedScene
+
+	get_tree().change_scene_to_packed(packed_scene)
+	

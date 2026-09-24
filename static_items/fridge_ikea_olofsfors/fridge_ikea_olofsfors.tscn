@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b7l2npdwtg2oi"]
+
+[ext_resource type="PackedScene" uid="uid://ds85bgus8b3h2" path="res://static_items/fridge_ikea_olofsfors/olofsfors.glb" id="1_q7c14"]
+
+[node name="fridge_ikea_olofsfors" unique_id=1941804228 instance=ExtResource("1_q7c14")]
+
+[node name="10587608-OLOFSFORS001" parent="." index="0" unique_id=722411898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)

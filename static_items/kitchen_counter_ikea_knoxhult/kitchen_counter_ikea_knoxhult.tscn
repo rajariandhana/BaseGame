@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://kem2q0t0gmxb"]
+
+[ext_resource type="PackedScene" uid="uid://ca7u37swjbhun" path="res://static_items/kitchen_counter_ikea_knoxhult/knoxhult.glb" id="1_i10i1"]
+
+[node name="kitchen_counter_ikea_knoxhult" unique_id=1631670900 instance=ExtResource("1_i10i1")]
+
+[node name="1" parent="." index="0" unique_id=1950322412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)

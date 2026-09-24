@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://ckhk2rxvl3c71"]
+
+[ext_resource type="Theme" uid="uid://soqhoeqybnli" path="res://UI/main_menu/menu_theme.tres" id="1_1e4xx"]
+
+[node name="Loading" type="CanvasLayer" unique_id=974869672]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=144083062]
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.2627451, 0.35686275, 0.4509804, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1236304922]
+offset_right = 1920.0
+offset_bottom = 1080.0
+theme = ExtResource("1_1e4xx")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=2013601103]
+layout_mode = 2
+theme = ExtResource("1_1e4xx")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1326307890]
+layout_mode = 2
+theme = ExtResource("1_1e4xx")
+theme_override_font_sizes/font_size = 48
+text = "Loading..."

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bp81bx7a1dqa"]
+
+[ext_resource type="PackedScene" uid="uid://cnpobt0s8ggeo" path="res://static_items/chair_ikea_langfjall/langfjall.glb" id="1_87w5n"]
+[ext_resource type="Texture2D" uid="uid://udiu3xy1ngea" path="res://static_items/chair_ikea_langfjall/langfjall_Basecolor_OPAQUE.webp" id="2_lu14q"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pg0d3"]
+albedo_texture = ExtResource("2_lu14q")
+
+[node name="chair_ikea_langfjall" unique_id=791129818 instance=ExtResource("1_87w5n")]
+
+[node name="ProcessedMeshNode" parent="." index="0" unique_id=1425565489]
+material_override = SubResource("StandardMaterial3D_pg0d3")

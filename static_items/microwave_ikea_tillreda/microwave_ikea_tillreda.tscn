@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dvc0l7cqe4ip2"]
+
+[ext_resource type="PackedScene" uid="uid://caykghpkbovmp" path="res://static_items/microwave_ikea_tillreda/tillreda.glb" id="1_yye7q"]
+
+[node name="microwave_ikea_tillreda" unique_id=562153528 instance=ExtResource("1_yye7q")]
+
+[node name="40493420-TILLREDA001" parent="." index="0" unique_id=1475004057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://7ugush7fenbn"]
+[gd_scene format=3 uid="uid://7ugush7fenbn"]
 
 [ext_resource type="Script" uid="uid://cvqs3a187c6kj" path="res://world/collision_follow_mesh.gd" id="1_n8ve8"]
 
@@ -6,11 +6,12 @@
 albedo_color = Color(0.529412, 0.807843, 0.921569, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_6k1y5"]
+size = Vector3(4, 4, 0.2)
 
-[node name="Wall" type="StaticBody3D"]
+[node name="Wall" type="StaticBody3D" unique_id=274811246]
 script = ExtResource("1_n8ve8")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 0.2, 0, 2, 0)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1235925598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 material_override = SubResource("StandardMaterial3D_n8ve8")
 mesh = SubResource("BoxMesh_6k1y5")

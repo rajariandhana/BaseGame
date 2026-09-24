@@ -1,5 +1,8 @@
 extends CanvasLayer
 
+func _ready() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE);
+
 func _on_button_room_0_pressed() -> void:
 	GameManager.change_scene(Scenes.room_0_scene)
 
