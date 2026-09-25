@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c8jbx6ishut6j"]
+
+[ext_resource type="Shader" uid="uid://cwe55ffbrtulu" path="res://world/materials/highlight.gdshader" id="1_highlight"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_highlight")
+shader_parameter/highlight_color = Color(1, 0.85, 0.45, 1)
+shader_parameter/strength = 0.18
+shader_parameter/rim_strength = 0.45
+shader_parameter/rim_power = 2.0
+shader_parameter/pulse_speed = 3.0

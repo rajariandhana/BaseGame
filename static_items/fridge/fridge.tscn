@@ -186,34 +186,34 @@ material_override = SubResource("StandardMaterial3D_22")
 mesh = SubResource("BoxMesh_23")
 
 [node name="FreezerDoor" type="AnimatableBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.22, 0.295)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.22, 0.345)
 script = ExtResource("25_swing_door")
-open_angle_deg = 110
+open_angle_deg = 85
 display_name = "Freezer"
 
 [node name="Leaf" type="MeshInstance3D" parent="FreezerDoor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.24, 0.025)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.24, -0.025)
 material_override = SubResource("StandardMaterial3D_2")
 mesh = SubResource("BoxMesh_26")
 
 [node name="Handle" type="MeshInstance3D" parent="FreezerDoor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.12, 0.0625)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.12, 0.0125)
 material_override = SubResource("StandardMaterial3D_24")
 mesh = SubResource("BoxMesh_27")
 
 [node name="FridgeDoor" type="AnimatableBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.08, 0.295)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.08, 0.345)
 script = ExtResource("25_swing_door")
-open_angle_deg = 110
+open_angle_deg = 85
 display_name = "Fridge"
 
 [node name="Leaf" type="MeshInstance3D" parent="FridgeDoor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.56, 0.025)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.56, -0.025)
 material_override = SubResource("StandardMaterial3D_2")
 mesh = SubResource("BoxMesh_28")
 
 [node name="Handle" type="MeshInstance3D" parent="FridgeDoor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 1, 0.0625)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 1, 0.0125)
 material_override = SubResource("StandardMaterial3D_24")
 mesh = SubResource("BoxMesh_27")
 

@@ -28,10 +28,12 @@ func toggle_open() -> void:
 	var target: Vector3 = closed_position
 	if is_open:
 		target += transform.basis.x.normalized() * slide_distance
+	set_moving(true)
 	var tween: Tween = create_tween()
 	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_property(self, "position", target, duration)
 	await tween.finished
+	set_moving(false)
 	interactions[Inputs.Keys.E] = "Close" if is_open else "Open"
 	is_moving = false

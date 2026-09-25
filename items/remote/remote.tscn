@@ -36,6 +36,7 @@ size = Vector3(0.05, 0.022, 0.17)
 [node name="Remote" type="RigidBody3D"]
 script = ExtResource("1_remote")
 item_ID = "remote"
+display_name = "TV Remote"
 mass = 0.15
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]

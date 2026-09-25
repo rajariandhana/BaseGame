@@ -10,6 +10,10 @@ class_name SwingDoor
 var is_open: bool = false
 var is_moving: bool = false
 var closed_rotation_y: float
+# How far the door is currently swung open, in radians. Tracked here instead of reading
+# rotation.y back, because Godot wraps it to [-180, 180] and the tween would then take
+# the long way round (e.g. 270 degrees) when closing.
+var open_angle: float = 0.0
 
 func _ready_interactable() -> void:
 	closed_rotation_y = rotation.y
@@ -27,13 +31,17 @@ func toggle_open() -> void:
 		return
 	is_moving = true
 	is_open = !is_open
-	var target: float = closed_rotation_y
-	if is_open:
-		target += deg_to_rad(open_angle_deg)
+	var target: float = deg_to_rad(open_angle_deg) if is_open else 0.0
+	set_moving(true)
 	var tween: Tween = create_tween()
 	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tween.tween_property(self, "rotation:y", target, duration)
+	tween.tween_method(set_open_angle, open_angle, target, duration)
 	await tween.finished
+	set_moving(false)
 	interactions[Inputs.Keys.E] = "Close" if is_open else "Open"
 	is_moving = false
+
+func set_open_angle(angle: float) -> void:
+	open_angle = angle
+	rotation.y = closed_rotation_y + angle

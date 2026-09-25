@@ -75,7 +75,7 @@ far = 1000.0
 
 [node name="InteractRay" type="RayCast3D" parent="Camera3D" unique_id=1841791481 node_paths=PackedStringArray("player", "moveable_state", "talking_state")]
 target_position = Vector3(0, 0, -2)
-collision_mask = 7
+collision_mask = 15
 script = ExtResource("7_ebec5")
 player = NodePath("../..")
 moveable_state = NodePath("../../StateMachine/Moveable")

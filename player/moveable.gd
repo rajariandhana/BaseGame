@@ -22,7 +22,7 @@ func enter() -> void:
 
 func exit() -> void:
 	parent.cross_hair.visible = false
-	parent.hover_message.text = ""
+	parent.interact_ray.clear_hover()
 	
 func process_physics(delta: float) -> State:
 
