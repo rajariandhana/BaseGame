@@ -82,7 +82,9 @@ moveable_state = NodePath("../../StateMachine/Moveable")
 talking_state = NodePath("../../StateMachine/Talking")
 
 [node name="Hand" type="Node3D" parent="Camera3D" unique_id=969138398]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.5, -1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, -0.26, -0.5)
+
+[node name="Grip" type="Node3D" parent="Camera3D/Hand"]
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1479426350]
 follow_viewport_enabled = true

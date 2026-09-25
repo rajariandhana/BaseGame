@@ -36,22 +36,25 @@ func size() -> int:
 
 # requires not full but with verbose check, consider remove checker
 func generate_slot_id():
-	if size() >= MAX_SIZE:
+	if items.size() >= MAX_SIZE:
 		return
 	for slot_id: int in range(MAX_SIZE):
 		if items.has(slot_id) == false:
 			return slot_id
 
-func insert(item_data: ItemData) -> void:
-	if size() >= MAX_SIZE:
-		return
+# Returns the new slot's ID, or -1 when the storage is full
+func insert(item_data: ItemData) -> int:
+	if items.size() >= MAX_SIZE:
+		return -1
 	var new_slot_scene: ItemSlot = item_slot_scene.instantiate()
 	var slot_ID = generate_slot_id()
 	items[slot_ID] = new_slot_scene
 	item_slot_container.add_child(new_slot_scene)
 	new_slot_scene.fill(slot_ID, item_data)
 	new_slot_scene.connect_actions(on_equip_storage, on_drop_storage)
+	return slot_ID
 
 func remove(slot_ID: int) -> void:
 	var item_slot: ItemSlot = items[slot_ID]
+	items.erase(slot_ID)
 	item_slot.queue_free()

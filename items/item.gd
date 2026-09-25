@@ -9,9 +9,23 @@ signal request_pickup(item: Node3D)
 # Makes it only set on layer 3
 const ITEM_DEFAULT_COLLISION_LAYER := 1 << (3 - 1)
 
-# Will be filled with whatever rotation has been set
-#var reset_rotation: Vector3
-#@export var equip_rotation: Vector3
+# How the item sits in the player's hand (applied to the hand's Grip node, so the item's
+# own transform and animations stay untouched; scaling here is safe for physics bodies)
+@export_group("Hold")
+@export var hold_position: Vector3 = Vector3.ZERO
+@export var hold_rotation_degrees: Vector3 = Vector3.ZERO
+@export_range(0.05, 4.0, 0.01) var hold_scale: float = 1.0
+
+# Resting orientation when dropped or placed (the player's facing is applied on top)
+@export_group("Drop")
+@export var drop_rotation_degrees: Vector3 = Vector3.ZERO
+# When aiming at a surface within reach, set the item down on it instead of tossing it
+@export var placeable: bool = true
+@export_group("")
+
+func get_hold_transform() -> Transform3D:
+	var hold_basis := Basis.from_euler(hold_rotation_degrees * PI / 180.0).scaled(Vector3.ONE * hold_scale)
+	return Transform3D(hold_basis, hold_position)
 
 var is_equipped: bool = false
 

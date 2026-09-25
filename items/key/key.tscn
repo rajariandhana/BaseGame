@@ -23,6 +23,10 @@ albedo_color = Color(0.588235, 0.294118, 0, 1)
 script = ExtResource("1_wdtj7")
 item_ID = "key"
 display_name = "Door Key"
+hold_position = Vector3(0, -0.02, 0)
+hold_rotation_degrees = Vector3(-75, 0, 0)
+hold_scale = 0.6
+drop_rotation_degrees = Vector3(-90, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(0.1, 0, 0, 0, 0.275, 0, 0, 0, 0.2, 0, 0, 0)

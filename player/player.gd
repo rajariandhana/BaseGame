@@ -12,6 +12,7 @@ const RAY_LENGTH: float = 1000.0
 @onready var cross_hair: Label = $HUD/CrossHair
 
 @onready var hand: Node3D = $Camera3D/Hand
+@onready var grip: Node3D = $Camera3D/Hand/Grip
 
 @onready var state_machine: StateMachine = $StateMachine
 @export var moveable: State
@@ -88,37 +89,78 @@ func handle_equipped() -> void:
 func _physics_process(delta: float) -> void:
 	state_machine.process_physics(delta)
 
+# ---------------------------------------------------------------------------
+# Items: equip / stow / pick up / drop
+#
+# The held item lives under Hand/Grip. The Grip carries the item's hold pose
+# (Item.hold_position/rotation/scale); the item itself keeps an identity transform,
+# so its own animations still work and physics bodies are never scaled.
+
+const DROP_REACH: float = 2.0          # how far away an item can be placed on a surface
+const DROP_FORWARD: float = 0.6        # where an item is tossed when not aiming at anything
+const DROP_TOSS_SPEED: float = 1.5     # forward speed given to a tossed item
+const PLACE_GAP: float = 0.01          # gap left between a placed item and the surface
+
 func equip(item: Item):
 	if is_equipped():
-		inventory.unequip()
-		set_hand(null)
+		stow_equipped()
 	var item_data: ItemData = ItemDB.get_item(item.item_ID)
 	inventory.equip(item_data)
 	set_hand(item)
 
+# Puts the held item into storage (keeping its node), or drops it if storage is full
+func stow_equipped() -> void:
+	var held: Item = get_equipped()
+	if held == null:
+		return
+	var slot_ID: int = inventory.unequip()
+	if slot_ID == -1:
+		drop_equipped(0, null)
+		return
+	grip.remove_child(held)
+	inventory.stow(slot_ID, held)
+
 func set_hand(item: Item):
 	if item == null:
-		var equipped: Item = get_equipped()
-		equipped.queue_free()
+		stow_equipped()
 		return
 	set_item(item, true)
-	item.reparent(hand)
+	grip.transform = item.get_hold_transform()
+	if item.get_parent():
+		item.get_parent().remove_child(item)
+	grip.add_child(item)
 	item.transform = Transform3D.IDENTITY
-	#item.position = Vector3.ZERO
-	#print("set to ", item.equip_rotation)
-	#item.rotation_degrees = item.equip_rotation
+	item.reset_physics_interpolation()
 
-func set_item(item: Node3D, status: bool):
+# Held/stowed items are frozen and have every collision shape and layer disabled
+func set_item(item: Node3D, held: bool):
 	if item is RigidBody3D:
-		item.freeze = status
-	var shape:= item.get_node_or_null("CollisionShape3D")
-	if shape:
-		shape.disabled = status
+		item.freeze = held
+		if held:
+			item.linear_velocity = Vector3.ZERO
+			item.angular_velocity = Vector3.ZERO
+	if item is CollisionObject3D:
+		if held and not item.has_meta("_resting_layers"):
+			item.set_meta("_resting_layers", Vector2i(item.collision_layer, item.collision_mask))
+			item.collision_layer = 0
+			item.collision_mask = 0
+		elif not held and item.has_meta("_resting_layers"):
+			var layers: Vector2i = item.get_meta("_resting_layers")
+			item.collision_layer = layers.x
+			item.collision_mask = layers.y
+			item.remove_meta("_resting_layers")
+	for shape: Node in item.find_children("*", "CollisionShape3D", true, false):
+		shape.disabled = held
 
 func pickup(item: Item):
 	var item_data: ItemData = ItemDB.get_item(item.item_ID)
-	inventory.pickup(item_data)
-	item.queue_free()
+	var slot_ID: int = inventory.pickup(item_data)
+	if slot_ID == -1:
+		return # storage full: leave the item where it is
+	set_item(item, true)
+	if item.get_parent():
+		item.get_parent().remove_child(item)
+	inventory.stow(slot_ID, item)
 
 func drop_equipped(slot_ID: int, item_data: ItemData):
 	var equipped: Item = get_equipped()
@@ -128,38 +170,95 @@ func drop_equipped(slot_ID: int, item_data: ItemData):
 	drop_item_to_world(equipped)
 	inventory.drop_equipped()
 
+# Places the item on the surface being aimed at (within reach), otherwise tosses it
+# gently forward. Either way it lands in its resting orientation, facing the player's way.
 func drop_item_to_world(item: Item):
-	#print("drop_item_to_world")
-	#if !is_equipped():
-		#return
-	item.reparent(get_parent())
-	item.global_position = hand.global_position
-	item.rotation_degrees.x = -45
+	if item.get_parent():
+		item.get_parent().remove_child(item)
+	get_parent().add_child(item)
+
+	var view: Transform3D = camera_3d.global_transform
+	var forward: Vector3 = -view.basis.z
+	var rest := Basis(Vector3.UP, yaw) * Basis.from_euler(item.drop_rotation_degrees * PI / 180.0)
+	var local_bounds: AABB = _item_bounds(item)
+
+	var query := PhysicsRayQueryParameters3D.create(view.origin, view.origin + forward * DROP_REACH)
+	query.exclude = [get_rid()]
+	query.collision_mask = 1 | Item.ITEM_DEFAULT_COLLISION_LAYER
+	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
+
+	var drop_position: Vector3
+	var on_surface := false
+	var placed := false
+	if hit and item.placeable:
+		var normal: Vector3 = hit.normal
+		# push the item out along the surface normal by its extent in that direction
+		drop_position = hit.position + normal * (_extent_along(rest, local_bounds, -normal) + PLACE_GAP)
+		on_surface = true
+		placed = normal.y > 0.7 # resting on a floor/table rather than against a wall
+	else:
+		var distance: float = DROP_FORWARD
+		if hit:
+			distance = min(distance, view.origin.distance_to(hit.position) - 0.2)
+		drop_position = view.origin + forward * max(distance, 0.2)
+
+	item.global_transform = Transform3D(rest, drop_position)
 	item.reset_physics_interpolation()
 	set_item(item, false)
+	var body: Node = item # Item's static type doesn't know it is also a RigidBody3D
+	if body is RigidBody3D:
+		body.angular_velocity = Vector3.ZERO
+		if placed:
+			body.linear_velocity = Vector3.ZERO
+		elif on_surface:
+			body.linear_velocity = velocity # set against a wall: just let it fall
+		else:
+			body.linear_velocity = velocity + forward * DROP_TOSS_SPEED
+
+# Item-space bounds of all of the item's meshes
+func _item_bounds(item: Node3D) -> AABB:
+	var bounds := AABB()
+	var first := true
+	var to_item: Transform3D = item.global_transform.affine_inverse()
+	for mesh_instance: Node in item.find_children("*", "MeshInstance3D", true, false):
+		if mesh_instance.mesh == null:
+			continue
+		var box: AABB = (to_item * mesh_instance.global_transform) * mesh_instance.mesh.get_aabb()
+		bounds = box if first else bounds.merge(box)
+		first = false
+	return bounds
+
+# How far the (rotated) bounds reach from the item's origin in the given direction
+func _extent_along(rest: Basis, bounds: AABB, direction: Vector3) -> float:
+	var extent := 0.0
+	for i in 8:
+		extent = max(extent, (rest * bounds.get_endpoint(i)).dot(direction))
+	return extent
 
 func is_equipped() -> bool:
-	if hand.get_child_count() == 0:
-		return false
-	return true
+	return grip.get_child_count() > 0
 
 # requires hand not empty
 func get_equipped() -> Item:
-	var item := hand.get_child(0)
+	if grip.get_child_count() == 0:
+		return null
+	var item := grip.get_child(0)
 	if item is Item:
 		return item
 	return null
 
 func equip_from_storage(slot_ID: int, item_data: ItemData):
 	#print("equip_from_storage ", item_data.display_name)
-	var item: Item = item_data.scene.instantiate()
-	add_child(item)
+	var item: Item = inventory.take_stowed(slot_ID)
+	if item == null:
+		item = item_data.scene.instantiate()
 	equip(item)
 	inventory.remove_from_storage(slot_ID)
 
 func drop_from_storage(slot_ID: int, item_data: ItemData):
 	#print("drop_from_storage ", item_data.display_name)
-	var item: Item = item_data.scene.instantiate()
-	add_child(item)
+	var item: Item = inventory.take_stowed(slot_ID)
+	if item == null:
+		item = item_data.scene.instantiate()
 	drop_item_to_world(item)
 	inventory.remove_from_storage(slot_ID)

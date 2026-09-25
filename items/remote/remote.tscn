@@ -38,6 +38,7 @@ script = ExtResource("1_remote")
 item_ID = "remote"
 display_name = "TV Remote"
 mass = 0.15
+hold_rotation_degrees = Vector3(15, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 material_override = SubResource("StandardMaterial3D_2")
