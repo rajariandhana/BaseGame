@@ -1,13 +1,18 @@
+@tool
 extends Area3D
 class_name TriggerArea
 
-@onready var handler: Node = $Handler;
+# optional helper node
+@onready var handler: Node = get_node_or_null("Handler")
 
 func _on_body_entered(body: Node3D) -> void:
 	# pass
 	# print("_on_body_entered")
+	if Engine.is_editor_hint():
+		return
 	if body is CharacterBody3D and body is Player:
-		handle(body);
+		# deferred: handlers may change scene, which must not happen inside a physics callback
+		handle.call_deferred(body)
 		# if handler and handler.has_method("handle"):
 				# handler.handle(body);
 
