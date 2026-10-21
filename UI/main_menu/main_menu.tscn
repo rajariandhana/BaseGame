@@ -67,11 +67,11 @@ visible = false
 layout_mode = 2
 text = "Level 0"
 
-[node name="ButtonLevel1" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=1246449442]
+[node name="ButtonApartmentUnit" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=1246449442]
 layout_mode = 2
-text = "Level 1"
+text = "Apartment Unit"
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/ButtonRoom0" to="." method="_on_button_room_0_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/ButtonDoors" to="." method="_on_button_doors_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/ButtonLevel0" to="." method="_on_button_level_0_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/ButtonLevel1" to="." method="_on_button_level_1_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/ButtonApartmentUnit" to="." method="_on_button_apartment_unit_pressed"]
