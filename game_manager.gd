@@ -6,6 +6,11 @@ var solved_modules: Dictionary[String, bool] = {}
 # Off for now: every scene load starts modules unsolved
 const REMEMBER_SOLVED_MODULES: bool = false
 
+# Answers the player gave in dialogue, readable from .dialogue files that start
+# with `using GameManager` (e.g. {{player_name}}). Kept in memory only.
+var player_name: String = ""
+var player_gender: String = ""
+
 func set_player(in_player:Player) -> void:
 	player = in_player
 

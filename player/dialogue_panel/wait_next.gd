@@ -10,5 +10,5 @@ func exit() -> void:
 
 func process_physics(_delta: float) -> State:
 	if Utils.action_pressed([Inputs.Keys.E]):
-		parent.next_printing()
+		parent.advance()
 	return null

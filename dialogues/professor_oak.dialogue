@@ -1,0 +1,13 @@
+using GameManager
+
+~ start
+Professor Oak: Welcome to the world of Pokemon. My name is Professor Oak!
+Professor Oak: Are you a boy or are you a girl?
+- Boy
+	$> player_gender = "Boy"
+- Girl
+	$> player_gender = "Girl"
+Professor Oak: Oh so you are a {{player_gender}}. What is your name? [next=0]
+$> ask_text("player_name")
+Professor Oak: Nice to meet you {{player_name}}!
+=> END

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://4wius08awilc"
+path="res://.godot/imported/professor_oak.dialogue-24d629469d9302460fde5f6755d043b9.tres"
+
+[deps]
+
+source_file="res://dialogues/professor_oak.dialogue"
+dest_files=["res://.godot/imported/professor_oak.dialogue-24d629469d9302460fde5f6755d043b9.tres"]
+
+[params]
+
+defaults=true

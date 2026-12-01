@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dlj2s8rj7m2em"
+path="res://.godot/imported/pocong.dialogue-9ad0592a82a2842b522ad3bdaefdd282.tres"
+
+[deps]
+
+source_file="res://dialogues/pocong.dialogue"
+dest_files=["res://.godot/imported/pocong.dialogue-9ad0592a82a2842b522ad3bdaefdd282.tres"]
+
+[params]
+
+defaults=true

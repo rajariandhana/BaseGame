@@ -8,7 +8,8 @@ func enter() -> void:
 	# print("DP.State.PrintingState")
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
-	parent.dialogue_slot.text = parent.current_line.text
+	# strip_edges: inline tags like [next=0] leave a trailing space behind
+	parent.dialogue_slot.text = parent.current_line.text.strip_edges()
 	if parent.animation_player:
 		ap = parent.animation_player
 		ap.play("talking")

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c366b70khnxef"
+path="res://.godot/imported/pindang.dialogue-971a603c538d77adee1cb00746bf4ce4.tres"
+
+[deps]
+
+source_file="res://dialogues/pindang.dialogue"
+dest_files=["res://.godot/imported/pindang.dialogue-971a603c538d77adee1cb00746bf4ce4.tres"]
+
+[params]
+
+defaults=true

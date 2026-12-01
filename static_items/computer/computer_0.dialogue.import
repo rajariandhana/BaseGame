@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dxhllferyfu44"
+path="res://.godot/imported/computer_0.dialogue-1b5ab59f8ce19c4e8eaa18bbbb00c9ee.tres"
+
+[deps]
+
+source_file="res://static_items/computer/computer_0.dialogue"
+dest_files=["res://.godot/imported/computer_0.dialogue-1b5ab59f8ce19c4e8eaa18bbbb00c9ee.tres"]
+
+[params]
+
+defaults=true

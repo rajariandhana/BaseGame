@@ -1,0 +1,15 @@
+using GameManager
+
+~ start
+Computer: Turning on computer... Loading...
+Computer: Welcome to Level 0
+=> ask_name
+
+~ ask_name
+Computer: May I know who I'm speaking with? [next=0]
+$> ask_text("player_name")
+Computer: Oh so your name is {{player_name}}?
+- Correct
+- No => ask_name
+Computer: By the way I loveee Harry Potter
+=> END
