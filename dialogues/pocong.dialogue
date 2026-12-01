@@ -1,13 +1,13 @@
 ~ start
-Pocong: Hi There, my name is Pocong! Welcome to room 0.
-Pocong: You have to find your way out of this room. You can find some stuff in this room to help your escape. Do you know the controls?
+Pocong: [#happy] Hi There, my name is Pocong! Welcome to room 0.
+Pocong: [#neutral] You have to find your way out of this room. You can find some stuff in this room to help your escape. Do you know the controls?
 - Yes => good_luck
 - No
-	Pocong: Use WASD and mouse to move yourself.
-	Pocong: You can interact with an object by using the keys option shown when approaching, or use left/right mouse click.
+	Pocong: [#surprised] Use WASD and mouse to move yourself.
+	Pocong: [#neutral] You can interact with an object by using the keys option shown when approaching, or use left/right mouse click.
 	Pocong: Use [Tab] to access your inventory.
 	=> good_luck
 
 ~ good_luck
-Pocong: Good Luck
+Pocong: [#happy] Good Luck
 => END

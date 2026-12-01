@@ -81,6 +81,10 @@ func show_line(line: DialogueLine) -> void:
 		end()
 		return
 	name_slot.text = line.character if line.character != "" else current_talkable.display_name
+	# [#happy] etc. on a line changes the speaker's face until another tag does
+	if current_talkable.has_method("set_expression"):
+		for tag: String in line.tags:
+			current_talkable.set_expression(tag)
 	state_machine.change_state(printing_state)
 
 # Called by Printing once the line is shown
@@ -121,6 +125,8 @@ func end() -> void:
 		animation_player.play("RESET")
 	animation_player = null
 
+	if current_talkable and current_talkable.has_method("reset_expression"):
+		current_talkable.reset_expression()
 	current_talkable = null
 	current_line = null
 	state_machine.change_state(idle_state)

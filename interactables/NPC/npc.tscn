@@ -1,139 +1,102 @@
-[gd_scene load_steps=12 format=3 uid="uid://bk8uovpeg3j8h"]
+[gd_scene format=3 uid="uid://bk8uovpeg3j8h"]
 
-[ext_resource type="Script" uid="uid://bpjk0l8gd31wl" path="res://interactables/NPC/npc.gd" id="1_y53of"]
+[ext_resource type="Script" path="res://interactables/NPC/npc.gd" id="1_y53of"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ca8m0"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ca8m0"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_4w7p4"]
+[sub_resource type="SphereMesh" id="SphereMesh_fkqkq"]
+radius = 0.32
+height = 0.64
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y53of"]
-albedo_color = Color(0, 0, 0, 1)
+[sub_resource type="SphereMesh" id="SphereMesh_y53of"]
+radius = 0.3232
+height = 0.6464
 
-[sub_resource type="SphereMesh" id="SphereMesh_ca8m0"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4w7p4"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_fkqkq"]
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_vox10"]
+radius = 0.3
+height = 1.0
 
-[sub_resource type="TorusMesh" id="TorusMesh_y53of"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bqah"]
 
-[sub_resource type="Animation" id="Animation_fkqkq"]
+[sub_resource type="SphereMesh" id="SphereMesh_cq0w1"]
+radius = 0.09
+height = 0.18
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5r7po"]
+
+[sub_resource type="Animation" id="Animation_ca8m0"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Mouth_Close:visible")
+tracks/0/path = NodePath(".:mouth_open")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Mouth_Open:visible")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
 "values": [false]
 }
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Mouth_Open:scale")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0.08, 0.2, 0.2)]
-}
 
-[sub_resource type="Animation" id="Animation_ca8m0"]
-resource_name = "talking"
-length = 1.2
+[sub_resource type="Animation" id="Animation_fkqkq"]
+length = 0.6
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Mouth_Close:visible")
+tracks/0/path = NodePath(".:mouth_open")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.15, 0.3, 0.45),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [false]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Mouth_Open:visible")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(-0.3, 0),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, true]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Mouth_Open:scale")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(5.96046e-08, 0.3, 0.6, 0.9, 1.2),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(0.08, 0.2, 0.2), Vector3(0.12, 0.2, 0.2), Vector3(0.08, 0.2, 0.2), Vector3(0.12, 0.2, 0.2), Vector3(0.08, 0.2, 0.2)]
+"values": [true, false, true, false]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4w7p4"]
 _data = {
-&"RESET": SubResource("Animation_fkqkq"),
-&"talking": SubResource("Animation_ca8m0")
+&"RESET": SubResource("Animation_ca8m0"),
+&"talking": SubResource("Animation_fkqkq")
 }
 
-[node name="NPC" type="StaticBody3D"]
+[node name="NPC" type="StaticBody3D" unique_id=285824383]
 script = ExtResource("1_y53of")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=779950171]
 shape = SubResource("CapsuleShape3D_ca8m0")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="Visual" type="Node3D" parent="." unique_id=2077690136]
+
+[node name="Head" type="MeshInstance3D" parent="Visual" unique_id=154683339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
 material_override = SubResource("StandardMaterial3D_ca8m0")
-mesh = SubResource("CapsuleMesh_4w7p4")
+mesh = SubResource("SphereMesh_fkqkq")
 
-[node name="Eye_1" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -0.2, 0.5, 0.45)
-material_override = SubResource("StandardMaterial3D_y53of")
-mesh = SubResource("SphereMesh_ca8m0")
+[node name="Face" type="MeshInstance3D" parent="Visual" unique_id=1247191464]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.58, 0)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_y53of")
 
-[node name="Eye_2" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0.2, 0.5, 0.45)
-material_override = SubResource("StandardMaterial3D_y53of")
-mesh = SubResource("SphereMesh_ca8m0")
+[node name="Torso" type="MeshInstance3D" parent="Visual" unique_id=1230475501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27, 0)
+material_override = SubResource("StandardMaterial3D_4w7p4")
+mesh = SubResource("CapsuleMesh_vox10")
 
-[node name="Mouth_Close" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.00249905, 0.199938, 0, -0.0999688, 0.00499811, 0, 0, 0, 0.1, 0, 0.35, 0.506518)
-material_override = SubResource("StandardMaterial3D_y53of")
-mesh = SubResource("CapsuleMesh_fkqkq")
+[node name="Hand_L" type="MeshInstance3D" parent="Visual" unique_id=13713604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, -0.3, 0.06)
+material_override = SubResource("StandardMaterial3D_1bqah")
+mesh = SubResource("SphereMesh_cq0w1")
 
-[node name="Mouth_Open" type="MeshInstance3D" parent="."]
-transform = Transform3D(-8.54316e-11, -8.73967e-09, 0.2, -0.0799761, 0.00488644, 1.41718e-14, -0.00195458, -0.19994, -8.74228e-09, 0, 0.35, 0.506518)
-visible = false
-material_override = SubResource("StandardMaterial3D_y53of")
-mesh = SubResource("TorusMesh_y53of")
+[node name="Hand_R" type="MeshInstance3D" parent="Visual" unique_id=1755976696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, -0.3, 0.06)
+material_override = SubResource("StandardMaterial3D_5r7po")
+mesh = SubResource("SphereMesh_cq0w1")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_4w7p4")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1921213504]
+libraries/ = SubResource("AnimationLibrary_4w7p4")
