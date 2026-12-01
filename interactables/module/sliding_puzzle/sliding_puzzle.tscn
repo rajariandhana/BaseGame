@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interactables/module/sliding_puzzle/sliding_puzzle.gd" id="1_module"]
+[ext_resource type="PackedScene" path="res://interactables/module/sliding_puzzle/sliding_puzzle_panel.tscn" id="2_panel"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_base"]
+albedo_color = Color(0.32, 0.2, 0.12, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_base"]
+material = SubResource("StandardMaterial3D_base")
+size = Vector3(0.32, 0.03, 0.36)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tile"]
+albedo_color = Color(0.93, 0.88, 0.76, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_tile"]
+material = SubResource("StandardMaterial3D_tile")
+size = Vector3(0.08, 0.012, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_indicator"]
+size = Vector3(0.04, 0.01, 0.015)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
+size = Vector3(0.32, 0.05, 0.36)
+
+[node name="SlidingPuzzle" type="StaticBody3D"]
+script = ExtResource("1_module")
+panel_scene = ExtResource("2_panel")
+display_name = "Sliding Puzzle"
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+mesh = SubResource("BoxMesh_base")
+
+[node name="Tile1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.036, -0.07)
+mesh = SubResource("BoxMesh_tile")
+
+[node name="Tile2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.036, -0.07)
+mesh = SubResource("BoxMesh_tile")
+
+[node name="Tile3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.036, -0.07)
+mesh = SubResource("BoxMesh_tile")
+
+[node name="Tile4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.036, 0.02)
+mesh = SubResource("BoxMesh_tile")
+
+[node name="Tile5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.036, 0.02)
+mesh = SubResource("BoxMesh_tile")
+
+[node name="Tile6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.036, 0.02)
+mesh = SubResource("BoxMesh_tile")
+
+[node name="Tile7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.036, 0.11)
+mesh = SubResource("BoxMesh_tile")
+
+[node name="Tile8" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.036, 0.11)
+mesh = SubResource("BoxMesh_tile")
+
+[node name="Indicator" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, -0.15)
+mesh = SubResource("BoxMesh_indicator")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+shape = SubResource("BoxShape3D_body")

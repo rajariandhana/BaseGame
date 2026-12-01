@@ -61,6 +61,12 @@ func get_prompt():
 func interact(action: Inputs.Keys, body):
 	print(Utils.input_map_value(action), " on ", name)
 
+# What the player switches to after interacting; the interaction ray maps it to a player State
+enum Focus { NONE, DIALOGUE, MODULE }
+
+func get_focus() -> Focus:
+	return Focus.NONE
+
 # Physics layer 4 is used by moving parts (doors, drawers, panels) while they swing or
 # slide: the player's body doesn't collide with it, but the interaction ray still does.
 const MOVING_COLLISION_LAYER: int = 1 << (4 - 1)

@@ -19,6 +19,7 @@ const RAY_LENGTH: float = 1000.0
 @onready var inventory: Inventory = $Inventory
 @onready var dialogue_panel: CanvasLayer = $DialoguePanel
 @onready var menu: CanvasLayer = $Menu
+@onready var module_host: ModuleHost = $ModuleHost
 
 # Mouse look smoothing: higher = snappier, 0 = raw input
 @export_range(0.0, 60.0) var look_smoothing: float = 30.0

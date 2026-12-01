@@ -14,6 +14,9 @@ func interact(action: Inputs.Keys, body: Node) -> void:
 		Inputs.Keys.E:
 			GameManager.get_player().dialogue_panel.begin(self)
 
+func get_focus() -> Focus:
+	return Focus.DIALOGUE
+
 func reset() -> void:
 	interactions[Inputs.Keys.E] = "Talk"
 

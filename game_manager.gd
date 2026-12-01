@@ -1,6 +1,10 @@
 extends Node
 
 var player: Player
+# Module.module_id -> solved, kept in memory across scene changes (never written to disk)
+var solved_modules: Dictionary[String, bool] = {}
+# Off for now: every scene load starts modules unsolved
+const REMEMBER_SOLVED_MODULES: bool = false
 
 func set_player(in_player:Player) -> void:
 	player = in_player

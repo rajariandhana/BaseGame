@@ -4,6 +4,7 @@ extends RayCast3D
 
 @export var moveable_state: State
 @export var talking_state: State
+@export var module_state: State
 
 var interacting: Interactable = null
 
@@ -31,8 +32,17 @@ func handle_interactable(collider: Interactable) -> State:
   for action: int in collider.interactions.keys():
     if Utils.action_pressed([action]):
       collider.interact(action, owner)
-      if collider is Talkable:
-        return talking_state
+      var focus_state: State = state_for_focus(collider.get_focus())
+      if focus_state:
+        return focus_state
+  return null
+
+func state_for_focus(focus: Interactable.Focus) -> State:
+  match focus:
+    Interactable.Focus.DIALOGUE:
+      return talking_state
+    Interactable.Focus.MODULE:
+      return module_state
   return null
 
 func clear_hover() -> void:

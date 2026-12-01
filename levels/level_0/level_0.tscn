@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://bjlcd0hn1op06" path="res://world/floor/floor.tscn" id="11_ln5xo"]
 [ext_resource type="PackedScene" uid="uid://cmnpct24il7il" path="res://world/trigger_area/trigger_change_scene/trigger_change_scene.tscn" id="12_ya36b"]
 [ext_resource type="Script" uid="uid://ch3cmor05d72l" path="res://levels/level_0/exit_scene.gd" id="13_hlnx3"]
+[ext_resource type="PackedScene" path="res://interactables/module/sliding_puzzle/sliding_puzzle.tscn" id="14_slpzl"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_823pn"]
 albedo_color = Color(0.719814, 0.668477, 0.424855, 1)
@@ -96,6 +97,10 @@ lines = ExtResource("5_ya36b")
 
 [node name="TablePlant" parent="Table" unique_id=1726873977 instance=ExtResource("6_hlnx3")]
 transform = Transform3D(0.878066, 0, -0.478539, 0, 1, 0, 0.478539, 0, 0.878066, -0.403684, 1, 0.0927856)
+
+[node name="SlidingPuzzle" parent="Table" unique_id=919003849 instance=ExtResource("14_slpzl")]
+transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659258, 0.62, 1, 0.12)
+module_id = "level_0_sliding_puzzle"
 
 [node name="Shelf1" type="Node3D" parent="." unique_id=1451228862 node_paths=PackedStringArray("books")]
 transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -2.5, 0, 0)

@@ -22,6 +22,8 @@
 [ext_resource type="Theme" uid="uid://soqhoeqybnli" path="res://UI/main_menu/menu_theme.tres" id="20_x7c3f"]
 [ext_resource type="FontFile" uid="uid://usbqmhhjmds0" path="res://UI/fonts/dogicabold.ttf" id="21_bjvpn"]
 [ext_resource type="PackedScene" uid="uid://ygi2imxu6i2c" path="res://UI/controls_guide.tscn" id="22_bjvpn"]
+[ext_resource type="Script" path="res://player/module_open.gd" id="23_mdopn"]
+[ext_resource type="Script" path="res://player/module_host.gd" id="24_mdhst"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_sh265"]
 radius = 0.25
@@ -61,6 +63,11 @@ script = ExtResource("5_hg6s5")
 moveable_state = NodePath("../Moveable")
 metadata/_custom_type_script = "uid://bnn16jvnv4hpm"
 
+[node name="ModuleOpen" type="Node" parent="StateMachine" node_paths=PackedStringArray("moveable_state")]
+script = ExtResource("23_mdopn")
+moveable_state = NodePath("../Moveable")
+metadata/_custom_type_script = "uid://bnn16jvnv4hpm"
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=699160186]
 mesh = SubResource("CapsuleMesh_sh265")
 
@@ -73,13 +80,14 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
 far = 1000.0
 
-[node name="InteractRay" type="RayCast3D" parent="Camera3D" unique_id=1841791481 node_paths=PackedStringArray("player", "moveable_state", "talking_state")]
+[node name="InteractRay" type="RayCast3D" parent="Camera3D" unique_id=1841791481 node_paths=PackedStringArray("player", "moveable_state", "talking_state", "module_state")]
 target_position = Vector3(0, 0, -2)
 collision_mask = 15
 script = ExtResource("7_ebec5")
 player = NodePath("../..")
 moveable_state = NodePath("../../StateMachine/Moveable")
 talking_state = NodePath("../../StateMachine/Talking")
+module_state = NodePath("../../StateMachine/ModuleOpen")
 
 [node name="Hand" type="Node3D" parent="Camera3D" unique_id=969138398]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, -0.26, -0.5)
@@ -351,6 +359,13 @@ layout_mode = 2
 
 [node name="Storage" parent="Inventory/CenterContainer/MarginContainer/VBoxContainer" unique_id=651411442 instance=ExtResource("2_rkbax")]
 layout_mode = 2
+
+[node name="ModuleHost" type="CanvasLayer" parent="." node_paths=PackedStringArray("moveable")]
+visible = false
+script = ExtResource("24_mdhst")
+moveable = NodePath("../StateMachine/Moveable")
+
+[node name="DarkLayer" parent="ModuleHost" instance=ExtResource("6_8t03j")]
 
 [node name="Menu" type="CanvasLayer" parent="." unique_id=30980371 node_paths=PackedStringArray("moveable_state")]
 script = ExtResource("10_8t03j")
