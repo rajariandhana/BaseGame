@@ -29,7 +29,7 @@ func _setup_panel() -> void:
 		var button := Button.new()
 		button.custom_minimum_size = TILE_SIZE
 		button.focus_mode = Control.FOCUS_NONE
-		button.add_theme_font_size_override("font_size", 48)
+		button.add_theme_font_size_override("font_size", 64)
 		button.pressed.connect(slide.bind(i))
 		grid.add_child(button)
 		buttons.append(button)

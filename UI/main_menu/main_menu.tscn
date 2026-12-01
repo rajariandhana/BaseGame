@@ -2,10 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dj5uy5ohnedkm" path="res://player/dark_layer.tscn" id="1_f40uw"]
 [ext_resource type="Script" uid="uid://q8jyn4j0xq4g" path="res://UI/main_menu/main_menu.gd" id="1_lib8g"]
-[ext_resource type="Theme" uid="uid://soqhoeqybnli" path="res://UI/main_menu/menu_theme.tres" id="2_8ctay"]
-[ext_resource type="FontFile" uid="uid://usbqmhhjmds0" path="res://UI/fonts/dogicabold.ttf" id="3_ev3b6"]
 [ext_resource type="PackedScene" uid="uid://ygi2imxu6i2c" path="res://UI/controls_guide.tscn" id="4_k0a0m"]
-[ext_resource type="FontFile" uid="uid://b3lcwlnhbh64a" path="res://UI/fonts/dogicapixelbold.ttf" id="5_2mudq"]
 
 [node name="MainMenu" type="CanvasLayer" unique_id=1662483392]
 script = ExtResource("1_lib8g")
@@ -18,60 +15,62 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_8ctay")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=463703481]
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=463703481]
 layout_mode = 2
 theme_override_constants/separation = 80
 
-[node name="GameTitle" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1476728412]
+[node name="GameTitle" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1476728412]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_ev3b6")
-theme_override_font_sizes/font_size = 60
+theme_type_variation = &"HeaderLabel"
+theme_override_font_sizes/font_size = 96
 text = "BaseGame"
 horizontal_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1415366876]
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1415366876]
 layout_mode = 2
 theme_override_constants/separation = 200
 
-[node name="ControlsGuide" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=1345831336 instance=ExtResource("4_k0a0m")]
+[node name="ControlsGuide" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1345831336 instance=ExtResource("4_k0a0m")]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=1670633625]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1670633625]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=722840478]
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=722840478]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("5_2mudq")
-theme_override_font_sizes/font_size = 32
+theme_type_variation = &"HeaderLabel"
+theme_override_font_sizes/font_size = 48
 text = "Game Levels"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1991453199]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1991453199]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="ButtonRoom0" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=1624836150]
+[node name="ButtonRoom0" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=1624836150]
 visible = false
 layout_mode = 2
 text = "Room 0"
 
-[node name="ButtonDoors" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=29297290]
+[node name="ButtonDoors" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=29297290]
 visible = false
 layout_mode = 2
 text = "Doors"
 
-[node name="ButtonLevel0" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=3908430]
+[node name="ButtonLevel0" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=3908430]
 visible = false
 layout_mode = 2
 text = "Level 0"
 
-[node name="ButtonApartmentUnit" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=1246449442]
+[node name="ButtonApartmentUnit" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=1246449442]
 layout_mode = 2
 text = "Apartment Unit"
 
-[connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/ButtonRoom0" to="." method="_on_button_room_0_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/ButtonDoors" to="." method="_on_button_doors_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/ButtonLevel0" to="." method="_on_button_level_0_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/ButtonApartmentUnit" to="." method="_on_button_apartment_unit_pressed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/ButtonRoom0" to="." method="_on_button_room_0_pressed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/ButtonDoors" to="." method="_on_button_doors_pressed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/ButtonLevel0" to="." method="_on_button_level_0_pressed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/ButtonApartmentUnit" to="." method="_on_button_apartment_unit_pressed"]

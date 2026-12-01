@@ -17,7 +17,9 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 config/name="BaseGame"
 run/main_scene="uid://dyqg5ud4qvsm6"
 config/features=PackedStringArray("4.6", "GL Compatibility")
+boot_splash/bg_color=Color(0.051, 0.047, 0.043, 1)
 boot_splash/image="uid://inhb26cbbjp7"
+boot_splash/use_filter=false
 config/icon="uid://cs0i1ds8ntby0"
 
 [autoload]
@@ -37,6 +39,12 @@ gdscript/warnings/inferred_declaration=1
 window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/size/mode=2
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[gui]
+
+theme/custom="res://UI/theme/game_theme.tres"
 
 [global_group]
 

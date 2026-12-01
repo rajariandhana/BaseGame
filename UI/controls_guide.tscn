@@ -1,18 +1,15 @@
-[gd_scene load_steps=3 format=3 uid="uid://ygi2imxu6i2c"]
+[gd_scene format=3 uid="uid://ygi2imxu6i2c"]
 
-[ext_resource type="Theme" uid="uid://soqhoeqybnli" path="res://UI/main_menu/menu_theme.tres" id="1_03eog"]
-[ext_resource type="FontFile" uid="uid://b3lcwlnhbh64a" path="res://UI/fonts/dogicapixelbold.ttf" id="2_vp3wo"]
 
 [node name="ControlsGuide" type="VBoxContainer"]
 offset_right = 40.0
 offset_bottom = 40.0
-theme = ExtResource("1_03eog")
 theme_override_constants/separation = 20
 
 [node name="Label" type="Label" parent="."]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_vp3wo")
-theme_override_font_sizes/font_size = 32
+theme_type_variation = &"HeaderLabel"
+theme_override_font_sizes/font_size = 48
 text = "Controls"
 
 [node name="GridContainer" type="GridContainer" parent="."]
