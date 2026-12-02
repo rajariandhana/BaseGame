@@ -2,14 +2,23 @@ using GameManager
 
 ~ start
 Computer: Turning on computer... Loading...
-Computer: Welcome to Level 0
-=> ask_name
+Computer: H....? h.ll.! t.sti.g te.t.ng... 1, 2, 3. Agent, can you hear me? Agent?
+Computer: Oh good, you're finally awake. We thought you were a goner.
+- What happened?
+	=> what_happened
+- Who are you? Who am I?
+	Computer: Did you seriously forget? I'm your mentor and you are the newest field intern at our spy agency.
+	=> what_happened
 
-~ ask_name
-Computer: May I know who I'm speaking with? [next=0]
-$> ask_text("player_name")
-Computer: Oh so your name is {{player_name}}?
-- Correct
-- No => ask_name
-Computer: By the way I loveee Harry Potter
+~ what_happened
+Computer: You've managed to broke into our target's house, entered his study room and somehow fell asleep. You know this is gonna come off your performance report right?
+Computer: Now you must continue your mission! Find the files and get out of this house immediately! Do you remember the controls?
+- Yes, I remember
+	=> good_luck
+- What were they again?
+	Computer: WASD and the mouse to move around. Walk up to things and press the key shown on screen, or use the left/right mouse button. Press Tab to open your inventory.
+	=> good_luck
+
+~ good_luck
+Computer: One more thing. I dug through the owner's records: he's a huge Harry Potter fan. Now go, quickly. Before they come back.
 => END

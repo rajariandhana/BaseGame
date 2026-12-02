@@ -1,24 +1,32 @@
 [gd_scene format=3 uid="uid://5fcjqinr3kt1"]
 
-[ext_resource type="Texture2D" uid="uid://bm4unpabnqbii" path="res://checkboard.png" id="1_54iuv"]
+[ext_resource type="Shader" uid="uid://ro6dgvtsphpi" path="res://world/materials/wood_floor.gdshader" id="1_wood_shader"]
 [ext_resource type="PackedScene" uid="uid://cmepnq7pdcy3o" path="res://player/player.tscn" id="2_ysba5"]
 [ext_resource type="PackedScene" uid="uid://btqomka4ree43" path="res://static_items/table/table.tscn" id="3_bwblw"]
 [ext_resource type="PackedScene" uid="uid://dvg4coog348lp" path="res://static_items/computer/computer.tscn" id="4_ln5xo"]
-[ext_resource type="Resource" path="res://static_items/computer/computer_0.dialogue" id="5_ya36b"]
+[ext_resource type="Resource" uid="uid://dxhllferyfu44" path="res://static_items/computer/computer_0.dialogue" id="5_ya36b"]
 [ext_resource type="PackedScene" uid="uid://bp3qqxkanibae" path="res://static_items/table_plant/table_plant.tscn" id="6_hlnx3"]
 [ext_resource type="PackedScene" uid="uid://b7wes43rvbm6w" path="res://static_items/shelf/shelf.tscn" id="7_tuwnn"]
 [ext_resource type="Script" uid="uid://bm6f10d6lcwh5" path="res://levels/level_0/shelf_1.gd" id="7_ysba5"]
 [ext_resource type="PackedScene" uid="uid://dg18hgq52wnsm" path="res://static_items/book/book.tscn" id="8_r5v0c"]
-[ext_resource type="PackedScene" uid="uid://7ugush7fenbn" path="res://world/wall/wall.tscn" id="10_bwblw"]
-[ext_resource type="PackedScene" uid="uid://bjlcd0hn1op06" path="res://world/floor/floor.tscn" id="11_ln5xo"]
-[ext_resource type="PackedScene" uid="uid://cmnpct24il7il" path="res://world/trigger_area/trigger_change_scene/trigger_change_scene.tscn" id="12_ya36b"]
-[ext_resource type="Script" uid="uid://ch3cmor05d72l" path="res://levels/level_0/exit_scene.gd" id="13_hlnx3"]
+[ext_resource type="PackedScene" path="res://world/wall/room_wall.tscn" id="10_roomwall"]
 [ext_resource type="PackedScene" path="res://interactables/module/sliding_puzzle/sliding_puzzle.tscn" id="14_slpzl"]
+[ext_resource type="PackedScene" path="res://interactables/module/combination_lock/combination_lock.tscn" id="15_lock"]
+[ext_resource type="PackedScene" path="res://interactables/swing_door/interior_door.tscn" id="16_door"]
+[ext_resource type="PackedScene" path="res://world/stairs/stairs.tscn" id="17_stairs"]
+[ext_resource type="PackedScene" path="res://world/cave/cave_room.tscn" id="18_cave"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_823pn"]
-albedo_color = Color(0.719814, 0.668477, 0.424855, 1)
-albedo_texture = ExtResource("1_54iuv")
-uv1_triplanar = true
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wood"]
+render_priority = 0
+shader = ExtResource("1_wood_shader")
+shader_parameter/color_a = Color(0.6, 0.4, 0.23, 1)
+shader_parameter/color_b = Color(0.45, 0.28, 0.15, 1)
+shader_parameter/tones = 3
+shader_parameter/plank_width = 0.4
+shader_parameter/plank_length = 2.4
+shader_parameter/gap = 0.008
+shader_parameter/seam_color = Color(0.25, 0.15, 0.08, 1)
+shader_parameter/roughness_value = 0.9
 
 [sub_resource type="Environment" id="Environment_823pn"]
 background_mode = 1
@@ -29,7 +37,7 @@ tonemap_mode = 2
 fog_enabled = true
 fog_light_color = Color(0.109804, 0.376471, 0.509804, 1)
 fog_density = 0.005
-fog_height = -0.5
+fog_height = -4.6
 fog_height_density = 0.15
 
 [sub_resource type="Animation" id="Animation_ysba5"]
@@ -69,13 +77,27 @@ _data = {
 &"open_shelf": SubResource("Animation_bwblw")
 }
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_casing"]
+albedo_color = Color(0.93, 0.91, 0.86, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_casing_side"]
+material = SubResource("StandardMaterial3D_casing")
+size = Vector3(0.08, 2.08, 0.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_casing_top"]
+material = SubResource("StandardMaterial3D_casing")
+size = Vector3(0.92, 0.08, 0.07)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ceiling"]
+albedo_color = Color(0.86, 0.83, 0.76, 1)
+
 [node name="Level0" type="Node3D" unique_id=893652220]
 
 [node name="Ground0" type="CSGBox3D" parent="." unique_id=1719283967 groups=["ItemZone"]]
-transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 1.5, 0, -0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0.2)
 use_collision = true
-size = Vector3(8, 1, 12.519)
-material = SubResource("StandardMaterial3D_823pn")
+size = Vector3(6.4, 1, 6)
+material = SubResource("ShaderMaterial_wood")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1222301143]
 environment = SubResource("Environment_823pn")
@@ -101,6 +123,10 @@ transform = Transform3D(0.878066, 0, -0.478539, 0, 1, 0, 0.478539, 0, 0.878066, 
 [node name="SlidingPuzzle" parent="Table" unique_id=919003849 instance=ExtResource("14_slpzl")]
 transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659258, 0.62, 1, 0.12)
 module_id = "level_0_sliding_puzzle"
+
+[node name="CombinationLock" parent="Table" unique_id=1722189919 instance=ExtResource("15_lock")]
+transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, -0.8, 1, 0.15)
+module_id = "level_0_combination_lock"
 
 [node name="Shelf1" type="Node3D" parent="." unique_id=1451228862 node_paths=PackedStringArray("books")]
 transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -2.5, 0, 0)
@@ -151,27 +177,97 @@ display_name = "One Piece Volume 67"
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Shelf1" unique_id=1433719749]
 libraries/ = SubResource("AnimationLibrary_ln5xo")
 
-[node name="Wall1" parent="." unique_id=1550062177 instance=ExtResource("10_bwblw")]
+[node name="Wall1" parent="." unique_id=1550062177 instance=ExtResource("10_roomwall")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.1, 0, 3)
 
-[node name="Wall6" parent="." unique_id=185785126 instance=ExtResource("10_bwblw")]
-transform = Transform3D(-2.1855694e-08, 0, 1, 0, 0.3, 0, -0.5, 0, -4.371139e-08, -3.1, 2.8, 0.007)
+[node name="Wall6" parent="." unique_id=185785126 instance=ExtResource("10_roomwall")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.1, 2.8, 0.007)
+size = Vector3(2, 1.2, 0.2)
+baseboard = false
 
-[node name="Wall2" parent="." unique_id=1244473027 instance=ExtResource("10_bwblw")]
+[node name="Wall2" parent="." unique_id=1244473027 instance=ExtResource("10_roomwall")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.1, 0, -3)
 
-[node name="Wall3" parent="." unique_id=1171463954 instance=ExtResource("10_bwblw")]
-transform = Transform3D(1.5, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.7)
+[node name="Wall3" parent="." unique_id=1171463954 instance=ExtResource("10_roomwall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.7)
+size = Vector3(6, 4, 0.2)
 
-[node name="Wall4" parent="." unique_id=1116267008 instance=ExtResource("10_bwblw")]
-transform = Transform3D(-6.9938224e-08, 0, 1, 0, 1, 0, -1.6, 0, -4.371139e-08, 3.1, 0, 0)
+[node name="Wall4" parent="." unique_id=1116267008 instance=ExtResource("10_roomwall")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.1, 0, 0)
+size = Vector3(6.4, 4, 0.2)
 
-[node name="Wall5" parent="." unique_id=832008210 instance=ExtResource("10_bwblw")]
-transform = Transform3D(1.5, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.1)
+[node name="Wall5" parent="." unique_id=832008210 instance=ExtResource("10_roomwall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.1)
+size = Vector3(6, 4, 0.2)
 
-[node name="Roof1" parent="." unique_id=870088347 instance=ExtResource("11_ln5xo")]
-transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 4, 0, 4, 0)
+[node name="LockedDoor" type="Node3D" parent="." unique_id=1338591157]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3, 0, 0)
 
-[node name="TriggerChangeScene" parent="." unique_id=1483669972 instance=ExtResource("12_ya36b")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.5, 0, 0)
-script = ExtResource("13_hlnx3")
+[node name="Door" parent="LockedDoor" unique_id=1131965169 instance=ExtResource("16_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 0, 0.045)
+open_angle_deg = -90.0
+is_locked = true
+
+[node name="CasingLeft" type="MeshInstance3D" parent="LockedDoor" unique_id=415196410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 1.04, 0.035)
+mesh = SubResource("BoxMesh_casing_side")
+
+[node name="CasingRight" type="MeshInstance3D" parent="LockedDoor" unique_id=395804796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 1.04, 0.035)
+mesh = SubResource("BoxMesh_casing_side")
+
+[node name="CasingTop" type="MeshInstance3D" parent="LockedDoor" unique_id=1084653110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.04, 0.035)
+mesh = SubResource("BoxMesh_casing_top")
+
+[node name="Ceiling" type="CSGBox3D" parent="." unique_id=989407141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1, 0.2)
+use_collision = true
+size = Vector3(6.4, 0.2, 6)
+material = SubResource("StandardMaterial3D_ceiling")
+
+[node name="Stairwell" type="Node3D" parent="." unique_id=1600710574]
+
+[node name="Landing" type="CSGBox3D" parent="Stairwell" unique_id=245613566 groups=["ItemZone"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, -0.5, -0.1)
+use_collision = true
+size = Vector3(1.4, 1, 2.2)
+material = SubResource("ShaderMaterial_wood")
+
+[node name="Stairs" parent="Stairwell" unique_id=1492358194 instance=ExtResource("17_stairs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0, 1)
+width = 1.16
+
+[node name="WallWest" parent="Stairwell" unique_id=1691509460 instance=ExtResource("10_roomwall")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.5, -3.6, 1.8)
+size = Vector3(6, 6.4, 0.2)
+
+[node name="WallEnd" parent="Stairwell" unique_id=819844590 instance=ExtResource("10_roomwall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 0, -1.1)
+size = Vector3(1.4, 2.8, 0.2)
+
+[node name="WallBelowRoom" parent="Stairwell" unique_id=941835373 instance=ExtResource("10_roomwall")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.1, -3.6, 2.895)
+size = Vector3(3.79, 3.6, 0.22)
+crown = false
+
+[node name="Header" parent="Stairwell" unique_id=1349709106 instance=ExtResource("10_roomwall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, -0.6, 4.7)
+size = Vector3(1.2, 3.4, 0.2)
+baseboard = false
+
+[node name="Ceiling" type="CSGBox3D" parent="Stairwell" unique_id=1712110944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 2.9, 1.7)
+use_collision = true
+size = Vector3(1.4, 0.2, 5.8)
+material = SubResource("StandardMaterial3D_ceiling")
+
+[node name="Basement" type="Node3D" parent="." unique_id=1776123342]
+
+[node name="Cave" parent="Basement" unique_id=910804935 groups=["ItemZone"] instance=ExtResource("18_cave")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, -3.6, 7.8)
+
+[node name="Light" type="OmniLight3D" parent="Basement" unique_id=1912996913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, -1.1, 7.8)
+light_color = Color(1, 0.85, 0.65, 1)
+omni_range = 7.0

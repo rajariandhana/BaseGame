@@ -6,6 +6,9 @@ class_name SwingDoor
 # Positive angle swings the leaf toward local -Z, negative toward +Z.
 @export var open_angle_deg: float = 90.0
 @export var duration: float = 0.5
+# A locked door shows `locked_message` and can't be opened until unlock()
+@export var is_locked: bool = false
+@export var locked_message: String = "Door is locked"
 
 var is_open: bool = false
 var is_moving: bool = false
@@ -21,10 +24,23 @@ func _ready_interactable() -> void:
 	for child: Node in get_children():
 		if child is MeshInstance3D:
 			Utils.create_collision_from_mesh(self, child)
+	set_locked(is_locked)
 
 func interact(action: Inputs.Keys, body: Node) -> void:
-	if action == Inputs.Keys.E:
+	if action == Inputs.Keys.E and not is_locked:
 		toggle_open()
+
+func unlock() -> void:
+	set_locked(false)
+
+func set_locked(locked: bool) -> void:
+	is_locked = locked
+	if locked:
+		hover_message = locked_message
+	elif hover_message == locked_message:
+		hover_message = ""
+	# an empty action is hidden from the prompt
+	interactions[Inputs.Keys.E] = "" if locked else ("Close" if is_open else "Open")
 
 func toggle_open() -> void:
 	if is_moving:

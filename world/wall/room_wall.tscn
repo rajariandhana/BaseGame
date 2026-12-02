@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/wall/room_wall.gd" id="1_room_wall"]
+
+[node name="RoomWall" type="StaticBody3D"]
+script = ExtResource("1_room_wall")
