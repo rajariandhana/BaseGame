@@ -1,0 +1,145 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interactables/module/balance_scale/balance_scale_panel.gd" id="1_panel"]
+[ext_resource type="PackedScene" path="res://interactables/module/balance_scale/balance_model.tscn" id="2_model"]
+
+[sub_resource type="Environment" id="Environment_scale"]
+background_mode = 1
+background_color = Color(0.925, 0.898, 0.835, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.75, 0.73, 0.68, 1)
+
+[node name="BalanceScalePanel" type="Control" node_paths=PackedStringArray("viewport")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_panel")
+viewport = NodePath("CenterContainer/PanelContainer/VBoxContainer/Row/ScaleColumn/ViewportContainer/Viewport")
+close_delay = 3.0
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+theme_override_font_sizes/font_size = 64
+text = "Balance Scale"
+horizontal_alignment = 1
+
+[node name="Row" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="ScaleColumn" type="VBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/Row"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ViewportContainer" type="SubViewportContainer" parent="CenterContainer/PanelContainer/VBoxContainer/Row/ScaleColumn"]
+custom_minimum_size = Vector2(560, 400)
+layout_mode = 2
+stretch = true
+
+[node name="Viewport" type="SubViewport" parent="CenterContainer/PanelContainer/VBoxContainer/Row/ScaleColumn/ViewportContainer"]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(560, 400)
+render_target_update_mode = 4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="CenterContainer/PanelContainer/VBoxContainer/Row/ScaleColumn/ViewportContainer/Viewport"]
+environment = SubResource("Environment_scale")
+
+[node name="Camera3D" type="Camera3D" parent="CenterContainer/PanelContainer/VBoxContainer/Row/ScaleColumn/ViewportContainer/Viewport"]
+transform = Transform3D(1, 0, 0, 0, 0.985, 0.174, 0, -0.174, 0.985, 0, 0.34, 0.78)
+fov = 40.0
+
+[node name="Light" type="DirectionalLight3D" parent="CenterContainer/PanelContainer/VBoxContainer/Row/ScaleColumn/ViewportContainer/Viewport"]
+transform = Transform3D(0.866, -0.25, 0.433, 0, 0.866, 0.5, -0.5, -0.433, 0.75, 0, 1, 1)
+
+[node name="Model" parent="CenterContainer/PanelContainer/VBoxContainer/Row/ScaleColumn/ViewportContainer/Viewport" instance=ExtResource("2_model")]
+unique_name_in_owner = true
+
+[node name="Weights" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/Row/ScaleColumn"]
+layout_mode = 2
+
+[node name="CounterweightLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/Row/ScaleColumn/Weights"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Weight: 0 g"
+horizontal_alignment = 1
+
+[node name="TotalLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/Row/ScaleColumn/Weights"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Total: 0 g"
+horizontal_alignment = 1
+
+[node name="Columns" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/Row"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="OnScaleColumn" type="VBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/Row/Columns"]
+custom_minimum_size = Vector2(264, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/Row/Columns/OnScaleColumn"]
+layout_mode = 2
+text = "On scale"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="CenterContainer/PanelContainer/VBoxContainer/Row/Columns/OnScaleColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 4
+
+[node name="OnPan" type="VBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/Row/Columns/OnScaleColumn/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="InventoryColumn" type="VBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/Row/Columns"]
+custom_minimum_size = Vector2(264, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/Row/Columns/InventoryColumn"]
+layout_mode = 2
+text = "Inventory"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="CenterContainer/PanelContainer/VBoxContainer/Row/Columns/InventoryColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 4
+
+[node name="Carried" type="VBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/Row/Columns/InventoryColumn/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Close" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Close"

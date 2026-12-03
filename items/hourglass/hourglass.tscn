@@ -1,0 +1,113 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://items/item.gd" id="1_item"]
+
+[sub_resource type="StandardMaterial3D" id="M_wood"]
+albedo_color = Color(0.34, 0.2, 0.1, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="M_glass"]
+albedo_color = Color(0.8, 0.9, 0.95, 0.35)
+roughness = 0.2
+transparency = 1
+
+[sub_resource type="StandardMaterial3D" id="M_sand"]
+albedo_color = Color(0.86, 0.72, 0.42, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="C_plate"]
+material = SubResource("M_wood")
+top_radius = 0.0672
+bottom_radius = 0.0672
+height = 0.0192
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="C_upper"]
+material = SubResource("M_glass")
+top_radius = 0.048
+bottom_radius = 0.008
+height = 0.096
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="C_lower"]
+material = SubResource("M_glass")
+top_radius = 0.008
+bottom_radius = 0.048
+height = 0.096
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="C_sand_top"]
+material = SubResource("M_sand")
+top_radius = 0.0256
+bottom_radius = 0.0048
+height = 0.04
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="C_sand_bottom"]
+material = SubResource("M_sand")
+top_radius = 0.0
+bottom_radius = 0.0432
+height = 0.048
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="C_post"]
+material = SubResource("M_wood")
+top_radius = 0.0064
+bottom_radius = 0.0064
+height = 0.192
+radial_segments = 4
+rings = 0
+
+[sub_resource type="BoxShape3D" id="S_body"]
+size = Vector3(0.1344, 0.2304, 0.1344)
+
+[node name="Hourglass" type="RigidBody3D"]
+script = ExtResource("1_item")
+item_ID = "hourglass"
+display_name = "Hourglass"
+hold_position = Vector3(0, -0.1, 0)
+
+[node name="Bottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0096, 0)
+mesh = SubResource("C_plate")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2208, 0)
+mesh = SubResource("C_plate")
+
+[node name="Lower" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0672, 0)
+mesh = SubResource("C_lower")
+
+[node name="Upper" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1632, 0)
+mesh = SubResource("C_upper")
+
+[node name="SandTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.144, 0)
+mesh = SubResource("C_sand_top")
+
+[node name="SandBottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0432, 0)
+mesh = SubResource("C_sand_bottom")
+
+[node name="Post1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.056, 0.1152, 0)
+mesh = SubResource("C_post")
+
+[node name="Post2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.028, 0.1152, 0.0485)
+mesh = SubResource("C_post")
+
+[node name="Post3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.028, 0.1152, -0.0485)
+mesh = SubResource("C_post")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1152, 0)
+shape = SubResource("S_body")

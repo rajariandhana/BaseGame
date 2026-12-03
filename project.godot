@@ -17,6 +17,8 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 config/name="BaseGame"
 run/main_scene="uid://dyqg5ud4qvsm6"
 config/features=PackedStringArray("4.6", "GL Compatibility")
+boot_splash/bg_color=Color(0.051, 0.047, 0.043, 1)
+boot_splash/use_filter=false
 boot_splash/image="uid://inhb26cbbjp7"
 config/icon="uid://cs0i1ds8ntby0"
 
@@ -26,6 +28,7 @@ Utils="*res://utils.gd"
 ItemDB="*res://items/item_db.gd"
 GameManager="*res://game_manager.gd"
 Scenes="*res://scenes.gd"
+DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 
 [debug]
 
@@ -36,13 +39,22 @@ gdscript/warnings/inferred_declaration=1
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
-window/stretch/mode="viewport"
+window/size/mode=2
+window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg")
 
 [global_group]
 
 interactable=""
 ItemZone=""
+
+[gui]
+
+theme/custom="res://UI/theme/game_theme.tres"
 
 [input]
 
@@ -105,6 +117,21 @@ pause_menu={
 "deadzone": 0.2,
 "events": []
 }
+
+[internationalization]
+
+locale/translations_pot_files=PackedStringArray("res://dialogues/professor_oak.dialogue", "res://dialogues/padang.dialogue", "res://dialogues/pocong.dialogue", "res://dialogues/pindang.dialogue", "res://static_items/computer/computer_0.dialogue")
+
+[layer_names]
+
+3d_physics/layer_1="world"
+3d_physics/layer_2="player"
+3d_physics/layer_3="items"
+3d_physics/layer_4="moving_parts"
+
+[physics]
+
+common/physics_interpolation=true
 
 [rendering]
 

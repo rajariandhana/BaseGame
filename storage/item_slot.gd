@@ -1,60 +1,69 @@
 extends Control
 class_name ItemSlot
 
+# One item in the inventory: its icon and name. Right-click for a menu with Equip
+# (storage only) and Drop.
+
 signal request_equip(slot_ID: int, item_data: ItemData)
 signal request_drop(slot_ID: int, item_data: ItemData)
 
+enum Action { EQUIP, DROP }
+
 var slot_ID: int
 var item_data: ItemData
-@onready var item_name: Label = $MarginContainer/HBoxContainer/VBoxContainer/Name
-@onready var item_description: Label = $MarginContainer/HBoxContainer/VBoxContainer/Description
+# The item's own name (e.g. "Desk Key"), shown instead of the ItemData's when set
+var label: String
+# Off for the equipped slot: the menu only offers Drop
+var can_equip: bool = true
 
-@onready var action_v_box_container: VBoxContainer = $MarginContainer/HBoxContainer/ActionVBoxContainer
+@onready var icon: TextureRect = $MarginContainer/HBoxContainer/Icon
+@onready var item_name: Label = $MarginContainer/HBoxContainer/Name
 
-@onready var button_equip: Button = $MarginContainer/HBoxContainer/ActionVBoxContainer/ButtonEquip
-@onready var button_drop: Button = $MarginContainer/HBoxContainer/ActionVBoxContainer/ButtonDrop
+var menu: PopupMenu
 
 func _ready() -> void:
-	return
-	action_v_box_container.visible = false
+	menu = PopupMenu.new()
+	# same size as the item names, with room around each option
+	menu.add_theme_font_size_override("font_size", 48)
+	menu.add_theme_constant_override("v_separation", 14)
+	menu.add_theme_constant_override("item_start_padding", 20)
+	menu.add_theme_constant_override("item_end_padding", 28)
+	add_child(menu)
+	menu.id_pressed.connect(_on_menu_id_pressed)
+	mouse_entered.connect(func() -> void: self_modulate = Color(0.85, 0.82, 0.75))
+	mouse_exited.connect(func() -> void: self_modulate = Color.WHITE)
 
-func equip():
-	pass
-func drop():
-	pass
+func fill(in_slot_ID: int, in_item_data: ItemData, in_label: String = "") -> void:
+	slot_ID = in_slot_ID
+	item_data = in_item_data
+	label = in_label if in_label != "" else in_item_data.display_name
+	item_name.text = label
+	icon.texture = item_data.icon
 
-func fill(slot_ID: int, item_data: ItemData):
-	#print(item_data.display_name, " on slot ", slot_ID)
-	self.slot_ID = slot_ID
-	self.item_data = item_data
-	item_name.text = item_data.display_name
-	item_description.text = item_data.description
+func connect_actions(on_equip, on_drop) -> void:
+	if on_equip and not request_equip.is_connected(on_equip):
+		request_equip.connect(on_equip)
+	if on_drop and not request_drop.is_connected(on_drop):
+		request_drop.connect(on_drop)
 
-func connect_actions(on_equip, on_drop):
-	#print("connect_actions ", type_string(typeof(on_equip)), " ", type_string(typeof(on_drop)))
-	if on_equip and not self.request_equip.is_connected(on_equip):
-			self.request_equip.connect(on_equip)
-	if on_drop and not self.request_drop.is_connected(on_drop):
-		self.request_drop.connect(on_drop)
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
+		open_menu(event.position)
+		accept_event()
 
-func _on_mouse_entered() -> void:
-	return
-	action_v_box_container.visible = true
+# `at` is where the slot was clicked, in the slot's own coordinates
+func open_menu(at: Vector2) -> void:
+	menu.clear()
+	if can_equip:
+		menu.add_item("Equip", Action.EQUIP)
+	menu.add_item("Drop", Action.DROP)
+	menu.reset_size()
+	# popups are placed in screen space, so go through the slot's screen transform
+	menu.popup(Rect2i(Vector2i(get_screen_transform() * at), Vector2i.ZERO))
 
-func _on_mouse_exited() -> void:
-	return
-	action_v_box_container.visible = false
-
-func _on_button_equip_pressed() -> void:
-	#print("_on_button_equip_pressed")
-	request_equip.emit(slot_ID, item_data)
-
-func _on_button_drop_pressed() -> void:
-	#print("_on_button_drop_pressed")
-	request_drop.emit(slot_ID, item_data)
-
-func toggle_equip_button(status: bool) -> void:
-	button_equip.visible = status
-
-func toggle_drop_button(status: bool) -> void:
-	button_drop.visible = status
+func _on_menu_id_pressed(id: int) -> void:
+	match id:
+		Action.EQUIP:
+			request_equip.emit(slot_ID, item_data)
+		Action.DROP:
+			request_drop.emit(slot_ID, item_data)

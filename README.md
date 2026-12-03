@@ -61,12 +61,42 @@ Inventory -> explicitly for Player,
 - shelf, 3 books -> pull all = reveal something?
 - UV flashlight -> reveal words in a wall
 
-## Dialogue System - DialoguePanel, Talkable, DialogueLine
-A "person" to talk to inherits `Talkable`. `Talkable` stores the dialogue lines as array of `DialogueLine` in `DialogueLines`. A `DialogueLine` have a type (`DialogueType`) to distinguish if it is a normal text or a question. An option of answer can also be declared.
+## Dialogue System - Dialogue Manager, Talkable, DialoguePanel
+Dialogue is written with the [Dialogue Manager](https://github.com/nathanhoad/godot_dialogue_manager) addon (v4.2.0, needs Godot 4.7, in `addons/dialogue_manager`). Each conversation is a plain-text `.dialogue` file (e.g. `dialogues/pocong.dialogue`), edited in the **Dialogue** tab at the top of the editor. Dialogue Manager works out which line comes next; `DialoguePanel` only shows it.
 
-`DialogueLines` is a one dimensional array. `Talkable.respond()` can be overriden to handle an answer given and return the index of the next dialogue line it should go to.
+A "person" to talk to inherits `Talkable` and sets `dialogue` (the `.dialogue` file) and `cue` (the section to start from, default `start`). `display_name` is used as the speaker when a line has no `Name:` prefix.
 
-- TODO: consider changing linear dialogue to tree based dialogue
+```
+using GameManager
+
+~ start
+Computer: Welcome to Level 0
+=> ask_name
+
+~ ask_name
+Computer: May I know who I'm speaking with? [next=0]
+$> ask_text("player_name")
+Computer: Oh so your name is {{player_name}}?
+- Correct
+- No => ask_name
+Computer: Nice to meet you!
+=> END
+```
+
+| Syntax | Meaning |
+| - | - |
+| `~ name` | Start of a section; `=> name` jumps to it, `=> END` ends the conversation |
+| `Name: text` | A line said by `Name` |
+| `- text` | A choice, shown as buttons; indented lines under it run only when picked |
+| `if` / `elif` / `else`, `- text [if cond /]` | Conditional lines and choices |
+| `$> thing = value`, `$> do_something()` | Change game state or call a function; the dialogue waits for it to finish |
+| `{{player_name}}` | Insert a value into the text |
+| `[next=0]`, `[next=2]`, `[next=auto]` | Move on by itself instead of waiting for [E] |
+| `using GameManager` | Read/write `GameManager` properties by name (e.g. `player_name`) |
+
+`DialoguePanel` keeps its own state machine for the UI: `Printing` shows a line, `WaitNext` waits for [E], `WaitMCQ` shows the choices, `WaitOEQ` shows the text input, `Idle` while Dialogue Manager is working.
+
+To let the player type an answer, call `$> ask_text("property")` from the dialogue: it opens the text input, waits for the player and stores the text on `GameManager` under that property (`player_name`, `player_gender`). Add the property to `game_manager.gd` first. These answers are kept in memory only.
 
 ## Game Feel
 - shake, recoil
@@ -87,3 +117,4 @@ Implements `TriggerArea` and serves as a way to change scene when a player enter
 - https://www.youtube.com/watch?v=NJJNWGD25rg (Player)
 - https://www.youtube.com/watch?v=QKdyUBjzPmk (Interaction and Ray Cast)
 - https://shaggydev.com/2023/10/08/godot-4-state-machines/ (State Machine)
+- https://dialogue.nathanhoad.net/ (Dialogue Manager)

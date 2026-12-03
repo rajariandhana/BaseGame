@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cxorsers2l2nw"
+path="res://.godot/imported/padang.dialogue-81a57ad680b0bdef871053aeb95525e1.tres"
+
+[deps]
+
+source_file="res://dialogues/padang.dialogue"
+dest_files=["res://.godot/imported/padang.dialogue-81a57ad680b0bdef871053aeb95525e1.tres"]
+
+[params]
+
+defaults=true

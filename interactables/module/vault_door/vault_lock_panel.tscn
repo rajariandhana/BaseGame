@@ -1,0 +1,210 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interactables/module/vault_door/vault_lock_panel.gd" id="1_panel"]
+
+[sub_resource type="Environment" id="Environment_lock"]
+background_mode = 1
+background_color = Color(0.925, 0.898, 0.835, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.75, 0.73, 0.68, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_housing"]
+albedo_color = Color(0.36, 0.37, 0.39, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_housing"]
+material = SubResource("StandardMaterial3D_housing")
+size = Vector3(1.2, 0.8, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shackle"]
+albedo_color = Color(0.62, 0.6, 0.56, 1)
+roughness = 1.0
+
+[sub_resource type="TorusMesh" id="TorusMesh_shackle"]
+material = SubResource("StandardMaterial3D_shackle")
+inner_radius = 0.24
+outer_radius = 0.31
+rings = 12
+ring_segments = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dial"]
+albedo_color = Color(0.85, 0.82, 0.745, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dial"]
+material = SubResource("StandardMaterial3D_dial")
+top_radius = 0.15
+bottom_radius = 0.15
+height = 0.26
+radial_segments = 10
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="M_red"]
+albedo_color = Color(0.82, 0.2, 0.17, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="M_green"]
+albedo_color = Color(0.25, 0.7, 0.3, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="M_blue"]
+albedo_color = Color(0.2, 0.38, 0.85, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="Symbol_circle"]
+material = SubResource("M_red")
+top_radius = 0.08
+bottom_radius = 0.08
+height = 0.02
+radial_segments = 16
+rings = 0
+
+[sub_resource type="PrismMesh" id="Symbol_triangle"]
+material = SubResource("M_green")
+size = Vector3(0.18, 0.16, 0.02)
+
+[sub_resource type="BoxMesh" id="Symbol_square"]
+material = SubResource("M_blue")
+size = Vector3(0.14, 0.14, 0.02)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_dial"]
+height = 0.26
+radius = 0.15
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_marker"]
+albedo_color = Color(0.784, 0.251, 0.184, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_marker"]
+material = SubResource("StandardMaterial3D_marker")
+size = Vector3(0.05, 0.02, 0.02)
+
+[node name="VaultLockPanel" type="Control" node_paths=PackedStringArray("viewport")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_panel")
+viewport = NodePath("CenterContainer/PanelContainer/VBoxContainer/ViewportContainer/Viewport")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+theme_override_font_sizes/font_size = 64
+text = "Lock"
+horizontal_alignment = 1
+
+[node name="ViewportContainer" type="SubViewportContainer" parent="CenterContainer/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(720, 420)
+layout_mode = 2
+stretch = true
+
+[node name="Viewport" type="SubViewport" parent="CenterContainer/PanelContainer/VBoxContainer/ViewportContainer"]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+physics_object_picking = true
+size = Vector2i(720, 420)
+render_target_update_mode = 4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="CenterContainer/PanelContainer/VBoxContainer/ViewportContainer/Viewport"]
+environment = SubResource("Environment_lock")
+
+[node name="Camera3D" type="Camera3D" parent="CenterContainer/PanelContainer/VBoxContainer/ViewportContainer/Viewport"]
+transform = Transform3D(1, 0, 0, 0, 0.9956727, 0.09292945, 0, -0.09292945, 0.9956727, 0, 0.3, 1.75)
+fov = 40.0
+
+[node name="Light" type="DirectionalLight3D" parent="CenterContainer/PanelContainer/VBoxContainer/ViewportContainer/Viewport"]
+transform = Transform3D(0.90630776, -0.27165377, 0.3237444, 0, 0.76604444, 0.6427876, -0.42261827, -0.58256334, 0.69427204, 0, 1, 1)
+
+[node name="Lock" type="Node3D" parent="CenterContainer/PanelContainer/VBoxContainer/ViewportContainer/Viewport"]
+
+[node name="Housing" type="MeshInstance3D" parent="CenterContainer/PanelContainer/VBoxContainer/ViewportContainer/Viewport/Lock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, -0.08)
+mesh = SubResource("BoxMesh_housing")
+
+[node name="RedCircle" type="MeshInstance3D" parent="CenterContainer/PanelContainer/VBoxContainer/ViewportContainer/Viewport/Lock"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.32, 0.33, 0.08)
+mesh = SubResource("Symbol_circle")
+
+[node name="GreenTriangle" type="MeshInstance3D" parent="CenterContainer/PanelContainer/VBoxContainer/ViewportContainer/Viewport/Lock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33, 0.08)
+mesh = SubResource("Symbol_triangle")
+
+[node name="BlueSquare" type="MeshInstance3D" parent="CenterContainer/PanelContainer/VBoxContainer/ViewportContainer/Viewport/Lock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0.33, 0.08)
+mesh = SubResource("Symbol_square")
+
+[node name="MarkerLeft" type="MeshInstance3D" parent="CenterContainer/PanelContainer/VBoxContainer/ViewportContainer/Viewport/Lock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.535, 0, 0.08)
+mesh = SubResource("BoxMesh_marker")
+
+[node name="MarkerRight" type="MeshInstance3D" parent="CenterContainer/PanelContainer/VBoxContainer/ViewportContainer/Viewport/Lock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.535, 0, 0.08)
+mesh = SubResource("BoxMesh_marker")
+
+[node name="Dial1" type="StaticBody3D" parent="CenterContainer/PanelContainer/VBoxContainer/ViewportContainer/Viewport/Lock"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0, 0.08)
+
+[node name="Mesh" type="MeshInstance3D" parent="CenterContainer/PanelContainer/VBoxContainer/ViewportContainer/Viewport/Lock/Dial1"]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_dial")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CenterContainer/PanelContainer/VBoxContainer/ViewportContainer/Viewport/Lock/Dial1"]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("CylinderShape3D_dial")
+
+[node name="Dial2" type="StaticBody3D" parent="CenterContainer/PanelContainer/VBoxContainer/ViewportContainer/Viewport/Lock"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.08)
+
+[node name="Mesh" type="MeshInstance3D" parent="CenterContainer/PanelContainer/VBoxContainer/ViewportContainer/Viewport/Lock/Dial2"]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_dial")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CenterContainer/PanelContainer/VBoxContainer/ViewportContainer/Viewport/Lock/Dial2"]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("CylinderShape3D_dial")
+
+[node name="Dial3" type="StaticBody3D" parent="CenterContainer/PanelContainer/VBoxContainer/ViewportContainer/Viewport/Lock"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0, 0.08)
+
+[node name="Mesh" type="MeshInstance3D" parent="CenterContainer/PanelContainer/VBoxContainer/ViewportContainer/Viewport/Lock/Dial3"]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_dial")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CenterContainer/PanelContainer/VBoxContainer/ViewportContainer/Viewport/Lock/Dial3"]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("CylinderShape3D_dial")
+
+[node name="Status" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Click a dial to turn it"
+horizontal_alignment = 1
+
+[node name="CloseButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+text = "Close [Esc]"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://items/snow_globe/snow_globe.tscn" id="2_scene"]
+[ext_resource type="Texture2D" path="res://items/snow_globe/snow_globe_icon.png" id="9_icon"]
+
+[resource]
+script = ExtResource("1_data")
+id = "snow_globe"
+display_name = "Snow Globe"
+description = "A tiny pine tree in a glass globe. Heavier than it looks."
+scene = ExtResource("2_scene")
+icon = ExtResource("9_icon")
+weight = 500.0

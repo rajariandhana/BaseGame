@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://static_items/reading_lamp/reading_lamp.gd" id="1_lamp"]
+
+[sub_resource type="StandardMaterial3D" id="M_metal"]
+albedo_color = Color(0.15, 0.14, 0.13, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="M_shade"]
+albedo_color = Color(0.86, 0.8, 0.64, 1)
+roughness = 1.0
+cull_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="M_bulb"]
+resource_local_to_scene = true
+albedo_color = Color(1, 0.95, 0.82, 1)
+emission = Color(1, 0.85, 0.6, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="CylinderMesh" id="C_base"]
+material = SubResource("M_metal")
+top_radius = 0.12
+bottom_radius = 0.15
+height = 0.04
+radial_segments = 12
+rings = 0
+
+[sub_resource type="CylinderMesh" id="C_rod"]
+material = SubResource("M_metal")
+top_radius = 0.012
+bottom_radius = 0.012
+height = 1.0
+radial_segments = 6
+rings = 0
+
+[sub_resource type="CylinderMesh" id="C_shade"]
+material = SubResource("M_shade")
+top_radius = 0.06
+bottom_radius = 0.17
+height = 0.2
+radial_segments = 12
+rings = 0
+cap_bottom = false
+
+[sub_resource type="SphereMesh" id="S_bulb"]
+material = SubResource("M_bulb")
+radius = 0.04
+height = 0.08
+radial_segments = 8
+rings = 4
+
+[sub_resource type="BoxShape3D" id="S_pole"]
+size = Vector3(0.1, 1.8, 0.1)
+
+[sub_resource type="CylinderShape3D" id="S_base"]
+height = 0.04
+radius = 0.15
+
+[node name="ReadingLamp" type="StaticBody3D"]
+script = ExtResource("1_lamp")
+display_name = "Reading Lamp"
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("C_base")
+
+[node name="Rod1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.00000, -0.00000, 0, 0.00000, 1.41000, 0, 0, 0, 1, 0.0000, 0.7450, 0)
+mesh = SubResource("C_rod")
+
+[node name="Rod2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.95843, -0.04153, 0, 0.28534, 0.13950, 0, 0, 0, 1, -0.0208, 1.5197, 0)
+mesh = SubResource("C_rod")
+
+[node name="Rod3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.66896, -0.11347, 0, 0.74329, 0.10212, 0, 0, 0, 1, -0.0983, 1.6406, 0)
+mesh = SubResource("C_rod")
+
+[node name="Rod4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.23443, -0.15500, 0, 0.97213, 0.03738, 0, 0, 0, 1, -0.2325, 1.7103, 0)
+mesh = SubResource("C_rod")
+
+[node name="Rod5" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.23443, -0.15500, 0, 0.97213, -0.03738, 0, 0, 0, 1, -0.3875, 1.7103, 0)
+mesh = SubResource("C_rod")
+
+[node name="Rod6" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.66896, -0.11347, 0, 0.74329, -0.10212, 0, 0, 0, 1, -0.5217, 1.6406, 0)
+mesh = SubResource("C_rod")
+
+[node name="Rod7" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.95843, -0.04153, 0, 0.28534, -0.13950, 0, 0, 0, 1, -0.5992, 1.5197, 0)
+mesh = SubResource("C_rod")
+
+[node name="Drop" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1.00000, 0.00000, 0, -0.00000, -0.12000, 0, 0, 0, 1, -0.6200, 1.3900, 0)
+mesh = SubResource("C_rod")
+
+[node name="Shade" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6200, 1.2500, 0)
+mesh = SubResource("C_shade")
+
+[node name="Bulb" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6200, 1.2100, 0)
+mesh = SubResource("S_bulb")
+
+[node name="Light" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.6200, 1.2000, 0)
+light_color = Color(1, 0.85, 0.62, 1)
+light_energy = 2.0
+shadow_enabled = true
+spot_range = 2.5
+spot_angle = 48.0
+
+[node name="PoleShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("S_pole")
+
+[node name="BaseShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+shape = SubResource("S_base")

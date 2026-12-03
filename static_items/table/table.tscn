@@ -1,40 +1,233 @@
-[gd_scene load_steps=4 format=3 uid="uid://btqomka4ree43"]
+[gd_scene format=3 uid="uid://btqomka4ree43"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oi1yj"]
+[ext_resource type="Script" path="res://static_items/desk/drawer.gd" id="1_drawer"]
+[ext_resource type="PackedScene" path="res://items/uv_flashlight/uv_flashlight.tscn" id="2_uv"]
+
+[sub_resource type="StandardMaterial3D" id="M_wood"]
 albedo_color = Color(0.580211, 0.37271, 0.18981, 1)
+roughness = 0.85
 
-[sub_resource type="BoxMesh" id="BoxMesh_ww3xq"]
+[sub_resource type="StandardMaterial3D" id="M_front"]
+albedo_color = Color(0.64, 0.42, 0.22, 1)
+roughness = 0.85
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_oi1yj"]
+[sub_resource type="StandardMaterial3D" id="M_inside"]
+albedo_color = Color(0.42, 0.27, 0.14, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="M_brass"]
+albedo_color = Color(0.8, 0.66, 0.33, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="M_keyhole"]
+albedo_color = Color(0.08, 0.07, 0.06, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="B0"]
+material = SubResource("M_wood")
 size = Vector3(2, 0.1, 1)
 
+[sub_resource type="BoxShape3D" id="S0"]
+size = Vector3(2, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="B1"]
+material = SubResource("M_wood")
+size = Vector3(0.08, 0.9, 0.08)
+
+[sub_resource type="BoxShape3D" id="S1"]
+size = Vector3(0.08, 0.9, 0.08)
+
+[sub_resource type="BoxMesh" id="B2"]
+material = SubResource("M_wood")
+size = Vector3(0.03, 0.9, 0.96)
+
+[sub_resource type="BoxShape3D" id="S2"]
+size = Vector3(0.03, 0.9, 0.96)
+
+[sub_resource type="BoxMesh" id="B3"]
+material = SubResource("M_wood")
+size = Vector3(0.48, 0.9, 0.02)
+
+[sub_resource type="BoxShape3D" id="S3"]
+size = Vector3(0.48, 0.9, 0.02)
+
+[sub_resource type="BoxMesh" id="B4"]
+material = SubResource("M_wood")
+size = Vector3(0.48, 0.04, 0.96)
+
+[sub_resource type="BoxShape3D" id="S4"]
+size = Vector3(0.48, 0.04, 0.96)
+
+[sub_resource type="BoxMesh" id="B5"]
+material = SubResource("M_wood")
+size = Vector3(0.48, 0.03, 0.96)
+
+[sub_resource type="BoxShape3D" id="S5"]
+size = Vector3(0.48, 0.03, 0.96)
+
+[sub_resource type="BoxMesh" id="B6"]
+material = SubResource("M_front")
+size = Vector3(0.47, 0.37, 0.02)
+
+[sub_resource type="BoxMesh" id="B7"]
+material = SubResource("M_inside")
+size = Vector3(0.44, 0.01, 0.86)
+
+[sub_resource type="BoxMesh" id="B8"]
+material = SubResource("M_inside")
+size = Vector3(0.01, 0.25, 0.86)
+
+[sub_resource type="BoxMesh" id="B9"]
+material = SubResource("M_inside")
+size = Vector3(0.44, 0.25, 0.01)
+
+[sub_resource type="BoxMesh" id="B10"]
+material = SubResource("M_brass")
+size = Vector3(0.14, 0.02, 0.02)
+
+[sub_resource type="BoxMesh" id="B11"]
+material = SubResource("M_brass")
+size = Vector3(0.04, 0.05, 0.004)
+
+[sub_resource type="BoxMesh" id="B12"]
+material = SubResource("M_keyhole")
+size = Vector3(0.008, 0.022, 0.004)
 [node name="Table" type="StaticBody3D"]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(2, 0, 0, 0, 0.1, 0, 0, 0, 1, 0, 0.95, 0)
-material_override = SubResource("StandardMaterial3D_oi1yj")
-mesh = SubResource("BoxMesh_ww3xq")
-
-[node name="Stand" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.1, 0, 0, 0, 0.9, 0, 0, 0, 0.1, 0.95, 0.45, 0.45)
-material_override = SubResource("StandardMaterial3D_oi1yj")
-mesh = SubResource("BoxMesh_ww3xq")
-
-[node name="Stand2" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.1, 0, 0, 0, 0.9, 0, 0, 0, 0.1, 0.95, 0.45, -0.45)
-material_override = SubResource("StandardMaterial3D_oi1yj")
-mesh = SubResource("BoxMesh_ww3xq")
-
-[node name="Stand3" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.1, 0, 0, 0, 0.9, 0, 0, 0, 0.1, -0.95, 0.45, 0.45)
-material_override = SubResource("StandardMaterial3D_oi1yj")
-mesh = SubResource("BoxMesh_ww3xq")
-
-[node name="Stand4" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.1, 0, 0, 0, 0.9, 0, 0, 0, 0.1, -0.95, 0.45, -0.45)
-material_override = SubResource("StandardMaterial3D_oi1yj")
-mesh = SubResource("BoxMesh_ww3xq")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="Top" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
-shape = SubResource("BoxShape3D_oi1yj")
+mesh = SubResource("B0")
+
+[node name="TopShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("S0")
+
+[node name="LegFront" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.94, 0.45, 0.44)
+mesh = SubResource("B1")
+
+[node name="LegFrontShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.94, 0.45, 0.44)
+shape = SubResource("S1")
+
+[node name="LegBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.94, 0.45, -0.44)
+mesh = SubResource("B1")
+
+[node name="LegBackShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.94, 0.45, -0.44)
+shape = SubResource("S1")
+
+[node name="PedestalInner" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.445, 0.45, 0)
+mesh = SubResource("B2")
+
+[node name="PedestalInnerShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.445, 0.45, 0)
+shape = SubResource("S2")
+
+[node name="PedestalOuter" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.955, 0.45, 0)
+mesh = SubResource("B2")
+
+[node name="PedestalOuterShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.955, 0.45, 0)
+shape = SubResource("S2")
+
+[node name="PedestalBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.45, -0.47)
+mesh = SubResource("B3")
+
+[node name="PedestalBackShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.45, -0.47)
+shape = SubResource("S3")
+
+[node name="PedestalBottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.02, 0)
+mesh = SubResource("B4")
+
+[node name="PedestalBottomShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.02, 0)
+shape = SubResource("S4")
+
+[node name="PedestalDivider" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.455, 0)
+mesh = SubResource("B5")
+
+[node name="PedestalDividerShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.455, 0)
+shape = SubResource("S5")
+
+[node name="DrawerTop" type="AnimatableBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.475, 0)
+script = ExtResource("1_drawer")
+display_name = "Drawer"
+pull_distance = 0.4
+
+[node name="Front" type="MeshInstance3D" parent="DrawerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0.47)
+mesh = SubResource("B6")
+
+[node name="Floor" type="MeshInstance3D" parent="DrawerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0.03)
+mesh = SubResource("B7")
+
+[node name="SideL" type="MeshInstance3D" parent="DrawerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.215, 0.13, 0.03)
+mesh = SubResource("B8")
+
+[node name="SideR" type="MeshInstance3D" parent="DrawerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.215, 0.13, 0.03)
+mesh = SubResource("B8")
+
+[node name="BackBoard" type="MeshInstance3D" parent="DrawerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, -0.4)
+mesh = SubResource("B9")
+
+[node name="Handle" type="MeshInstance3D" parent="DrawerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0.49)
+mesh = SubResource("B10")
+
+[node name="DrawerBottom" type="AnimatableBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.045, 0)
+script = ExtResource("1_drawer")
+display_name = "Locked Drawer"
+pull_distance = 0.4
+locked = true
+lock_id = "desk"
+
+[node name="Front" type="MeshInstance3D" parent="DrawerBottom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0.47)
+mesh = SubResource("B6")
+
+[node name="Floor" type="MeshInstance3D" parent="DrawerBottom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0.03)
+mesh = SubResource("B7")
+
+[node name="SideL" type="MeshInstance3D" parent="DrawerBottom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.215, 0.13, 0.03)
+mesh = SubResource("B8")
+
+[node name="SideR" type="MeshInstance3D" parent="DrawerBottom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.215, 0.13, 0.03)
+mesh = SubResource("B8")
+
+[node name="BackBoard" type="MeshInstance3D" parent="DrawerBottom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, -0.4)
+mesh = SubResource("B9")
+
+[node name="Handle" type="MeshInstance3D" parent="DrawerBottom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0.49)
+mesh = SubResource("B10")
+
+[node name="LockPlate" type="MeshInstance3D" parent="DrawerBottom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0.481)
+mesh = SubResource("B11")
+
+[node name="Keyhole" type="MeshInstance3D" parent="DrawerBottom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0.484)
+mesh = SubResource("B12")
+
+[node name="UVFlashlight" parent="DrawerBottom" instance=ExtResource("2_uv")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0.04, 0.25)
+freeze = true

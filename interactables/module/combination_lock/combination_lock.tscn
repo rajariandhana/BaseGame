@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interactables/module/combination_lock/combination_lock.gd" id="1_module"]
+[ext_resource type="PackedScene" path="res://interactables/module/combination_lock/combination_lock_panel.tscn" id="2_panel"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.16, 0.15, 0.14, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_body"]
+material = SubResource("StandardMaterial3D_body")
+size = Vector3(0.22, 0.14, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shackle"]
+albedo_color = Color(0.62, 0.6, 0.56, 1)
+roughness = 1.0
+
+[sub_resource type="TorusMesh" id="TorusMesh_shackle"]
+material = SubResource("StandardMaterial3D_shackle")
+inner_radius = 0.045
+outer_radius = 0.06
+rings = 12
+ring_segments = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dials"]
+albedo_color = Color(0.85, 0.82, 0.745, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dials"]
+material = SubResource("StandardMaterial3D_dials")
+size = Vector3(0.16, 0.04, 0.01)
+
+[sub_resource type="SphereMesh" id="SphereMesh_lamp"]
+radius = 0.012
+height = 0.024
+radial_segments = 6
+rings = 3
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
+size = Vector3(0.22, 0.22, 0.08)
+
+[node name="CombinationLock" type="StaticBody3D"]
+script = ExtResource("1_module")
+panel_scene = ExtResource("2_panel")
+display_name = "Combination Lock"
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+mesh = SubResource("BoxMesh_body")
+
+[node name="Shackle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.15, 0)
+mesh = SubResource("TorusMesh_shackle")
+
+[node name="Dials" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, 0.042)
+mesh = SubResource("BoxMesh_dials")
+
+[node name="Lamp" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.085, 0.115, 0.042)
+mesh = SubResource("SphereMesh_lamp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+shape = SubResource("BoxShape3D_body")

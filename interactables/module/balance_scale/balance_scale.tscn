@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interactables/module/balance_scale/balance_scale.gd" id="1_scale"]
+[ext_resource type="PackedScene" path="res://interactables/module/balance_scale/balance_model.tscn" id="2_model"]
+[ext_resource type="PackedScene" path="res://interactables/module/balance_scale/balance_scale_panel.tscn" id="3_panel"]
+[ext_resource type="Texture2D" path="res://interactables/module/balance_scale/blue_card.png" id="4_card"]
+
+[sub_resource type="StandardMaterial3D" id="M_wood"]
+albedo_color = Color(0.36, 0.22, 0.12, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="M_brass"]
+albedo_color = Color(0.78, 0.62, 0.28, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="B_front"]
+material = SubResource("M_wood")
+size = Vector3(0.22, 0.05, 0.012)
+
+[sub_resource type="BoxMesh" id="B_floor"]
+material = SubResource("M_wood")
+size = Vector3(0.2, 0.006, 0.17)
+
+[sub_resource type="BoxMesh" id="B_knob"]
+material = SubResource("M_brass")
+size = Vector3(0.03, 0.01, 0.01)
+
+[sub_resource type="StandardMaterial3D" id="M_card"]
+albedo_texture = ExtResource("4_card")
+roughness = 1.0
+
+[sub_resource type="PlaneMesh" id="P_card"]
+material = SubResource("M_card")
+size = Vector2(0.1, 0.1)
+
+[sub_resource type="BoxShape3D" id="S_scale"]
+size = Vector3(0.6, 0.45, 0.22)
+
+[node name="BalanceScale" type="StaticBody3D"]
+script = ExtResource("1_scale")
+panel_scene = ExtResource("3_panel")
+display_name = "Balance Scale"
+open_prompt = "Use"
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+
+[node name="Drawer" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, -0.005)
+
+[node name="Floor" type="MeshInstance3D" parent="Drawer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.015)
+mesh = SubResource("B_floor")
+
+[node name="Front" type="MeshInstance3D" parent="Drawer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0.106)
+mesh = SubResource("B_front")
+
+[node name="Knob" type="MeshInstance3D" parent="Drawer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0.117)
+mesh = SubResource("B_knob")
+
+[node name="Card" type="MeshInstance3D" parent="Drawer"]
+transform = Transform3D(0.995, 0, 0.1, 0, 1, 0, -0.1, 0, 0.995, 0, 0.0065, 0.035)
+mesh = SubResource("P_card")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+shape = SubResource("S_scale")

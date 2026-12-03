@@ -1,0 +1,181 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://static_items/auto_collision.gd" id="1_auto_collisi"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.96, 0.94, 0.88, 1)
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
+albedo_color = Color(0.06, 0.06, 0.06, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(0.56, 0.14, 0.45)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5"]
+albedo_color = Color(0.15, 0.15, 0.15, 1)
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(0.56, 0.005, 0.45)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7"]
+albedo_color = Color(0.1, 0.1, 0.12, 1)
+roughness = 0.1
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+size = Vector3(0.2, 0.06, 0.005)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_9"]
+top_radius = 0.05
+bottom_radius = 0.055
+height = 0.02
+radial_segments = 16
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+size = Vector3(0.22, 0.012, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+size = Vector3(0.012, 0.012, 0.22)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_12"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.025
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_13"]
+albedo_color = Color(0.95, 0.75, 0.2, 1)
+roughness = 0.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_14"]
+top_radius = 0.08
+bottom_radius = 0.1
+height = 0.13
+radial_segments = 20
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_15"]
+top_radius = 0.02
+bottom_radius = 0.05
+height = 0.02
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_16"]
+top_radius = 0.008
+bottom_radius = 0.015
+height = 0.1
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_17"]
+size = Vector3(0.12, 0.015, 0.015)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_18"]
+albedo_color = Color(0.95, 0.95, 0.93, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_19"]
+size = Vector3(0.6, 0.3, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_20"]
+albedo_color = Color(0.5, 0.5, 0.52, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_21"]
+size = Vector3(0.604, 0.02, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_22"]
+size = Vector3(0.25, 0.45, 0.25)
+
+[node name="GasStove" type="StaticBody3D"]
+script = ExtResource("1_auto_collisi")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+material_override = SubResource("StandardMaterial3D_2")
+mesh = SubResource("BoxMesh_4")
+
+[node name="TopPlate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1425, 0)
+material_override = SubResource("StandardMaterial3D_5")
+mesh = SubResource("BoxMesh_6")
+
+[node name="GrillWindow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0.2275)
+material_override = SubResource("StandardMaterial3D_7")
+mesh = SubResource("BoxMesh_8")
+
+[node name="Burner1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.155, -0.02)
+material_override = SubResource("StandardMaterial3D_3")
+mesh = SubResource("CylinderMesh_9")
+
+[node name="GrateA1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.17, -0.02)
+material_override = SubResource("StandardMaterial3D_3")
+mesh = SubResource("BoxMesh_10")
+
+[node name="GrateB1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.17, -0.02)
+material_override = SubResource("StandardMaterial3D_3")
+mesh = SubResource("BoxMesh_11")
+
+[node name="Knob1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.15, 0.07, 0.235)
+material_override = SubResource("StandardMaterial3D_3")
+mesh = SubResource("CylinderMesh_12")
+
+[node name="Burner2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.155, -0.02)
+material_override = SubResource("StandardMaterial3D_3")
+mesh = SubResource("CylinderMesh_9")
+
+[node name="GrateA2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.17, -0.02)
+material_override = SubResource("StandardMaterial3D_3")
+mesh = SubResource("BoxMesh_10")
+
+[node name="GrateB2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.17, -0.02)
+material_override = SubResource("StandardMaterial3D_3")
+mesh = SubResource("BoxMesh_11")
+
+[node name="Knob2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.15, 0.07, 0.235)
+material_override = SubResource("StandardMaterial3D_3")
+mesh = SubResource("CylinderMesh_12")
+
+[node name="Kettle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.24, -0.02)
+material_override = SubResource("StandardMaterial3D_13")
+mesh = SubResource("CylinderMesh_14")
+
+[node name="KettleLid" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.315, -0.02)
+material_override = SubResource("StandardMaterial3D_13")
+mesh = SubResource("CylinderMesh_15")
+
+[node name="KettleSpout" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.64279, 0.76604, 0, -0.76604, 0.64279, 0, 0, 0, 1, -0.06, 0.25, -0.02)
+material_override = SubResource("StandardMaterial3D_13")
+mesh = SubResource("CylinderMesh_16")
+
+[node name="KettleHandle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.37, -0.02)
+material_override = SubResource("StandardMaterial3D_3")
+mesh = SubResource("BoxMesh_17")
+
+[node name="Hood" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, -0.075)
+material_override = SubResource("StandardMaterial3D_18")
+mesh = SubResource("BoxMesh_19")
+
+[node name="HoodLip" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.18)
+material_override = SubResource("StandardMaterial3D_20")
+mesh = SubResource("BoxMesh_21")
+
+[node name="Duct" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.325, -0.2)
+material_override = SubResource("StandardMaterial3D_18")
+mesh = SubResource("BoxMesh_22")

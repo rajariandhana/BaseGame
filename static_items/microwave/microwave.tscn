@@ -1,0 +1,142 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://static_items/auto_collision.gd" id="1_auto_collisi"]
+[ext_resource type="Script" path="res://interactables/swing_door/swing_door.gd" id="15_swing_door"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.95, 0.95, 0.93, 1)
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(0.43, 0.25, 0.015)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(0.015, 0.28, 0.36)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(0.46, 0.015, 0.36)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6"]
+albedo_color = Color(0.75, 0.74, 0.7, 1)
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(0.1175, 0.25, 0.01)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8"]
+albedo_color = Color(0.2, 0.2, 0.2, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_9"]
+top_radius = 0.025
+bottom_radius = 0.025
+height = 0.02
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_10"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.02
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_11"]
+albedo_color = Color(0.85, 0.85, 0.8, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_12"]
+size = Vector3(0.305, 0.25, 0.003)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_13"]
+albedo_color = Color(0.9, 0.95, 0.95, 0.6)
+transparency = 1
+roughness = 0.1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_14"]
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.008
+radial_segments = 24
+
+[sub_resource type="BoxMesh" id="BoxMesh_16"]
+size = Vector3(0.32, 0.28, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_17"]
+albedo_color = Color(0.08, 0.08, 0.08, 1)
+roughness = 0.1
+
+[sub_resource type="BoxMesh" id="BoxMesh_18"]
+size = Vector3(0.23, 0.18, 0.005)
+
+[node name="Microwave" type="StaticBody3D"]
+script = ExtResource("1_auto_collisi")
+
+[node name="Back" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, -0.1725)
+material_override = SubResource("StandardMaterial3D_2")
+mesh = SubResource("BoxMesh_3")
+
+[node name="SideLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2225, 0.14, 0)
+material_override = SubResource("StandardMaterial3D_2")
+mesh = SubResource("BoxMesh_4")
+
+[node name="SideRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2225, 0.14, 0)
+material_override = SubResource("StandardMaterial3D_2")
+mesh = SubResource("BoxMesh_4")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2725, 0)
+material_override = SubResource("StandardMaterial3D_2")
+mesh = SubResource("BoxMesh_5")
+
+[node name="Bottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0075, 0)
+material_override = SubResource("StandardMaterial3D_2")
+mesh = SubResource("BoxMesh_5")
+
+[node name="PanelWall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.14, 0)
+material_override = SubResource("StandardMaterial3D_2")
+mesh = SubResource("BoxMesh_4")
+
+[node name="ControlPanel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15625, 0.14, 0.176)
+material_override = SubResource("StandardMaterial3D_6")
+mesh = SubResource("BoxMesh_7")
+
+[node name="TimerDial" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.16, 0.19, 0.19)
+material_override = SubResource("StandardMaterial3D_8")
+mesh = SubResource("CylinderMesh_9")
+
+[node name="PowerDial" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.16, 0.09, 0.19)
+material_override = SubResource("StandardMaterial3D_8")
+mesh = SubResource("CylinderMesh_10")
+
+[node name="CavityLiner" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.14, -0.163)
+material_override = SubResource("StandardMaterial3D_11")
+mesh = SubResource("BoxMesh_12")
+
+[node name="Turntable" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.03, 0)
+material_override = SubResource("StandardMaterial3D_13")
+mesh = SubResource("CylinderMesh_14")
+
+[node name="Door" type="AnimatableBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23, 0, 0.18)
+script = ExtResource("15_swing_door")
+open_angle_deg = -95
+display_name = "Microwave door"
+
+[node name="Leaf" type="MeshInstance3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0.14, 0.01)
+material_override = SubResource("StandardMaterial3D_2")
+mesh = SubResource("BoxMesh_16")
+
+[node name="Window" type="MeshInstance3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.145, 0.14, 0.021)
+material_override = SubResource("StandardMaterial3D_17")
+mesh = SubResource("BoxMesh_18")

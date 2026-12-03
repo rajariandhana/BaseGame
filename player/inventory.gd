@@ -8,6 +8,11 @@ class_name Inventory
 @onready var item_slot_scene: PackedScene = preload("res://storage/item_slot.tscn")
 var equipped_slot: ItemSlot
 var equipped_data: ItemData
+# The held item's own name (e.g. "Desk Key"), which can differ from its ItemData's
+var equipped_label: String
+# Stowed item nodes, kept out of the scene tree so per-instance state
+# (e.g. a key's door_id) survives being put away. slot ID -> Item
+var stowed: Dictionary[int, Item] = {}
 
 signal request_drop_equipped()
 
@@ -21,22 +26,45 @@ func open() -> void:
 func close() -> void:
 	visible = false
 
-func pickup(item_data: ItemData):
-	storage.insert(item_data)
+# Returns the storage slot ID, or -1 when the storage is full. `label` is the
+# picked-up item's own name; empty uses the ItemData's display_name.
+func pickup(item_data: ItemData, label: String = "") -> int:
+	return storage.insert(item_data, label)
 
-func unequip():
+# Moves the equipped item's data into storage. Returns its slot ID, or -1 if it couldn't
+func unequip() -> int:
 	if equipped_slot == null or equipped_data == null:
-		return
-	pickup(equipped_data)
+		return -1
+	var slot_ID: int = pickup(equipped_data, equipped_label)
+	if slot_ID == -1:
+		return -1
 	remove_equipped()
+	return slot_ID
 
-func equip(item_data: ItemData):
+func stow(slot_ID: int, item: Item) -> void:
+	stowed[slot_ID] = item
+
+# Returns the stowed node for the slot (or null) and forgets it
+func take_stowed(slot_ID: int) -> Item:
+	var item: Item = stowed.get(slot_ID)
+	stowed.erase(slot_ID)
+	return item
+
+func _exit_tree() -> void:
+	# stowed nodes aren't in the tree, so nothing else frees them
+	for item: Item in stowed.values():
+		if is_instance_valid(item):
+			item.free()
+	stowed.clear()
+
+func equip(item_data: ItemData, label: String = ""):
 	equipped_data = item_data
+	equipped_label = label
 	equipped_slot = item_slot_scene.instantiate()
 	equipped_slots.add_child(equipped_slot)
-	equipped_slot.fill(0, item_data)
+	equipped_slot.fill(0, item_data, label)
 	equipped_slot.connect_actions(null, on_drop_equipped)
-	equipped_slot.toggle_equip_button(false)
+	equipped_slot.can_equip = false
 
 func drop_equipped():
 	equipped_slot.queue_free()

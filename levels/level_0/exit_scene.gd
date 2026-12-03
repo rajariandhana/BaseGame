@@ -1,3 +1,4 @@
+@tool
 extends TriggerChangeScene
 
 func handle(player: Player) -> void:

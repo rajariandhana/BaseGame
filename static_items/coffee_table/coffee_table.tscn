@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="M_wood"]
+albedo_color = Color(0.3, 0.19, 0.11, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="C_top"]
+material = SubResource("M_wood")
+top_radius = 0.34
+bottom_radius = 0.34
+height = 0.04
+radial_segments = 16
+rings = 0
+
+[sub_resource type="CylinderMesh" id="C_post"]
+material = SubResource("M_wood")
+top_radius = 0.04
+bottom_radius = 0.05
+height = 0.44
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="C_foot"]
+material = SubResource("M_wood")
+top_radius = 0.16
+bottom_radius = 0.2
+height = 0.04
+radial_segments = 12
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="M_mug"]
+albedo_color = Color(0.85, 0.82, 0.74, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="C_mug"]
+material = SubResource("M_mug")
+top_radius = 0.04
+bottom_radius = 0.036
+height = 0.09
+radial_segments = 10
+rings = 0
+
+[sub_resource type="CylinderShape3D" id="S_top"]
+height = 0.04
+radius = 0.34
+
+[sub_resource type="CylinderShape3D" id="S_post"]
+height = 0.48
+radius = 0.06
+
+[node name="CoffeeTable" type="StaticBody3D"]
+
+[node name="Foot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("C_foot")
+
+[node name="Post" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0)
+mesh = SubResource("C_post")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("C_top")
+
+[node name="Mug" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.565, 0.1)
+mesh = SubResource("C_mug")
+
+[node name="TopShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("S_top")
+
+[node name="PostShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
+shape = SubResource("S_post")

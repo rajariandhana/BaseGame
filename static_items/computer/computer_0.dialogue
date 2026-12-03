@@ -1,0 +1,19 @@
+using GameManager
+
+~ start
+Computer: Turning on computer... Loading...
+Computer: H....? h.ll.! t.sti.g te.t.ng... 1, 2, 3. Hello, can you hear me? Hello?
+Computer: Oh good, you're finally awake.
+Computer: Welcome to the Spy Recruitment Program.
+Computer: We've observed you for a while and think that you have the potential to join our Spy Agency.
+Computer: We've kidnapped and locked you in this room. For your first test in the recruitment program, you must find a way to escape this room. Search the room and gather clues.
+Computer: Do you remember the controls?
+- Yes, I remember
+	=> good_luck
+- What were they again?
+	Computer: WASD and the mouse to move around. Walk up to things and press the key shown on screen, or use the left/right mouse button. Press Tab to open your inventory.
+	=> good_luck
+
+~ good_luck
+Computer: Well then, good luck.
+=> END

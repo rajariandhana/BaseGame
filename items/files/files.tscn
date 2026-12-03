@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://items/files/files.gd" id="1_files"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_folder"]
+albedo_color = Color(0.85, 0.7, 0.42, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_folder"]
+material = SubResource("StandardMaterial3D_folder")
+size = Vector3(0.24, 0.02, 0.31)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paper"]
+albedo_color = Color(0.93, 0.91, 0.86, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_paper"]
+material = SubResource("StandardMaterial3D_paper")
+size = Vector3(0.22, 0.012, 0.29)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stamp"]
+albedo_color = Color(0.784, 0.251, 0.184, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_stamp"]
+material = SubResource("StandardMaterial3D_stamp")
+size = Vector3(0.12, 0.004, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_folder"]
+size = Vector3(0.24, 0.035, 0.31)
+
+[node name="Files" type="RigidBody3D"]
+script = ExtResource("1_files")
+item_ID = "files"
+display_name = "Recruitment File"
+hold_position = Vector3(0, 0, -0.05)
+hold_rotation_degrees = Vector3(60, 0, 0)
+hold_scale = 0.8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_folder")
+
+[node name="Paper" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005, 0.002, 0)
+mesh = SubResource("BoxMesh_paper")
+
+[node name="Folder" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.008, 0)
+mesh = SubResource("BoxMesh_folder")
+
+[node name="Stamp" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, 0, 0.02, -0.04)
+mesh = SubResource("BoxMesh_stamp")

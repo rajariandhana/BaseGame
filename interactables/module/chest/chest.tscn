@@ -1,0 +1,145 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interactables/module/chest/chest.gd" id="1_chest"]
+[ext_resource type="PackedScene" path="res://interactables/module/combination_lock/combination_lock_panel.tscn" id="2_panel"]
+
+[sub_resource type="StandardMaterial3D" id="M_wood"]
+albedo_color = Color(0.45, 0.28, 0.15, 1)
+roughness = 1.0
+resource_local_to_scene = true
+
+[sub_resource type="StandardMaterial3D" id="M_inside"]
+albedo_color = Color(0.3, 0.19, 0.1, 1)
+roughness = 1.0
+resource_local_to_scene = true
+
+[sub_resource type="StandardMaterial3D" id="M_band"]
+albedo_color = Color(0.16, 0.15, 0.14, 1)
+roughness = 1.0
+resource_local_to_scene = true
+
+[sub_resource type="StandardMaterial3D" id="M_dial"]
+albedo_color = Color(0.85, 0.82, 0.745, 1)
+roughness = 1.0
+resource_local_to_scene = true
+
+[sub_resource type="BoxMesh" id="B_bottom"]
+material = SubResource("M_inside")
+size = Vector3(0.9, 0.05, 0.55)
+
+[sub_resource type="BoxMesh" id="B_front"]
+material = SubResource("M_wood")
+size = Vector3(0.9, 0.4, 0.05)
+
+[sub_resource type="BoxMesh" id="B_side"]
+material = SubResource("M_wood")
+size = Vector3(0.05, 0.4, 0.45000000000000007)
+
+[sub_resource type="BoxMesh" id="B_lid"]
+material = SubResource("M_wood")
+size = Vector3(0.9, 0.12, 0.55)
+
+[sub_resource type="BoxMesh" id="B_band"]
+material = SubResource("M_band")
+size = Vector3(0.07, 0.13, 0.56)
+
+[sub_resource type="BoxMesh" id="B_plate"]
+material = SubResource("M_band")
+size = Vector3(0.26, 0.11, 0.02)
+
+[sub_resource type="BoxMesh" id="B_dial"]
+material = SubResource("M_dial")
+size = Vector3(0.05, 0.07, 0.015)
+
+[sub_resource type="BoxShape3D" id="S_closed"]
+size = Vector3(0.9, 0.5700000000000001, 0.55)
+
+[sub_resource type="BoxShape3D" id="S_bottom"]
+size = Vector3(0.9, 0.05, 0.55)
+
+[sub_resource type="BoxShape3D" id="S_front"]
+size = Vector3(0.9, 0.45, 0.05)
+
+[sub_resource type="BoxShape3D" id="S_side"]
+size = Vector3(0.05, 0.45, 0.55)
+
+[node name="Chest" type="StaticBody3D"]
+script = ExtResource("1_chest")
+panel_scene = ExtResource("2_panel")
+display_name = "Chest"
+open_prompt = "Unlock"
+
+[node name="Bottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+mesh = SubResource("B_bottom")
+
+[node name="Front" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.25)
+mesh = SubResource("B_front")
+
+[node name="Back" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.25)
+mesh = SubResource("B_front")
+
+[node name="Left" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.425, 0.25, 0)
+mesh = SubResource("B_side")
+
+[node name="Right" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.425, 0.25, 0)
+mesh = SubResource("B_side")
+
+[node name="Plate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0.285)
+mesh = SubResource("B_plate")
+
+[node name="Dial1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.37, 0.3)
+mesh = SubResource("B_dial")
+
+[node name="Dial2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, 0.3)
+mesh = SubResource("B_dial")
+
+[node name="Dial3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 0.37, 0.3)
+mesh = SubResource("B_dial")
+
+[node name="Lid" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.275)
+
+[node name="Top" type="MeshInstance3D" parent="Lid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0.275)
+mesh = SubResource("B_lid")
+
+[node name="BandL" type="MeshInstance3D" parent="Lid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.06, 0.275)
+mesh = SubResource("B_band")
+
+[node name="BandR" type="MeshInstance3D" parent="Lid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.06, 0.275)
+mesh = SubResource("B_band")
+
+[node name="ClosedShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.285, 0)
+shape = SubResource("S_closed")
+
+[node name="OpenBottom" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+shape = SubResource("S_bottom")
+
+[node name="OpenFront" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0.25)
+shape = SubResource("S_front")
+
+[node name="OpenBack" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, -0.25)
+shape = SubResource("S_front")
+
+[node name="OpenLeft" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.425, 0.225, 0)
+shape = SubResource("S_side")
+
+[node name="OpenRight" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.425, 0.225, 0)
+shape = SubResource("S_side")

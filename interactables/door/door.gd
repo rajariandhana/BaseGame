@@ -36,6 +36,7 @@ func toggle_lock(key_door_id):
 func toggle_open():
 	if is_locked:
 		return
+	door_hinge.set_moving(true)
 	if !is_open:
 		is_open = true
 		animation_player.play("door_open")
@@ -46,3 +47,4 @@ func toggle_open():
 		await animation_player.animation_finished
 		is_open = false
 		interactions[Inputs.Keys.E] = "Open"
+	door_hinge.set_moving(false)

@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://items/item.gd" id="1_item"]
+
+[sub_resource type="StandardMaterial3D" id="M_brass"]
+albedo_color = Color(0.78, 0.62, 0.28, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="M_wax"]
+albedo_color = Color(0.93, 0.9, 0.8, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="M_wick"]
+albedo_color = Color(0.1, 0.09, 0.08, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="C_dish"]
+material = SubResource("M_brass")
+top_radius = 0.042
+bottom_radius = 0.036
+height = 0.012
+radial_segments = 10
+rings = 0
+
+[sub_resource type="CylinderMesh" id="C_candle"]
+material = SubResource("M_wax")
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.1
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="C_wick"]
+material = SubResource("M_wick")
+top_radius = 0.002
+bottom_radius = 0.002
+height = 0.012
+radial_segments = 4
+rings = 0
+
+[sub_resource type="BoxShape3D" id="S_body"]
+size = Vector3(0.084, 0.124, 0.084)
+
+[node name="Candle" type="RigidBody3D"]
+script = ExtResource("1_item")
+item_ID = "candle"
+display_name = "Candle"
+hold_position = Vector3(0, -0.06, 0)
+
+[node name="Dish" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
+mesh = SubResource("C_dish")
+
+[node name="Wax" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.062, 0)
+mesh = SubResource("C_candle")
+
+[node name="Wick" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.118, 0)
+mesh = SubResource("C_wick")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.062, 0)
+shape = SubResource("S_body")
