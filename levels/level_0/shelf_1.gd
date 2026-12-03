@@ -5,11 +5,17 @@ extends Node3D
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
+signal opened
+
+var is_open: bool = false
+
 func pull(book: Book, pullable: bool) -> void:
-	var result: bool = check()
-	if result == true:
+	if is_open:
+		return
+	if check():
+		is_open = true
 		animation_player.play("open_shelf")
-		print("Shall Pass")
+		opened.emit()
 
 func check() -> bool:
 	for i in range(books.size()):

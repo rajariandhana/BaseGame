@@ -54,6 +54,10 @@ const COLLISION_THICKNESS: float = 0.2
 const GENERATED_GROUP: StringName = &"_cave_generated"
 
 var noise := FastNoiseLite.new()
+# Off: the rock is drawn dark (see set_on, a light switch target)
+var lit: bool = true
+var rock_material: StandardMaterial3D
+const DARK: float = 0.12
 # low-frequency noise for the colour of rock patches
 var tone_noise := FastNoiseLite.new()
 
@@ -99,6 +103,8 @@ func build_mesh() -> void:
 	add_face(st, rng, zs, ys, func(a: float, b: float) -> Vector3: return Vector3(hx, b, a), Vector3.RIGHT, false, false)
 
 	var material := StandardMaterial3D.new()
+	rock_material = material
+	apply_lit()
 	material.vertex_color_use_as_albedo = true
 	material.roughness = 1.0
 	# seen from inside; no need to care about winding
@@ -201,6 +207,15 @@ func splits(points: Array) -> PackedFloat32Array:
 			out.append(lerpf(from, to, float(s) / count))
 	out.append(sorted[-1])
 	return out
+
+# Light switch target: dims the rock when the lights are off
+func set_on(on: bool) -> void:
+	lit = on
+	apply_lit()
+
+func apply_lit() -> void:
+	if rock_material:
+		rock_material.albedo_color = Color.WHITE if lit else Color(DARK, DARK, DARK)
 
 # --- collision: flat boxes just outside the room's faces ---
 

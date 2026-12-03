@@ -2,17 +2,12 @@ using GameManager
 
 ~ start
 Computer: Turning on computer... Loading...
-Computer: H....? h.ll.! t.sti.g te.t.ng... 1, 2, 3. Agent, can you hear me? Agent?
-Computer: Oh good, you're finally awake. We thought you were a goner.
-- What happened?
-	=> what_happened
-- Who are you? Who am I?
-	Computer: Did you seriously forget? I'm your mentor and you are the newest field intern at our spy agency.
-	=> what_happened
-
-~ what_happened
-Computer: You've managed to broke into our target's house, entered his study room and somehow fell asleep. You know this is gonna come off your performance report right?
-Computer: Now you must continue your mission! Find the files and get out of this house immediately! Do you remember the controls?
+Computer: H....? h.ll.! t.sti.g te.t.ng... 1, 2, 3. Hello, can you hear me? Hello?
+Computer: Oh good, you're finally awake.
+Computer: Welcome to the Spy Recruitment Program.
+Computer: We've observed you for a while and think that you have the potential to join our Spy Agency.
+Computer: We've kidnapped and locked you in this room. For your first test in the recruitment program, you must find a way to escape this room. Search the room and gather clues.
+Computer: Do you remember the controls?
 - Yes, I remember
 	=> good_luck
 - What were they again?
@@ -20,5 +15,5 @@ Computer: Now you must continue your mission! Find the files and get out of this
 	=> good_luck
 
 ~ good_luck
-Computer: One more thing. I dug through the owner's records: he's a huge Harry Potter fan. Now go, quickly. Before they come back.
+Computer: Well then, good luck.
 => END

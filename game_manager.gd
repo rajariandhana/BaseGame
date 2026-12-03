@@ -11,6 +11,16 @@ const REMEMBER_SOLVED_MODULES: bool = false
 var player_name: String = ""
 var player_gender: String = ""
 
+# Level 0 progress (levels/level_0/level_0.gd sets them, reset when the level loads)
+var shelf_open: bool = false
+var vault_open: bool = false
+var found_files: bool = false
+
+func reset_level_0() -> void:
+	shelf_open = false
+	vault_open = false
+	found_files = false
+
 func set_player(in_player:Player) -> void:
 	player = in_player
 
