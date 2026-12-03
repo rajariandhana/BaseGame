@@ -3,3 +3,8 @@
 /android/
 exports/
 .DS_Store
+
+# Archify diagrams
+.archify/
+
+ignore/
