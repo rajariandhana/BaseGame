@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://b27twa3gw6eho" path="res://static_items/auto_collision.gd" id="1_k5wry"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dsjlv"]
-albedo_color = Color(0.60752, 0.633651, 0.594552, 1)
+albedo_color = Color(0.24, 0.15, 0.09, 1)
+roughness = 0.85
 
 [sub_resource type="BoxMesh" id="BoxMesh_k5wry"]
 

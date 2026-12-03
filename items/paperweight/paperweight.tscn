@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://items/item.gd" id="1_item"]
+
+[sub_resource type="StandardMaterial3D" id="M_glass"]
+albedo_color = Color(0.55, 0.8, 0.75, 0.75)
+roughness = 0.15
+transparency = 1
+
+[sub_resource type="StandardMaterial3D" id="M_swirl"]
+albedo_color = Color(0.8, 0.2, 0.18, 1)
+roughness = 0.8
+
+[sub_resource type="SphereMesh" id="S_dome"]
+material = SubResource("M_glass")
+radius = 0.045
+height = 0.045
+radial_segments = 10
+rings = 3
+is_hemisphere = true
+
+[sub_resource type="SphereMesh" id="S_swirl"]
+material = SubResource("M_swirl")
+radius = 0.018
+height = 0.03
+radial_segments = 6
+rings = 3
+
+[sub_resource type="BoxShape3D" id="S_body"]
+size = Vector3(0.09, 0.045, 0.09)
+
+[node name="Paperweight" type="RigidBody3D"]
+script = ExtResource("1_item")
+item_ID = "paperweight"
+display_name = "Paperweight"
+hold_position = Vector3(0, -0.04, 0)
+
+[node name="Swirl" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016, 0)
+mesh = SubResource("S_swirl")
+
+[node name="Dome" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("S_dome")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0225, 0)
+shape = SubResource("S_body")

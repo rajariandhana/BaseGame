@@ -1,97 +1,148 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://static_items/auto_collision.gd" id="1_auto_collisi"]
+[ext_resource type="Script" path="res://static_items/sofa/cushion.gd" id="1_cushion"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
-albedo_color = Color(0.45, 0.47, 0.28, 1)
+[sub_resource type="StandardMaterial3D" id="M_fabric"]
+albedo_color = Color(0.22, 0.36, 0.3, 1)
+roughness = 1.0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
-albedo_color = Color(0.5, 0.52, 0.31, 1)
+[sub_resource type="StandardMaterial3D" id="M_cushion"]
+albedo_color = Color(0.27, 0.43, 0.36, 1)
+roughness = 1.0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4"]
-albedo_color = Color(0.3, 0.19, 0.1, 1)
-roughness = 0.8
+[sub_resource type="StandardMaterial3D" id="M_leg"]
+albedo_color = Color(0.2, 0.12, 0.07, 1)
+roughness = 0.9
 
-[sub_resource type="BoxMesh" id="BoxMesh_5"]
-size = Vector3(1.4, 0.25, 0.8)
+[sub_resource type="BoxMesh" id="B0"]
+material = SubResource("M_leg")
+size = Vector3(0.075, 0.1, 0.075)
 
-[sub_resource type="BoxMesh" id="BoxMesh_6"]
-size = Vector3(1.4, 0.5, 0.18)
+[sub_resource type="BoxMesh" id="B1"]
+material = SubResource("M_fabric")
+size = Vector3(1.6, 0.375, 0.8125)
 
-[sub_resource type="BoxMesh" id="BoxMesh_7"]
-size = Vector3(0.12, 0.28, 0.8)
+[sub_resource type="BoxShape3D" id="S0"]
+size = Vector3(1.6, 0.375, 0.8125)
 
-[sub_resource type="BoxMesh" id="BoxMesh_8"]
-size = Vector3(0.57, 0.14, 0.6)
+[sub_resource type="BoxMesh" id="B2"]
+material = SubResource("M_fabric")
+size = Vector3(2.0, 0.9625, 0.25)
 
-[sub_resource type="BoxMesh" id="BoxMesh_9"]
-size = Vector3(0.56, 0.36, 0.12)
+[sub_resource type="BoxShape3D" id="S1"]
+size = Vector3(2.0, 0.9625, 0.25)
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_10"]
-top_radius = 0.02
-bottom_radius = 0.015
-height = 0.05
-radial_segments = 8
+[sub_resource type="BoxMesh" id="B3"]
+material = SubResource("M_fabric")
+size = Vector3(0.2, 0.65, 0.8125)
+
+[sub_resource type="BoxShape3D" id="S2"]
+size = Vector3(0.2, 0.65, 0.8125)
+
+[sub_resource type="BoxMesh" id="B4"]
+material = SubResource("M_cushion")
+size = Vector3(0.775, 0.525, 0.0875)
+
+[sub_resource type="BoxShape3D" id="S3"]
+size = Vector3(0.775, 0.525, 0.0875)
+
+[sub_resource type="BoxMesh" id="B5"]
+material = SubResource("M_cushion")
+size = Vector3(0.775, 0.175, 0.7125)
+
+[sub_resource type="BoxShape3D" id="S4"]
+size = Vector3(0.775, 0.175, 0.7125)
 
 [node name="Sofa" type="StaticBody3D"]
-script = ExtResource("1_auto_collisi")
+
+[node name="LegFL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.925, 0.05, 0.4625)
+mesh = SubResource("B0")
+
+[node name="LegFR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.925, 0.05, 0.4625)
+mesh = SubResource("B0")
+
+[node name="LegBL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.925, 0.05, -0.4625)
+mesh = SubResource("B0")
+
+[node name="LegBR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.925, 0.05, -0.4625)
+mesh = SubResource("B0")
 
 [node name="Base" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, 0)
-material_override = SubResource("StandardMaterial3D_2")
-mesh = SubResource("BoxMesh_5")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.2875, 0.125)
+mesh = SubResource("B1")
+
+[node name="BaseShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.2875, 0.125)
+shape = SubResource("S0")
 
 [node name="Back" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, -0.31)
-material_override = SubResource("StandardMaterial3D_2")
-mesh = SubResource("BoxMesh_6")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.5813, -0.4062)
+mesh = SubResource("B2")
+
+[node name="BackShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.5813, -0.4062)
+shape = SubResource("S1")
 
 [node name="ArmLeft" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.64, 0.44, 0)
-material_override = SubResource("StandardMaterial3D_2")
-mesh = SubResource("BoxMesh_7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.425, 0.125)
+mesh = SubResource("B3")
+
+[node name="ArmLeftShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.425, 0.125)
+shape = SubResource("S2")
 
 [node name="ArmRight" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.64, 0.44, 0)
-material_override = SubResource("StandardMaterial3D_2")
-mesh = SubResource("BoxMesh_7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.425, 0.125)
+mesh = SubResource("B3")
 
-[node name="SeatCushion1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29, 0.37, 0.09)
-material_override = SubResource("StandardMaterial3D_3")
-mesh = SubResource("BoxMesh_8")
+[node name="ArmRightShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.425, 0.125)
+shape = SubResource("S2")
 
-[node name="BackCushion1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.99027, 0.13917, 0, -0.13917, 0.99027, -0.29, 0.62, -0.17)
-material_override = SubResource("StandardMaterial3D_3")
-mesh = SubResource("BoxMesh_9")
+[node name="BackCushionLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.775, -0.2375)
+mesh = SubResource("B4")
 
-[node name="SeatCushion2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29, 0.37, 0.09)
-material_override = SubResource("StandardMaterial3D_3")
-mesh = SubResource("BoxMesh_8")
+[node name="BackCushionLeftShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.775, -0.2375)
+shape = SubResource("S3")
 
-[node name="BackCushion2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.99027, 0.13917, 0, -0.13917, 0.99027, 0.29, 0.62, -0.17)
-material_override = SubResource("StandardMaterial3D_3")
-mesh = SubResource("BoxMesh_9")
+[node name="BackCushionRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.775, -0.2375)
+mesh = SubResource("B4")
 
-[node name="Leg1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 0.025, -0.32)
-material_override = SubResource("StandardMaterial3D_4")
-mesh = SubResource("CylinderMesh_10")
+[node name="BackCushionRightShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.775, -0.2375)
+shape = SubResource("S3")
 
-[node name="Leg2" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 0.025, -0.32)
-material_override = SubResource("StandardMaterial3D_4")
-mesh = SubResource("CylinderMesh_10")
+[node name="CushionLeft" type="AnimatableBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.475, -0.1875)
+script = ExtResource("1_cushion")
+display_name = "Cushion"
+lift_slide = 0.1875
 
-[node name="Leg3" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 0.025, 0.32)
-material_override = SubResource("StandardMaterial3D_4")
-mesh = SubResource("CylinderMesh_10")
+[node name="Mesh" type="MeshInstance3D" parent="CushionLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.0875, 0.3562)
+mesh = SubResource("B5")
 
-[node name="Leg4" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 0.025, 0.32)
-material_override = SubResource("StandardMaterial3D_4")
-mesh = SubResource("CylinderMesh_10")
+[node name="MeshShape" type="CollisionShape3D" parent="CushionLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.0875, 0.3562)
+shape = SubResource("S4")
+
+[node name="CushionRight" type="AnimatableBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.475, -0.1875)
+script = ExtResource("1_cushion")
+display_name = "Cushion"
+lift_slide = 0.1875
+
+[node name="Mesh" type="MeshInstance3D" parent="CushionRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.0875, 0.3562)
+mesh = SubResource("B5")
+
+[node name="MeshShape" type="CollisionShape3D" parent="CushionRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.0875, 0.3562)
+shape = SubResource("S4")

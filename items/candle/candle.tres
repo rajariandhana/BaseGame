@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://items/item_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://items/candle/candle.tscn" id="2_scene"]
+[ext_resource type="Texture2D" path="res://items/candle/candle_icon.png" id="9_icon"]
+
+[resource]
+script = ExtResource("1_data")
+id = "candle"
+display_name = "Candle"
+description = "A cream candle in a little brass dish. Never been lit."
+scene = ExtResource("2_scene")
+icon = ExtResource("9_icon")
+weight = 100.0

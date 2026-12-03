@@ -36,6 +36,11 @@ func _init_interactable() -> void:
 	interactions[Inputs.Keys.PICKUP] = "Pickup"
 	#interactions[Inputs.Keys.USE_PRIMARY] = "Use Primary"
 	collision_layer = ITEM_DEFAULT_COLLISION_LAYER
+	# A dropped item can fall fast enough to step right past a thin floor in one
+	# physics frame (CSG floors collide as a single surface), so check continuously
+	var body: Object = self
+	if body is RigidBody3D:
+		body.continuous_cd = true
 	_init_item()
 func _ready_interactable() -> void:
 	var data: ItemData = ItemDB.get_item(item_ID)

@@ -9,6 +9,8 @@ class_name SwingDoor
 # A locked door shows `locked_message` and can't be opened until unlock()
 @export var is_locked: bool = false
 @export var locked_message: String = "Door is locked"
+# A key item with the same door_id unlocks it (items/key/key.gd)
+@export var door_id: String = ""
 
 var is_open: bool = false
 var is_moving: bool = false
@@ -32,6 +34,12 @@ func interact(action: Inputs.Keys, body: Node) -> void:
 
 func unlock() -> void:
 	set_locked(false)
+
+# Called by a key used on this door; a matching key locks or unlocks it (only while shut)
+func toggle_lock(key_door_id: String) -> void:
+	if key_door_id != door_id or is_open or is_moving:
+		return
+	set_locked(not is_locked)
 
 func set_locked(locked: bool) -> void:
 	is_locked = locked

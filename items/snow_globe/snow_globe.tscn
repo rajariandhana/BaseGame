@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://items/item.gd" id="1_item"]
+
+[sub_resource type="StandardMaterial3D" id="M_wood"]
+albedo_color = Color(0.3, 0.18, 0.1, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="M_glass"]
+albedo_color = Color(0.75, 0.88, 0.95, 0.35)
+roughness = 0.2
+transparency = 1
+
+[sub_resource type="StandardMaterial3D" id="M_tree"]
+albedo_color = Color(0.2, 0.5, 0.3, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="M_snow"]
+albedo_color = Color(0.95, 0.95, 0.97, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="C_base"]
+material = SubResource("M_wood")
+top_radius = 0.0672
+bottom_radius = 0.0768
+height = 0.048
+radial_segments = 10
+rings = 0
+
+[sub_resource type="SphereMesh" id="S_globe"]
+material = SubResource("M_glass")
+radius = 0.08
+height = 0.16
+radial_segments = 10
+rings = 5
+
+[sub_resource type="CylinderMesh" id="C_tree"]
+material = SubResource("M_tree")
+top_radius = 0.0
+bottom_radius = 0.0352
+height = 0.088
+radial_segments = 6
+rings = 0
+
+[sub_resource type="CylinderMesh" id="C_snow"]
+material = SubResource("M_snow")
+top_radius = 0.0576
+bottom_radius = 0.0576
+height = 0.0096
+radial_segments = 10
+rings = 0
+
+[sub_resource type="BoxShape3D" id="S_body"]
+size = Vector3(0.16, 0.2, 0.16)
+
+[node name="SnowGlobe" type="RigidBody3D"]
+script = ExtResource("1_item")
+item_ID = "snow_globe"
+display_name = "Snow Globe"
+hold_position = Vector3(0, -0.1, 0)
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.024, 0)
+mesh = SubResource("C_base")
+
+[node name="Snow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0528, 0)
+mesh = SubResource("C_snow")
+
+[node name="Tree" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0992, 0)
+mesh = SubResource("C_tree")
+
+[node name="Globe" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("S_globe")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("S_body")
