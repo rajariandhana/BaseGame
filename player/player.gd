@@ -24,7 +24,7 @@ const RAY_LENGTH: float = 1000.0
 # Mouse look smoothing: higher = snappier, 0 = raw input
 @export_range(0.0, 60.0) var look_smoothing: float = 30.0
 
-const PITCH_LIMIT: float = deg_to_rad(60.0)
+const PITCH_LIMIT: float = deg_to_rad(85.0)
 
 # The camera is placed every rendered frame (not every physics tick) at the body's
 # interpolated position, so movement and mouse look stay smooth at any refresh rate.
@@ -106,7 +106,7 @@ func equip(item: Item):
 	if is_equipped():
 		stow_equipped()
 	var item_data: ItemData = ItemDB.get_item(item.item_ID)
-	inventory.equip(item_data)
+	inventory.equip(item_data, item.display_name)
 	set_hand(item)
 
 # Puts the held item into storage (keeping its node), or drops it if storage is full
@@ -155,7 +155,7 @@ func set_item(item: Node3D, held: bool):
 
 func pickup(item: Item):
 	var item_data: ItemData = ItemDB.get_item(item.item_ID)
-	var slot_ID: int = inventory.pickup(item_data)
+	var slot_ID: int = inventory.pickup(item_data, item.display_name)
 	if slot_ID == -1:
 		return # storage full: leave the item where it is
 	set_item(item, true)

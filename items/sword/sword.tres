@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://c0dgawlemqps1"]
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3 uid="uid://c0dgawlemqps1"]
 
 [ext_resource type="PackedScene" uid="uid://sbhvw8g321vf" path="res://items/sword/sword.tscn" id="1_d24da"]
 [ext_resource type="Script" uid="uid://bvay3hvt1o2ui" path="res://items/item_data.gd" id="1_t66us"]
+[ext_resource type="Texture2D" path="res://items/sword/sword_icon.png" id="9_icon"]
 
 [resource]
 script = ExtResource("1_t66us")
@@ -9,4 +10,5 @@ id = "sword"
 display_name = "Sword"
 description = "to kill enemies"
 scene = ExtResource("1_d24da")
+icon = ExtResource("9_icon")
 metadata/_custom_type_script = "uid://bvay3hvt1o2ui"

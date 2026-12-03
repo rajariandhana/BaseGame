@@ -15,6 +15,12 @@ var current_line: DialogueLine = null
 @onready var mcq_container: MarginContainer = $MCQContainer
 @onready var oeq_container: MarginContainer = $OEQContainer
 @onready var dark_layer: ColorRect = $DarkLayer
+@onready var dialogue_box: MarginContainer = $DialogueBox
+@onready var box_content: MarginContainer = $DialogueBox/Panel/MarginContainer
+@onready var box_rows: VBoxContainer = $DialogueBox/Panel/MarginContainer/VBoxContainer
+
+# The box fits this many lines of text; longer lines are shown a page at a time
+const VISIBLE_LINES: int = 2
 
 var animation_player: AnimationPlayer;
 
@@ -32,8 +38,36 @@ func _ready() -> void:
 	mcq_container.visible = false
 	oeq_container.visible = false
 
+	dialogue_slot.max_lines_visible = VISIBLE_LINES
+	fit_box()
 	close()
 	state_machine.init(self)
+
+# Sizes the box to the name row plus exactly VISIBLE_LINES lines of text, and
+# keeps the answer choices and the text input just above it. The box's width is
+# set by its anchors: the middle two thirds of the screen.
+func fit_box() -> void:
+	var spacing: int = dialogue_slot.get_theme_constant("line_spacing")
+	var text_height: float = dialogue_slot.get_line_height() * VISIBLE_LINES + spacing * (VISIBLE_LINES - 1)
+	dialogue_slot.custom_minimum_size.y = text_height
+	var rows_height: float = name_slot.get_combined_minimum_size().y + box_rows.get_theme_constant("separation") + text_height
+	box_rows.custom_minimum_size.y = rows_height
+	var content_height: float = rows_height + box_content.get_theme_constant("margin_top") + box_content.get_theme_constant("margin_bottom")
+	box_content.offset_top = -content_height
+	var box_height: float = content_height + dialogue_box.get_theme_constant("margin_top") + dialogue_box.get_theme_constant("margin_bottom")
+	dialogue_box.offset_top = -box_height
+	dialogue_box.pivot_offset.y = box_height
+	mcq_container.add_theme_constant_override("margin_bottom", int(box_height) - 40)
+	oeq_container.add_theme_constant_override("margin_bottom", int(box_height) - 40)
+
+# More of the current line's text still to show (it's longer than the box)
+func has_more_pages() -> bool:
+	return dialogue_slot.lines_skipped + VISIBLE_LINES < dialogue_slot.get_line_count()
+
+# Called by WaitNext when the player presses E on a page that isn't the last
+func next_page() -> void:
+	dialogue_slot.lines_skipped += VISIBLE_LINES
+	wait()
 
 func begin(talkable: Talkable) -> void:
 	current_talkable = talkable
@@ -87,8 +121,11 @@ func show_line(line: DialogueLine) -> void:
 			current_talkable.set_expression(tag)
 	state_machine.change_state(printing_state)
 
-# Called by Printing once the line is shown
+# Called by Printing once the line is shown, and after each page of it
 func wait() -> void:
+	if has_more_pages():
+		state_machine.change_state(wait_next_state)
+		return
 	var choices: Array[DialogueResponse] = []
 	for response: DialogueResponse in current_line.responses:
 		if response.is_allowed:

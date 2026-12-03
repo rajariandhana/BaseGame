@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://items/item_data.gd" id="1_data"]
 [ext_resource type="PackedScene" path="res://items/remote/remote.tscn" id="2_scene"]
+[ext_resource type="Texture2D" path="res://items/remote/remote_icon.png" id="9_icon"]
 
 [resource]
 script = ExtResource("1_data")
@@ -9,3 +10,4 @@ id = "remote"
 display_name = "TV Remote"
 description = "Turns the old TV on and off"
 scene = ExtResource("2_scene")
+icon = ExtResource("9_icon")

@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3 uid="uid://drnqvh5x1yqlh"]
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3 uid="uid://drnqvh5x1yqlh"]
 
 [ext_resource type="Script" uid="uid://bvay3hvt1o2ui" path="res://items/item_data.gd" id="1_gcax3"]
 [ext_resource type="PackedScene" uid="uid://c64uegx3k64j3" path="res://items/pickaxe/pickaxe.tscn" id="1_nnyxy"]
+[ext_resource type="Texture2D" path="res://items/pickaxe/pickaxe_icon.png" id="9_icon"]
 
 [resource]
 script = ExtResource("1_gcax3")
@@ -9,4 +10,5 @@ id = "pickaxe"
 display_name = "Pickaxe"
 description = "Can be used to destroy something"
 scene = ExtResource("1_nnyxy")
+icon = ExtResource("9_icon")
 metadata/_custom_type_script = "uid://bvay3hvt1o2ui"
