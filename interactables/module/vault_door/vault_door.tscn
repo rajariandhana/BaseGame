@@ -1,0 +1,181 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interactables/module/vault_door/vault_door.gd" id="1_vault"]
+[ext_resource type="PackedScene" path="res://interactables/module/vault_door/vault_lock_panel.tscn" id="2_panel"]
+
+[sub_resource type="StandardMaterial3D" id="M_door"]
+albedo_color = Color(0.58, 0.6, 0.62, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="M_dark"]
+albedo_color = Color(0.2, 0.21, 0.23, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="M_dial"]
+albedo_color = Color(0.85, 0.82, 0.745, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="M_red"]
+albedo_color = Color(0.82, 0.2, 0.17, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="M_green"]
+albedo_color = Color(0.25, 0.7, 0.3, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="M_blue"]
+albedo_color = Color(0.2, 0.38, 0.85, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="C_disc"]
+material = SubResource("M_door")
+top_radius = 1.03
+bottom_radius = 1.03
+height = 0.25
+radial_segments = 12
+rings = 0
+
+[sub_resource type="CylinderMesh" id="C_ring"]
+material = SubResource("M_dark")
+top_radius = 0.82
+bottom_radius = 0.82
+height = 0.27
+radial_segments = 12
+rings = 0
+
+[sub_resource type="CylinderMesh" id="C_face"]
+material = SubResource("M_door")
+top_radius = 0.78
+bottom_radius = 0.78
+height = 0.29
+radial_segments = 12
+rings = 0
+
+[sub_resource type="BoxMesh" id="B_bolt"]
+material = SubResource("M_dark")
+size = Vector3(0.03, 0.08, 0.08)
+
+[sub_resource type="BoxMesh" id="B_panel"]
+material = SubResource("M_dark")
+size = Vector3(0.03, 0.42, 0.78)
+
+[sub_resource type="BoxMesh" id="B_window"]
+material = SubResource("M_dial")
+size = Vector3(0.012, 0.11, 0.09)
+
+[sub_resource type="CylinderMesh" id="C_circle"]
+material = SubResource("M_red")
+top_radius = 0.065
+bottom_radius = 0.065
+height = 0.015
+radial_segments = 12
+rings = 0
+
+[sub_resource type="PrismMesh" id="C_triangle"]
+material = SubResource("M_green")
+size = Vector3(0.13, 0.12, 0.015)
+
+[sub_resource type="BoxMesh" id="B_square"]
+material = SubResource("M_blue")
+size = Vector3(0.015, 0.11, 0.11)
+
+[sub_resource type="CylinderMesh" id="C_hinge"]
+material = SubResource("M_dark")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.32
+radial_segments = 8
+rings = 0
+
+[sub_resource type="BoxShape3D" id="S_door"]
+size = Vector3(0.25, 1.9, 1.9)
+
+[node name="VaultDoor" type="StaticBody3D"]
+script = ExtResource("1_vault")
+panel_scene = ExtResource("2_panel")
+display_name = "Vault Door"
+open_prompt = "Unlock"
+
+[node name="Disc" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.1350, 0.9500, 1.0800)
+mesh = SubResource("C_disc")
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.1350, 0.9500, 1.0800)
+mesh = SubResource("C_ring")
+
+[node name="Face" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.1350, 0.9500, 1.0800)
+mesh = SubResource("C_face")
+
+[node name="Bolt1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2700, 1.2982, 1.9207)
+mesh = SubResource("B_bolt")
+
+[node name="Bolt2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2700, 1.7907, 1.4282)
+mesh = SubResource("B_bolt")
+
+[node name="Bolt3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2700, 1.7907, 0.7318)
+mesh = SubResource("B_bolt")
+
+[node name="Bolt4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2700, 1.2982, 0.2393)
+mesh = SubResource("B_bolt")
+
+[node name="Bolt5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2700, 0.6018, 0.2393)
+mesh = SubResource("B_bolt")
+
+[node name="Bolt6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2700, 0.1093, 0.7318)
+mesh = SubResource("B_bolt")
+
+[node name="Bolt7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2700, 0.1093, 1.4282)
+mesh = SubResource("B_bolt")
+
+[node name="Bolt8" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2700, 0.6018, 1.9207)
+mesh = SubResource("B_bolt")
+
+[node name="LockPanel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2950, 0.9500, 1.0800)
+mesh = SubResource("B_panel")
+
+[node name="RedCircle" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.3130, 1.0400, 1.3200)
+mesh = SubResource("C_circle")
+
+[node name="RedCircleWindow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3110, 0.8600, 1.3200)
+mesh = SubResource("B_window")
+
+[node name="GreenTriangle" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.3130, 1.0400, 1.0800)
+mesh = SubResource("C_triangle")
+
+[node name="GreenTriangleWindow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3110, 0.8600, 1.0800)
+mesh = SubResource("B_window")
+
+[node name="BlueSquare" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3130, 1.0400, 0.8400)
+mesh = SubResource("B_square")
+
+[node name="BlueSquareWindow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3110, 0.8600, 0.8400)
+mesh = SubResource("B_window")
+
+[node name="HingeTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0400, 1.4500, 0.0600)
+mesh = SubResource("C_hinge")
+
+[node name="HingeBottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0400, 0.4500, 0.0600)
+mesh = SubResource("C_hinge")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.135, 0.95, 1.08)
+shape = SubResource("S_door")

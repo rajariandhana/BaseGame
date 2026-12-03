@@ -20,7 +20,8 @@ static func flat_mesh(mesh: Mesh) -> ArrayMesh:
 		var arrays: Array = mesh.surface_get_arrays(surface)
 		var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 		var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
-		var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+		# meshes without an index array (e.g. already flattened ones) list each triangle's vertices in turn
+		var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX] if arrays[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
 		if indices.is_empty():
 			indices = PackedInt32Array(range(vertices.size()))
 		var out_vertices := PackedVector3Array()

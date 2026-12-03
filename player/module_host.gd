@@ -48,6 +48,8 @@ func close() -> void:
 func _on_panel_completed() -> void:
 	var panel: ModulePanel = current_panel
 	current_module.complete()
+	if not panel.auto_close:
+		return
 	await get_tree().create_timer(panel.close_delay).timeout
 	# only if that panel is still showing (it may have been closed with Esc meanwhile)
 	if is_instance_valid(panel) and panel == current_panel:

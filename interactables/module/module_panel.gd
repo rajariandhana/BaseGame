@@ -10,6 +10,8 @@ signal close_requested
 
 # Seconds the panel stays up after complete() before the host closes it
 @export var close_delay: float = 1.0
+# Off: the panel stays open after complete() until the player closes it
+@export var auto_close: bool = true
 
 var module: Module
 
