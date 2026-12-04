@@ -16,7 +16,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1084520389]
 layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=463703481]
@@ -62,15 +62,20 @@ layout_mode = 2
 text = "Doors"
 
 [node name="ButtonLevel0" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=3908430]
-visible = false
 layout_mode = 2
 text = "Level 0"
 
 [node name="ButtonApartmentUnit" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer" unique_id=1246449442]
+visible = false
 layout_mode = 2
 text = "Apartment Unit"
+
+[node name="ButtonItemShowcase" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "Item Showcase"
 
 [connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/ButtonRoom0" to="." method="_on_button_room_0_pressed"]
 [connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/ButtonDoors" to="." method="_on_button_doors_pressed"]
 [connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/ButtonLevel0" to="." method="_on_button_level_0_pressed"]
 [connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/ButtonApartmentUnit" to="." method="_on_button_apartment_unit_pressed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/VBoxContainer/VBoxContainer/ButtonItemShowcase" to="." method="_on_button_item_showcase_pressed"]

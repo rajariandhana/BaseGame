@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/item_showcase/item_showcase.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://cmepnq7pdcy3o" path="res://player/player.tscn" id="2_player"]
+[ext_resource type="Shader" uid="uid://c2ua2x3qc8rm3" path="res://world/materials/tile.gdshader" id="4_tile"]
+[ext_resource type="FontFile" uid="uid://c6u7ylitj0ddw" path="res://UI/fonts/monogram/monogram-extended.ttf" id="5_font"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wall"]
+render_priority = 0
+shader = ExtResource("4_tile")
+shader_parameter/tile_color = Color(0.55, 0.6, 0.62, 1)
+shader_parameter/tile_color_alt = Color(0.52, 0.57, 0.59, 1)
+shader_parameter/grout_color = Color(0.4, 0.44, 0.46, 1)
+shader_parameter/tile_size = 0.6
+shader_parameter/grout_width = 0.006
+shader_parameter/alt_ratio = 0.2
+shader_parameter/roughness_value = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pedestal"]
+albedo_color = Color(0.93, 0.91, 0.86, 1)
+roughness = 0.7
+
+[sub_resource type="Environment" id="Environment_showcase"]
+background_mode = 1
+background_color = Color(0.051, 0.047, 0.043, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.77, 0.72, 0.66, 1)
+ambient_light_energy = 0.4
+tonemap_mode = 2
+
+[node name="ItemShowcase" type="Node3D"]
+script = ExtResource("1_script")
+wall_material = SubResource("ShaderMaterial_wall")
+pedestal_material = SubResource("StandardMaterial3D_pedestal")
+label_font = ExtResource("5_font")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_showcase")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
