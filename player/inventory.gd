@@ -63,7 +63,7 @@ func equip(item_data: ItemData, label: String = ""):
 	equipped_slot = item_slot_scene.instantiate()
 	equipped_slots.add_child(equipped_slot)
 	equipped_slot.fill(0, item_data, label)
-	equipped_slot.connect_actions(null, on_drop_equipped)
+	equipped_slot.connect_actions(null, on_drop_equipped, on_unequip)
 	equipped_slot.can_equip = false
 
 func drop_equipped():
@@ -81,11 +81,13 @@ func remove_from_storage(slot_ID: int):
 	storage.remove(slot_ID)
 
 var on_drop_equipped: Callable
+var on_unequip: Callable
 var on_equip_storage: Callable
 var on_drop_storage: Callable
 
-func bind_functions(on_drop_equipped: Callable, on_equip_storage: Callable, on_drop_storage: Callable):
+func bind_functions(on_drop_equipped: Callable, on_equip_storage: Callable, on_drop_storage: Callable, on_unequip: Callable = Callable()):
 	self.on_drop_equipped = on_drop_equipped
+	self.on_unequip = on_unequip
 	self.on_equip_storage = on_equip_storage
 	self.on_drop_storage = on_drop_storage
 	storage.bind_functions(on_equip_storage, on_drop_storage)

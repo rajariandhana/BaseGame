@@ -1,19 +1,20 @@
 extends Control
 class_name ItemSlot
 
-# One item in the inventory: its icon and name. Right-click for a menu with Equip
-# (storage only) and Drop.
+# One item in the inventory: its icon and name. Right-click for a menu: Equip and
+# Drop for stored items, Unequip (back to storage) and Drop for the equipped one.
 
 signal request_equip(slot_ID: int, item_data: ItemData)
 signal request_drop(slot_ID: int, item_data: ItemData)
+signal request_unequip(slot_ID: int, item_data: ItemData)
 
-enum Action { EQUIP, DROP }
+enum Action { EQUIP, DROP, UNEQUIP }
 
 var slot_ID: int
 var item_data: ItemData
 # The item's own name (e.g. "Desk Key"), shown instead of the ItemData's when set
 var label: String
-# Off for the equipped slot: the menu only offers Drop
+# Off for the equipped slot: the menu offers Unequip instead of Equip
 var can_equip: bool = true
 
 @onready var icon: TextureRect = $MarginContainer/HBoxContainer/Icon
@@ -40,7 +41,9 @@ func fill(in_slot_ID: int, in_item_data: ItemData, in_label: String = "") -> voi
 	item_name.text = label
 	icon.texture = item_data.icon
 
-func connect_actions(on_equip, on_drop) -> void:
+func connect_actions(on_equip, on_drop, on_unequip = null) -> void:
+	if on_unequip and not request_unequip.is_connected(on_unequip):
+		request_unequip.connect(on_unequip)
 	if on_equip and not request_equip.is_connected(on_equip):
 		request_equip.connect(on_equip)
 	if on_drop and not request_drop.is_connected(on_drop):
@@ -56,6 +59,8 @@ func open_menu(at: Vector2) -> void:
 	menu.clear()
 	if can_equip:
 		menu.add_item("Equip", Action.EQUIP)
+	else:
+		menu.add_item("Unequip", Action.UNEQUIP)
 	menu.add_item("Drop", Action.DROP)
 	menu.reset_size()
 	# popups are placed in screen space, so go through the slot's screen transform
@@ -67,3 +72,5 @@ func _on_menu_id_pressed(id: int) -> void:
 			request_equip.emit(slot_ID, item_data)
 		Action.DROP:
 			request_drop.emit(slot_ID, item_data)
+		Action.UNEQUIP:
+			request_unequip.emit(slot_ID, item_data)

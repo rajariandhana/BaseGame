@@ -47,7 +47,7 @@ func _ready() -> void:
 	GameManager.set_player(self)
 	if not inventory.request_drop_equipped.is_connected(drop_item_to_world):
 		inventory.request_drop_equipped.connect(drop_item_to_world)
-	inventory.bind_functions(drop_equipped, equip_from_storage, drop_from_storage)
+	inventory.bind_functions(drop_equipped, equip_from_storage, drop_from_storage, unequip_to_storage)
 	state_machine.init(self)
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -109,14 +109,16 @@ func equip(item: Item):
 	inventory.equip(item_data, item.display_name)
 	set_hand(item)
 
-# Puts the held item into storage (keeping its node), or drops it if storage is full
-func stow_equipped() -> void:
+# Puts the held item into storage (keeping its node). If storage is full it's
+# dropped, or with `drop_if_full` off it stays in hand.
+func stow_equipped(drop_if_full: bool = true) -> void:
 	var held: Item = get_equipped()
 	if held == null:
 		return
 	var slot_ID: int = inventory.unequip()
 	if slot_ID == -1:
-		drop_equipped(0, null)
+		if drop_if_full:
+			drop_equipped(0, null)
 		return
 	grip.remove_child(held)
 	inventory.stow(slot_ID, held)
@@ -255,6 +257,10 @@ func equip_from_storage(slot_ID: int, item_data: ItemData):
 		item = item_data.scene.instantiate()
 	equip(item)
 	inventory.remove_from_storage(slot_ID)
+
+# "Unequip" in the equipped slot's menu: back into storage, kept in hand if it's full
+func unequip_to_storage(_slot_ID: int, _item_data: ItemData) -> void:
+	stow_equipped(false)
 
 func drop_from_storage(slot_ID: int, item_data: ItemData):
 	#print("drop_from_storage ", item_data.display_name)
