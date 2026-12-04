@@ -9,17 +9,21 @@ extends Node3D
 #     blue square 4: a card with four blue squares in the balance scale's drawer, which pops out when the
 #       right pan balances the 900 g weight (snow globe 500 + paperweight 400;
 #       the candle 100 and hourglass 200 are decoys; no other mix makes 900)
-#   vault -> recruitment file + door key -> locked door -> exit
+#   vault -> recruitment file + door key -> locked door -> lab (empty for now) -> exit at its far wall
 
 @onready var shelf: Node = $Shelf1
 @onready var vault_door: Module = $Vault/VaultDoor
 @onready var files: Item = $Vault/Files
+# "Level 0 complete" on the lab's far wall, shown once the recruitment file is taken
+@onready var complete_sign: Node3D = $Lab/CompleteSign
 
 func _ready() -> void:
 	GameManager.reset_level_0()
 	shelf.opened.connect(func() -> void: GameManager.shelf_open = true)
 	vault_door.solved.connect(func(_module: Module) -> void: GameManager.vault_open = true)
-	files.taken.connect(func() -> void: GameManager.found_files = true)
+	files.taken.connect(func() -> void:
+		GameManager.found_files = true
+		complete_sign.visible = true)
 
 # Light switch target (with the lamp): ambient light follows the lamp, so the room
 # goes properly dark with it off

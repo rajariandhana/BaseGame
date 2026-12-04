@@ -1,8 +1,8 @@
 extends TriggerArea
 
-# Behind the locked door: walking in with the recruitment file passes the test and
-# shows a "test passed" card, then the game goes back to the main menu. Without the
-# file the player is told to go back for it.
+# Along the far wall of the lab behind the locked door: walking up to it with the
+# recruitment file passes the test and shows a "test passed" card, then the game
+# goes back to the main menu. Without the file the player is told to go back for it.
 
 const END_WAIT: float = 4.0
 const TOAST_TIME: float = 2.5
