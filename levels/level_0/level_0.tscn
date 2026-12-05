@@ -418,6 +418,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3, 0
 [node name="Door" parent="LockedDoor" unique_id=1131965169 instance=ExtResource("16_door")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 0, 0.045)
 open_angle_deg = -90.0
+is_locked = true
 door_id = "study"
 
 [node name="CasingLeft" type="MeshInstance3D" parent="LockedDoor" unique_id=415196410]
@@ -854,27 +855,27 @@ light_color = Color(0.92, 0.97, 1, 1)
 light_energy = 0.5
 shadow_enabled = true
 
-[node name="CompleteSign" type="Node3D" parent="Lab"]
+[node name="CompleteSign" type="Node3D" parent="Lab" unique_id=731744482]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.17, 0, 0)
 visible = false
 
-[node name="Title" type="Label3D" parent="Lab/CompleteSign"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
+[node name="Title" type="Label3D" parent="Lab/CompleteSign" unique_id=162357243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 texture_filter = 0
 modulate = Color(0.051, 0.047, 0.043, 1)
-outline_size = 0
 text = "LEVEL 0 COMPLETE"
 font = ExtResource("43_monogram")
 font_size = 160
+outline_size = 0
 
-[node name="Subtitle" type="Label3D" parent="Lab/CompleteSign"]
+[node name="Subtitle" type="Label3D" parent="Lab/CompleteSign" unique_id=1078137660]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
 texture_filter = 0
 modulate = Color(0.16, 0.55, 0.58, 1)
-outline_size = 0
 text = "Recruitment test passed"
 font = ExtResource("43_monogram")
 font_size = 64
+outline_size = 0
 
 [node name="Exit" type="Area3D" parent="Lab" unique_id=222099458]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, 0, 0)
