@@ -1,5 +1,11 @@
-# BaseGame - The game where art, story, music, does not matter
-Many game developers (including me) produces an unfinished game. I'm a programmer so I'll try to ignore aestethicsm, gameplay, story, audio, and instead focus on the mechanics.
+<p align="center"><img src="UI/icon.png" alt="BaseGame icon" width="128"></p>
+
+# BaseGame
+Many game developers (including me) have great ideas to create their own game but ended up with an unfinished abandoned project. A game not only comprises from lines of codes, it has art, music, storyline, aspects which are impossible for me alone to master.
+
+This project is not meant of creating a game. As a programmer, BaseGame serves as a space for me to built systems, learning and understanding how game mechanics work.
+
+Check out [basegame.ralfazza.com](https://basegame.ralfazza.com) to play demo levels created using the systems I've built.
 
 ## Player
 Player has a RayCast in the middle of the camera / crosshair. When RayCast collided with Interactable it will act accordingly. `Interactable.interact(action, body)` can have different outcomes according to `action`.
@@ -22,44 +28,28 @@ When an Item is equipped (currently at Player's hand) it can be used with differ
 
 Since `target` is also passed to handler we can affect the target as well.
 
-## Inventory
-Maybe create another base scene like storage so have multiple places to store items. For example like in Minecraft there is player's inventory, chest, barrel which all of them can be used to store items.
-ItemSlot is just a control node while Storage is an Interactable that has both collision, mesh for Player to interact and will open the UI.
-Maybe have an ItemData so instead of storing a whole scene just store some data.
-ItemSlot -> stores 1 item
-	- on hover:
-		- equip: if hand not empty swap
-		- drop
-Storage -> has N ItemSlot or dynamically resize, has UI
-Inventory -> explicitly for Player,
+## Inventory - ItemData, ItemDB, Inventory, Storage, ItemSlot
+The inventory keeps what the Player carries: one item in hand (**Equipped**) and up to 10 (by default) put away (**Storage**). Press `Tab` to open inventory.
 
-## TODO:
-- equip will unequip currently equipped into inventory (less inputs to press instead of equip + swap + put in inventory inputs), so inputs will just be equip + put in inventory
-- create chests
-- make a house, spawn inside, have to find a key to open the door outside, use axe to destroy stuffs.
-- must move interactable into root Door node but detect from childs,
-- different message prompt according Item hover on different Interactable
-- mouse usage guide of item on hover
-- crate open animation
-- [ESC] -> show controls: [TAB] Inventory, etc?
-- [E] Talk / continue / next, yes/no question
-- replica of my apartment
-- door can reverse open direction
-- Talk -> Inputs.Keys.TALK
-- IMPORTANT: separate mouse enable disable functionality
-- button style theme learn it
-- Temporary main menu so can play level 0
-- NPC floating, idle, hands, hover above ground, refactor code
-- Understand the F out of FSM
-- there is a super() function in Godot
-- introduce Economy
-- create auto template for scripts, reusable
-- dialogue state -> UI theme -> upload to itch.io
-- grey yellow colo scheme?
-- autoload player data? anytime equip/drop -> PlayerData.update() -> Player.inventory.update() maybe?
-## Level 0
-- shelf, 3 books -> pull all = reveal something?
-- UV flashlight -> reveal words in a wall
+### ItemData and ItemDB
+Every item has an `ItemData` resource (`items/<id>/<id>.tres`) with its `id`, `display_name`, `description`, `scene`, and `icon`. The `ItemDB` autoload loads every `.tres` under `res://items` at startup, and `ItemDB.get_item(id)` returns it. An `Item` points to its data through `item_ID`, so the inventory can show an item's name and icon without the item being in the scene. Icons are rendered from the item scenes by `tools/render_item_icons.tscn`. Run it again after changing a model.
+
+### Inventory, Storage and ItemSlot
+- `Inventory` (a `CanvasLayer` on the Player) has the **Equipped** slot and a `Storage`. It only handles the UI and the data. The Player moves the actual item nodes. The Player connects its handlers once with `Inventory.bind_functions(...)`.
+- `Storage` is a list of `ItemSlot`s keyed by slot ID, at most `MAX_SIZE` (10). `insert()` returns the new slot ID, or `-1` when it's full.
+- `ItemSlot` shows an item's icon and name. Right-click it for a menu: **Equip** / **Drop** on a stored item, **Unequip** / **Drop** on the equipped one.
+
+### Stowing keeps the item
+Putting an item away doesn't free it: the node is taken out of the scene tree and kept in `Inventory.stowed[slot_ID]`. Taking it back out (equip or drop) reuses that same node, so per-instance state survives, e.g. a key's `door_id` or its own name ("Desk Key" rather than the ItemData's "Door Key"). If a slot has no stowed node, a new one is instantiated from `ItemData.scene`.
+
+| Action | How | What happens |
+| - | - | - |
+| Pick up | `F` on an item in the world | Goes into Storage. If Storage is full it stays where it is. |
+| Equip | `E` on an item in the world, or **Equip** in a stored slot's menu | Goes into the Player's hand. Whatever was held moves into Storage (dropped if Storage is full). |
+| Unequip | **Unequip** in the equipped slot's menu | Held item moves into Storage. If Storage is full it stays in hand. |
+| Drop | `Q` while holding, or **Drop** in a slot's menu | Set down on the surface being aimed at (within 2 m), otherwise tossed gently forward. |
+
+A held item is frozen and has its collisions turned off and restored when dropped. `Item.drop_rotation_degrees` sets how it rests when dropped (e.g. a sword lies on its side), and `Item.placeable = false` makes it always be tossed instead of placed. `hold_position`, `hold_rotation_degrees` and `hold_scale` set how it sits in the hand.
 
 ## Dialogue System - Dialogue Manager, Talkable, DialoguePanel
 Dialogue is written with the [Dialogue Manager](https://github.com/nathanhoad/godot_dialogue_manager) addon (v4.2.0, needs Godot 4.7, in `addons/dialogue_manager`). Each conversation is a plain-text `.dialogue` file (e.g. `dialogues/pocong.dialogue`), edited in the **Dialogue** tab at the top of the editor. Dialogue Manager works out which line comes next; `DialoguePanel` only shows it.
@@ -98,14 +88,26 @@ Computer: Nice to meet you!
 
 To let the player type an answer, call `$> ask_text("property")` from the dialogue: it opens the text input, waits for the player and stores the text on `GameManager` under that property (`player_name`, `player_gender`). Add the property to `game_manager.gd` first. These answers are kept in memory only.
 
-## Game Feel
-- shake, recoil
-- background loading
-- smooth animation
-- lighting
+## NPC
+`NPC` (`interactables/NPC/npc.tscn`) is a ready made `Talkable` person. They have round bald head with a pixel art face, a short torso and two floating hands. They wobble up and down. Drop the scene into a level, set `dialogue` (and `cue`), and the player can press [E] to talk to it.
 
-## Player States
-ray should be independent
+| Export | Default | Meaning |
+| - | - | - |
+| `skin_index` | `-1` | Head and hand colour from `NPCPalette.SKINS` (10 soft, non-human tones). `-1` picks one at random each time the level loads |
+| `shirt_index` | `-1` | Torso colour from `NPCPalette.SHIRTS` (7 darker tones, so the head stands out); `-1` is random |
+| `expression` | `neutral` | The face shown when nothing else sets one: `neutral`, `happy`, `sad`, `angry` or `surprised` |
+
+Each NPC gets its own materials, so instances never share colours.
+
+### Faces and expressions
+The face is a pixel-art texture on a sphere just outside the head. Every expression has two frames in `interactables/NPC/faces/`, `<name>.png` (mouth closed) and `<name>_talk.png` (mouth open). While a line is printing, `DialoguePanel` plays the NPC's `talking` animation, which flips between the two.
+
+To change the face from dialogue, add the expression as a tag at the start of the line. It stays until another tag changes it, and goes back to the NPC's `expression` when the conversation ends:
+```
+Professor Oak: [#happy] Welcome to the world of Pokemon!
+Professor Oak: [#surprised] Oh so you are a {{player_gender}}.
+```
+Unknown tags are ignored. To add an expression, draw both frames into `faces/` and add an entry to `NPC.FACES`.
 
 ## TriggerArea
 `TriggerArea` is an `Area3D` on Collision Mask 2 that detects `Player` entering the area. It has an empty `CollisionShape3D` child. Create a new inherited scene, fill the collision, and extend the script (can be saved on the level's directory). Define security gates and actions taken when a player enters through `handle()` which takes the entering `Player`.
