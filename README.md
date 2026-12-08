@@ -3,7 +3,7 @@
 # BaseGame
 Many game developers (including me) have great ideas to create their own game but ended up with an unfinished abandoned project. A game not only comprises from lines of codes, it has art, music, storyline, aspects which are impossible for me alone to master.
 
-This project is not meant of creating a game. As a programmer, BaseGame serves as a space for me to built systems, learning and understanding how game mechanics work.
+This project is not meant of creating a game. As a programmer, BaseGame serves as a space for me to built systems, learning and understanding how game mechanics work in a 3D environment.
 
 Check out [basegame.ralfazza.com](https://basegame.ralfazza.com) to play demo levels created using the systems I've built.
 
@@ -108,6 +108,58 @@ Professor Oak: [#happy] Welcome to the world of Pokemon!
 Professor Oak: [#surprised] Oh so you are a {{player_gender}}.
 ```
 Unknown tags are ignored. To add an expression, draw both frames into `faces/` and add an entry to `NPC.FACES`.
+
+## Audio - AudioManager, SoundData
+Every sound goes through the `AudioManager` autoload (`audio/audio_manager.gd`).
+
+### Buses
+```
+Master         fixed at 100%, not a setting
+├── Music      level music, crossfades between tracks
+└── SFX
+    ├── World  doors, items, footsteps
+    ├── UI     clicks, panels
+    └── Voice  dialogue blips
+```
+The player sets Music and SFX on the Audio tab of the [Esc] menu. Each slider has five steps: 0, 25, 50, 75 and 100%. Setting a slider to 0 mutes that bus. Volumes are saved to `user://settings.cfg`. By default:
+* Music gets quieter while a conversation is open.
+* Music is muffled while the pause menu is open.
+* Game goes silent when its window loses focus.
+* Every button in the game clicks when pressed.
+
+### Playing sounds
+| Call | Use |
+| - | - |
+| `AudioManager.play_sfx(sound)` | Plays a sound flat, for UI and the player's own sounds |
+| `AudioManager.play_sfx(sound, global_position)` | Plays a 3D sound at that point |
+| `AudioManager.play_music(stream)` | Crossfades to a track. Asking for the track already playing does nothing, so a level can call it in `_ready()` |
+
+`sound` is either a plain `AudioStream` (a `.wav`/`.ogg`) or a `SoundData` resource (`.tres`). A `SoundData` holds:
+* several variations, picked at random and never the same one twice in a row;
+* a volume;
+* a pitch range;
+* a bus;
+* a cooldown, so a sound can't stack on itself.
+
+Use a `SoundData` for anything played often, such as footsteps, impacts and clicks.
+
+### Pools
+A player node (`AudioStreamPlayer` or `AudioStreamPlayer3D`) plays one sound at a time. Instead of creating a node for every sound, `AudioManager` creates a fixed set of players at startup and reuses them:
+* `POOL_2D` (8): flat players, for sounds played without a position.
+* `POOL_3D` (16): 3D players, moved to the position given to `play_sfx`. These sounds get quieter with distance and stop at the sound's `max_distance`, in metres.
+
+Each call takes the next player in turn, going back to the first after the last. If every player is busy, the oldest sound is cut off. The pool size is the most sounds of each kind that can play at once. Raise it if sounds start cutting each other off.
+
+### Footsteps
+The player steps about every 1.9 m on the floor and once on landing. A floor picks its sound through metadata: `footstep = "tile"` plays tile steps, and anything else plays wood. To set it, add the metadata in the Inspector, or call `set_meta(&"footstep", "tile")` on floors built in code.
+
+### Files
+```
+audio/
+├── music/         one .ogg per level or menu (looping)
+└── sfx/           shared sounds: ui/, player/, world/, voice/ (+ their SoundData .tres)
+```
+A sound that belongs to one object sits next to that object, for example `vault_door/vault_open.wav`. All current audio is synthesised by `tools/generate_audio.py` (`python3 tools/generate_audio.py [name filter]`). `audio/CREDITS.md` lists where each file comes from.
 
 ## TriggerArea
 `TriggerArea` is an `Area3D` on Collision Mask 2 that detects `Player` entering the area. It has an empty `CollisionShape3D` child. Create a new inherited scene, fill the collision, and extend the script (can be saved on the level's directory). Define security gates and actions taken when a player enters through `handle()` which takes the entering `Player`.
