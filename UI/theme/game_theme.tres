@@ -81,6 +81,45 @@ border_color = Color(0.42, 0.4, 0.357, 1)
 color = Color(0.42, 0.4, 0.357, 1)
 thickness = 2
 
+[sub_resource type="Gradient" id="grabber_colour"]
+colors = PackedColorArray(0.051, 0.047, 0.043, 1, 0.051, 0.047, 0.043, 1)
+
+[sub_resource type="GradientTexture2D" id="grabber"]
+gradient = SubResource("grabber_colour")
+width = 14
+height = 30
+
+[sub_resource type="Gradient" id="grabber_hover_colour"]
+colors = PackedColorArray(0.42, 0.4, 0.357, 1, 0.42, 0.4, 0.357, 1)
+
+[sub_resource type="GradientTexture2D" id="grabber_hover"]
+gradient = SubResource("grabber_hover_colour")
+width = 14
+height = 30
+
+[sub_resource type="Gradient" id="tick_colour"]
+colors = PackedColorArray(0.42, 0.4, 0.357, 1, 0.42, 0.4, 0.357, 1)
+
+[sub_resource type="GradientTexture2D" id="tick"]
+gradient = SubResource("tick_colour")
+width = 2
+height = 8
+
+[sub_resource type="StyleBoxFlat" id="slider_fill"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.051, 0.047, 0.043, 1)
+
+[sub_resource type="StyleBoxFlat" id="slider_track"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.965, 0.945, 0.898, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.42, 0.4, 0.357, 1)
+
 [sub_resource type="StyleBoxFlat" id="edit_focus"]
 content_margin_left = 16.0
 content_margin_top = 10.0
@@ -142,6 +181,15 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.765, 0.737, 0.675, 1)
 
+[sub_resource type="StyleBoxFlat" id="tab_panel"]
+content_margin_left = 0.0
+content_margin_top = 24.0
+content_margin_right = 0.0
+content_margin_bottom = 8.0
+draw_center = false
+border_width_top = 2
+border_color = Color(0.051, 0.047, 0.043, 1)
+
 [sub_resource type="StyleBoxFlat" id="tooltip"]
 content_margin_left = 12.0
 content_margin_top = 8.0
@@ -192,6 +240,13 @@ GridContainer/constants/v_separation = 8
 HBoxContainer/constants/separation = 12
 HSeparator/constants/separation = 16
 HSeparator/styles/separator = SubResource("sep")
+HSlider/constants/center_grabber = 1
+HSlider/icons/grabber = SubResource("grabber")
+HSlider/icons/grabber_highlight = SubResource("grabber_hover")
+HSlider/icons/tick = SubResource("tick")
+HSlider/styles/grabber_area = SubResource("slider_fill")
+HSlider/styles/grabber_area_highlight = SubResource("slider_fill")
+HSlider/styles/slider = SubResource("slider_track")
 HeaderLabel/base_type = &"Label"
 HeaderLabel/colors/font_color = Color(0.051, 0.047, 0.043, 1)
 HeaderLabel/font_sizes/font_size = 96
@@ -217,6 +272,15 @@ ProgressBar/styles/background = SubResource("bar_bg")
 ProgressBar/styles/fill = SubResource("bar_fill")
 SlotPanel/base_type = &"PanelContainer"
 SlotPanel/styles/panel = SubResource("panel_slot")
+TabContainer/colors/font_hovered_color = Color(0.051, 0.047, 0.043, 1)
+TabContainer/colors/font_selected_color = Color(0.925, 0.898, 0.835, 1)
+TabContainer/colors/font_unselected_color = Color(0.42, 0.4, 0.357, 1)
+TabContainer/constants/side_margin = 0
+TabContainer/styles/panel = SubResource("tab_panel")
+TabContainer/styles/tab_focus = SubResource("focus")
+TabContainer/styles/tab_hovered = SubResource("btn_hover")
+TabContainer/styles/tab_selected = SubResource("btn_pressed")
+TabContainer/styles/tab_unselected = SubResource("btn_normal")
 TooltipLabel/colors/font_color = Color(0.051, 0.047, 0.043, 1)
 TooltipPanel/styles/panel = SubResource("tooltip")
 VBoxContainer/constants/separation = 12
