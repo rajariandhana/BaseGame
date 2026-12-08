@@ -21,6 +21,7 @@ const MARGIN: float = 1.5
 @onready var player: Node3D = $Player
 
 func _ready() -> void:
+	AudioManager.play_music(preload("res://audio/music/main_menu.ogg"))
 	var items: Array = ItemDB.items.values()
 	items.sort_custom(func(a: ItemData, b: ItemData) -> bool: return a.display_name < b.display_name)
 	var width: float = maxf(items.size() * SPACING + MARGIN * 2.0, 6.0)
@@ -36,6 +37,7 @@ func build_room(width: float) -> void:
 	# same tiles as the walls and ceiling
 	var floor_box := add_box(Vector3(0, -0.5, centre_z), Vector3(width, 1, ROOM_DEPTH), wall_material)
 	floor_box.add_to_group(&"ItemZone")
+	floor_box.set_meta(&"footstep", "tile")
 	add_box(Vector3(0, ROOM_HEIGHT + 0.1, centre_z), Vector3(width, 0.2, ROOM_DEPTH), wall_material)
 	add_box(Vector3(0, ROOM_HEIGHT / 2.0, centre_z - ROOM_DEPTH / 2.0 - 0.1), Vector3(width, ROOM_HEIGHT, 0.2), wall_material)
 	add_box(Vector3(0, ROOM_HEIGHT / 2.0, centre_z + ROOM_DEPTH / 2.0 + 0.1), Vector3(width, ROOM_HEIGHT, 0.2), wall_material)

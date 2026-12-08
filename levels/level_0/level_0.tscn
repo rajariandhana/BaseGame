@@ -478,6 +478,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.85, -0.5, 0)
 use_collision = true
 size = Vector3(3.3, 1, 3.6)
 material = SubResource("StandardMaterial3D_steel_dark")
+metadata/footstep = "tile"
 
 [node name="Ceiling" type="CSGBox3D" parent="Vault" unique_id=1018433984]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.85, 2.9, 0)
@@ -725,6 +726,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3, -0.5, 0)
 use_collision = true
 size = Vector3(6.2, 1, 6.4)
 material = SubResource("ShaderMaterial_lab_floor")
+metadata/footstep = "tile"
 
 [node name="Ceiling" type="CSGBox3D" parent="Lab" unique_id=1557830921]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3, 3.1, 0)

@@ -52,6 +52,7 @@ func show_end_card() -> void:
 	tween.tween_property(centre, "modulate:a", 1.0, 0.6).set_delay(0.3)
 
 func show_toast(text: String) -> void:
+	AudioManager.play_sfx(preload("res://audio/sfx/ui/deny.wav"))
 	if toast == null:
 		var layer := CanvasLayer.new()
 		add_child(layer)

@@ -12,6 +12,7 @@ const OPEN_ANGLE: float = -95.0
 const OPEN_TIME: float = 2.2
 
 func _on_solved() -> void:
+	AudioManager.play_sfx(preload("res://interactables/module/vault_door/vault_open.wav"), global_position)
 	var tween: Tween = create_tween()
 	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_property(self, "rotation:y", deg_to_rad(OPEN_ANGLE), OPEN_TIME)

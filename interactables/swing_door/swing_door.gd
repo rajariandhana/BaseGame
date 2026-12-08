@@ -12,6 +12,11 @@ class_name SwingDoor
 # A key item with the same door_id unlocks it (items/key/key.gd)
 @export var door_id: String = ""
 
+const OPEN_SOUND: AudioStream = preload("res://audio/sfx/world/door_open.wav")
+const CLOSE_SOUND: AudioStream = preload("res://audio/sfx/world/door_close.wav")
+const LOCKED_SOUND: AudioStream = preload("res://audio/sfx/world/door_locked.wav")
+const UNLOCK_SOUND: AudioStream = preload("res://audio/sfx/world/unlock.wav")
+
 var is_open: bool = false
 var is_moving: bool = false
 var closed_rotation_y: float
@@ -29,7 +34,11 @@ func _ready_interactable() -> void:
 	set_locked(is_locked)
 
 func interact(action: Inputs.Keys, body: Node) -> void:
-	if action == Inputs.Keys.E and not is_locked:
+	if action != Inputs.Keys.E:
+		return
+	if is_locked:
+		AudioManager.play_sfx(LOCKED_SOUND, global_position)
+	else:
 		toggle_open()
 
 func unlock() -> void:
@@ -40,6 +49,7 @@ func toggle_lock(key_door_id: String) -> void:
 	if key_door_id != door_id or is_open or is_moving:
 		return
 	set_locked(not is_locked)
+	AudioManager.play_sfx(UNLOCK_SOUND, global_position)
 
 func set_locked(locked: bool) -> void:
 	is_locked = locked
@@ -55,6 +65,8 @@ func toggle_open() -> void:
 		return
 	is_moving = true
 	is_open = !is_open
+	if is_open:
+		AudioManager.play_sfx(OPEN_SOUND, global_position)
 	var target: float = deg_to_rad(open_angle_deg) if is_open else 0.0
 	set_moving(true)
 	var tween: Tween = create_tween()
@@ -62,6 +74,8 @@ func toggle_open() -> void:
 	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_method(set_open_angle, open_angle, target, duration)
 	await tween.finished
+	if not is_open:
+		AudioManager.play_sfx(CLOSE_SOUND, global_position)
 	set_moving(false)
 	interactions[Inputs.Keys.E] = "Close" if is_open else "Open"
 	is_moving = false

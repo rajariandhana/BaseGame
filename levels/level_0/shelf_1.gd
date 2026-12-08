@@ -15,6 +15,7 @@ func pull(book: Book, pullable: bool) -> void:
 	if check():
 		is_open = true
 		animation_player.play("open_shelf")
+		AudioManager.play_sfx(preload("res://levels/level_0/bookshelf_slide.wav"), global_position)
 		opened.emit()
 
 func check() -> bool:

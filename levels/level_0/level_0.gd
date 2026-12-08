@@ -17,8 +17,11 @@ extends Node3D
 # "Level 0 complete" on the lab's far wall, shown once the recruitment file is taken
 @onready var complete_sign: Node3D = $Lab/CompleteSign
 
+const MUSIC: AudioStream = preload("res://audio/music/level_0_study.ogg")
+
 func _ready() -> void:
 	GameManager.reset_level_0()
+	AudioManager.play_music(MUSIC)
 	shelf.opened.connect(func() -> void: GameManager.shelf_open = true)
 	vault_door.solved.connect(func(_module: Module) -> void: GameManager.vault_open = true)
 	files.taken.connect(func() -> void:

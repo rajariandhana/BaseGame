@@ -8,6 +8,7 @@ class_name LightSwitch
 @onready var rocker: MeshInstance3D = $Rocker
 
 const ROCKER_ANGLE: float = 12.0
+const CLICK_SOUND: AudioStream = preload("res://audio/sfx/world/light_switch.wav")
 
 func _ready_interactable() -> void:
 	apply_state()
@@ -15,6 +16,7 @@ func _ready_interactable() -> void:
 func interact(action: Inputs.Keys, body: Node) -> void:
 	if action == Inputs.Keys.E:
 		is_on = !is_on
+		AudioManager.play_sfx(CLICK_SOUND, global_position)
 		apply_state()
 
 func apply_state() -> void:
