@@ -31,6 +31,8 @@
 [ext_resource type="PackedScene" path="res://items/candle/candle.tscn" id="39_candle"]
 [ext_resource type="PackedScene" path="res://items/hourglass/hourglass.tscn" id="40_hourglass"]
 [ext_resource type="PackedScene" path="res://static_items/shelf_decor/shelf_decor.tscn" id="41_shelf_decor"]
+[ext_resource type="Shader" uid="uid://c2ua2x3qc8rm3" path="res://world/materials/tile.gdshader" id="42_tile_shader"]
+[ext_resource type="FontFile" uid="uid://c6u7ylitj0ddw" path="res://UI/fonts/monogram/monogram-extended.ttf" id="43_monogram"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wood"]
 render_priority = 0
@@ -159,8 +161,59 @@ roughness = 0.8
 albedo_color = Color(0.85, 0.66, 0.24, 1)
 roughness = 0.6
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lab_floor"]
+render_priority = 0
+shader = ExtResource("42_tile_shader")
+shader_parameter/tile_color = Color(0.62, 0.66, 0.68, 1)
+shader_parameter/tile_color_alt = Color(0.55, 0.6, 0.62, 1)
+shader_parameter/grout_color = Color(0.42, 0.45, 0.47, 1)
+shader_parameter/tile_size = 0.6
+shader_parameter/grout_width = 0.006
+shader_parameter/alt_ratio = 0.35
+shader_parameter/roughness_value = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lab_ceiling"]
+render_priority = 0
+shader = ExtResource("42_tile_shader")
+shader_parameter/tile_color = Color(0.82, 0.83, 0.82, 1)
+shader_parameter/tile_color_alt = Color(0.79, 0.8, 0.79, 1)
+shader_parameter/grout_color = Color(0.75, 0.77, 0.78, 1)
+shader_parameter/tile_size = 0.6
+shader_parameter/grout_width = 0.03
+shader_parameter/alt_ratio = 0.1
+shader_parameter/roughness_value = 0.9
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lab_wall"]
+render_priority = 0
+shader = ExtResource("42_tile_shader")
+shader_parameter/tile_color = Color(0.86, 0.89, 0.89, 1)
+shader_parameter/tile_color_alt = Color(0.8, 0.85, 0.86, 1)
+shader_parameter/grout_color = Color(0.7, 0.73, 0.74, 1)
+shader_parameter/tile_size = 0.6
+shader_parameter/grout_width = 0.006
+shader_parameter/alt_ratio = 0.15
+shader_parameter/roughness_value = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lab_base"]
+albedo_color = Color(0.3, 0.33, 0.36, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lab_stripe"]
+albedo_color = Color(0.16, 0.55, 0.58, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lab_panel"]
+albedo_color = Color(0.95, 0.98, 1, 1)
+emission_enabled = true
+emission = Color(0.9, 0.96, 1, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_lab_panel"]
+material = SubResource("StandardMaterial3D_lab_panel")
+size = Vector3(1.2, 0.03, 0.6)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_exit"]
-size = Vector3(0.6, 2, 1.2)
+size = Vector3(0.8, 2, 6)
 
 [node name="Level0" type="Node3D" unique_id=893652220]
 script = ExtResource("19_level")
@@ -425,6 +478,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.85, -0.5, 0)
 use_collision = true
 size = Vector3(3.3, 1, 3.6)
 material = SubResource("StandardMaterial3D_steel_dark")
+metadata/footstep = "tile"
 
 [node name="Ceiling" type="CSGBox3D" parent="Vault" unique_id=1018433984]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.85, 2.9, 0)
@@ -503,157 +557,157 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.75, 0.25, 1.25)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar15" type="CSGBox3D" parent="Vault/Gold"]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -5.07, 0.05, 1.32)
+[node name="Bar15" type="CSGBox3D" parent="Vault/Gold" unique_id=646619607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.07, 0.05, 1.32)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar16" type="CSGBox3D" parent="Vault/Gold"]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -5.07, 0.05, 1.48)
+[node name="Bar16" type="CSGBox3D" parent="Vault/Gold" unique_id=777942117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.07, 0.05, 1.48)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar17" type="CSGBox3D" parent="Vault/Gold"]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -4.79, 0.05, 1.32)
+[node name="Bar17" type="CSGBox3D" parent="Vault/Gold" unique_id=1367196941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.79, 0.05, 1.32)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar18" type="CSGBox3D" parent="Vault/Gold"]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -4.79, 0.05, 1.48)
+[node name="Bar18" type="CSGBox3D" parent="Vault/Gold" unique_id=1312964585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.79, 0.05, 1.48)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar19" type="CSGBox3D" parent="Vault/Gold"]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -4.51, 0.05, 1.32)
+[node name="Bar19" type="CSGBox3D" parent="Vault/Gold" unique_id=1900609019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.51, 0.05, 1.32)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar20" type="CSGBox3D" parent="Vault/Gold"]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -4.51, 0.05, 1.48)
+[node name="Bar20" type="CSGBox3D" parent="Vault/Gold" unique_id=765376488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.51, 0.05, 1.48)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar21" type="CSGBox3D" parent="Vault/Gold"]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -4.23, 0.05, 1.32)
+[node name="Bar21" type="CSGBox3D" parent="Vault/Gold" unique_id=2071186233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.23, 0.05, 1.32)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar22" type="CSGBox3D" parent="Vault/Gold"]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -4.23, 0.05, 1.48)
+[node name="Bar22" type="CSGBox3D" parent="Vault/Gold" unique_id=683702422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.23, 0.05, 1.48)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar23" type="CSGBox3D" parent="Vault/Gold"]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -4.93, 0.15, 1.4)
+[node name="Bar23" type="CSGBox3D" parent="Vault/Gold" unique_id=651186148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.93, 0.15, 1.4)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar24" type="CSGBox3D" parent="Vault/Gold"]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -4.65, 0.15, 1.4)
+[node name="Bar24" type="CSGBox3D" parent="Vault/Gold" unique_id=895712748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.65, 0.15, 1.4)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar25" type="CSGBox3D" parent="Vault/Gold"]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -4.37, 0.15, 1.4)
+[node name="Bar25" type="CSGBox3D" parent="Vault/Gold" unique_id=851088666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.37, 0.15, 1.4)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar26" type="CSGBox3D" parent="Vault/Gold"]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -4.79, 0.25, 1.4)
+[node name="Bar26" type="CSGBox3D" parent="Vault/Gold" unique_id=1974562325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.79, 0.25, 1.4)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar27" type="CSGBox3D" parent="Vault/Gold"]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -4.51, 0.25, 1.4)
+[node name="Bar27" type="CSGBox3D" parent="Vault/Gold" unique_id=568116450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.51, 0.25, 1.4)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar28" type="CSGBox3D" parent="Vault/Gold"]
-transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -4.65, 0.35, 1.4)
+[node name="Bar28" type="CSGBox3D" parent="Vault/Gold" unique_id=2081363275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.65, 0.35, 1.4)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar29" type="CSGBox3D" parent="Vault/Gold"]
+[node name="Bar29" type="CSGBox3D" parent="Vault/Gold" unique_id=1496981729]
 transform = Transform3D(0.9511, 0, 0.309, 0, 1, 0, -0.309, 0, 0.9511, -5.25, 0.05, 1.32)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar30" type="CSGBox3D" parent="Vault/Gold"]
-transform = Transform3D(0.9135, 0, -0.4067, 0, 1, 0, 0.4067, 0, 0.9135, -4.0, 0.05, 1.12)
+[node name="Bar30" type="CSGBox3D" parent="Vault/Gold" unique_id=110316531]
+transform = Transform3D(0.9135, 0, -0.4067, 0, 1, 0, 0.4067, 0, 0.9135, -4, 0.05, 1.12)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar31" type="CSGBox3D" parent="Vault/Gold"]
+[node name="Bar31" type="CSGBox3D" parent="Vault/Gold" unique_id=444913478]
 transform = Transform3D(0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, 0.342, -6.05, 0.05, -0.8)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar100" type="CSGBox3D" parent="Vault/Gold"]
+[node name="Bar100" type="CSGBox3D" parent="Vault/Gold" unique_id=1558819329]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.23, 0.05, -1.38)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar101" type="CSGBox3D" parent="Vault/Gold"]
+[node name="Bar101" type="CSGBox3D" parent="Vault/Gold" unique_id=8835262]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.23, 0.05, -1.22)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar102" type="CSGBox3D" parent="Vault/Gold"]
+[node name="Bar102" type="CSGBox3D" parent="Vault/Gold" unique_id=874831671]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.23, 0.05, -1.06)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar103" type="CSGBox3D" parent="Vault/Gold"]
+[node name="Bar103" type="CSGBox3D" parent="Vault/Gold" unique_id=8815822]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.95, 0.05, -1.38)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar104" type="CSGBox3D" parent="Vault/Gold"]
+[node name="Bar104" type="CSGBox3D" parent="Vault/Gold" unique_id=375050421]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.95, 0.05, -1.22)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar105" type="CSGBox3D" parent="Vault/Gold"]
+[node name="Bar105" type="CSGBox3D" parent="Vault/Gold" unique_id=807917352]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.95, 0.05, -1.06)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar106" type="CSGBox3D" parent="Vault/Gold"]
+[node name="Bar106" type="CSGBox3D" parent="Vault/Gold" unique_id=890844022]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.67, 0.05, -1.38)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar107" type="CSGBox3D" parent="Vault/Gold"]
+[node name="Bar107" type="CSGBox3D" parent="Vault/Gold" unique_id=1296398414]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.67, 0.05, -1.22)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar108" type="CSGBox3D" parent="Vault/Gold"]
+[node name="Bar108" type="CSGBox3D" parent="Vault/Gold" unique_id=241107183]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.67, 0.05, -1.06)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar109" type="CSGBox3D" parent="Vault/Gold"]
+[node name="Bar109" type="CSGBox3D" parent="Vault/Gold" unique_id=176385659]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.09, 0.15, -1.3)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar110" type="CSGBox3D" parent="Vault/Gold"]
+[node name="Bar110" type="CSGBox3D" parent="Vault/Gold" unique_id=1290531693]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.09, 0.15, -1.14)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar111" type="CSGBox3D" parent="Vault/Gold"]
+[node name="Bar111" type="CSGBox3D" parent="Vault/Gold" unique_id=465421966]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.81, 0.15, -1.3)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar112" type="CSGBox3D" parent="Vault/Gold"]
+[node name="Bar112" type="CSGBox3D" parent="Vault/Gold" unique_id=1533693519]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.81, 0.15, -1.14)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
 
-[node name="Bar113" type="CSGBox3D" parent="Vault/Gold"]
+[node name="Bar113" type="CSGBox3D" parent="Vault/Gold" unique_id=833762428]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.95, 0.25, -1.22)
 size = Vector3(0.26, 0.1, 0.14)
 material = SubResource("StandardMaterial3D_gold")
@@ -665,43 +719,171 @@ light_energy = 1.2
 shadow_enabled = true
 omni_range = 4.5
 
-[node name="Vestibule" type="Node3D" parent="." unique_id=1495525786]
+[node name="Lab" type="Node3D" parent="." unique_id=1300045945]
 
-[node name="Floor" type="CSGBox3D" parent="Vestibule" unique_id=795779492]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, -0.5, 0)
+[node name="Floor" type="CSGBox3D" parent="Lab" unique_id=1012347549 groups=["ItemZone"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3, -0.5, 0)
 use_collision = true
-size = Vector3(1.4, 1, 1.8)
-material = SubResource("ShaderMaterial_wood")
+size = Vector3(6.2, 1, 6.4)
+material = SubResource("ShaderMaterial_lab_floor")
+metadata/footstep = "tile"
 
-[node name="Ceiling" type="CSGBox3D" parent="Vestibule" unique_id=39011661]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2.7, 0)
+[node name="Ceiling" type="CSGBox3D" parent="Lab" unique_id=1557830921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3, 3.1, 0)
 use_collision = true
-size = Vector3(1.6, 0.2, 2)
-material = SubResource("StandardMaterial3D_ceiling")
+size = Vector3(6.2, 0.2, 6.4)
+material = SubResource("ShaderMaterial_lab_ceiling")
 
-[node name="WallBack" parent="Vestibule" unique_id=609199048 instance=ExtResource("10_roomwall")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.7, 0, 0)
-size = Vector3(2, 2.6, 0.2)
+[node name="WallNorth" type="CSGBox3D" parent="Lab" unique_id=698802155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3, 1.5, -3.1)
+use_collision = true
+size = Vector3(6.2, 3, 0.2)
+material = SubResource("ShaderMaterial_lab_wall")
 
-[node name="WallLeft" parent="Vestibule" unique_id=199279691 instance=ExtResource("10_roomwall")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0, -0.8)
-size = Vector3(1.4, 2.6, 0.2)
+[node name="WallSouth" type="CSGBox3D" parent="Lab" unique_id=983575034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3, 1.5, 3.1)
+use_collision = true
+size = Vector3(6.2, 3, 0.2)
+material = SubResource("ShaderMaterial_lab_wall")
 
-[node name="WallRight" parent="Vestibule" unique_id=1927546783 instance=ExtResource("10_roomwall")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0, 0.8)
-size = Vector3(1.4, 2.6, 0.2)
+[node name="WallEast" type="CSGBox3D" parent="Lab" unique_id=516788862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.3, 1.5, 0)
+use_collision = true
+size = Vector3(0.2, 3, 6.4)
+material = SubResource("ShaderMaterial_lab_wall")
 
-[node name="Light" type="OmniLight3D" parent="Vestibule" unique_id=283254711]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2.2, 0)
-light_color = Color(1, 0.9, 0.75, 1)
+[node name="WallWest" type="CSGCombiner3D" parent="Lab" unique_id=272803197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.22, 1.5, 0)
+
+[node name="Lining" type="CSGBox3D" parent="Lab/WallWest" unique_id=603120803]
+size = Vector3(0.04, 3, 6)
+material = SubResource("ShaderMaterial_lab_wall")
+
+[node name="Doorway" type="CSGBox3D" parent="Lab/WallWest" unique_id=1730081162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+operation = 2
+size = Vector3(0.2, 2, 0.8)
+
+[node name="FrameLeft" type="CSGBox3D" parent="Lab" unique_id=127494424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.26, 1.03, -0.43)
+size = Vector3(0.04, 2.06, 0.06)
+material = SubResource("StandardMaterial3D_lab_base")
+
+[node name="FrameRight" type="CSGBox3D" parent="Lab" unique_id=245017852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.26, 1.03, 0.43)
+size = Vector3(0.04, 2.06, 0.06)
+material = SubResource("StandardMaterial3D_lab_base")
+
+[node name="FrameTop" type="CSGBox3D" parent="Lab" unique_id=1822231478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.26, 2.03, 0)
+size = Vector3(0.04, 0.06, 0.92)
+material = SubResource("StandardMaterial3D_lab_base")
+
+[node name="StripeNorth" type="CSGBox3D" parent="Lab" unique_id=2054541265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 1.05, -2.99)
+size = Vector3(6, 0.12, 0.02)
+material = SubResource("StandardMaterial3D_lab_stripe")
+
+[node name="StripeSouth" type="CSGBox3D" parent="Lab" unique_id=398914024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 1.05, 2.99)
+size = Vector3(6, 0.12, 0.02)
+material = SubResource("StandardMaterial3D_lab_stripe")
+
+[node name="StripeEast" type="CSGBox3D" parent="Lab" unique_id=602839810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.19, 1.05, 0)
+size = Vector3(0.02, 0.12, 6)
+material = SubResource("StandardMaterial3D_lab_stripe")
+
+[node name="StripeWestA" type="CSGBox3D" parent="Lab" unique_id=840360315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 1.05, -1.725)
+size = Vector3(0.02, 0.12, 2.55)
+material = SubResource("StandardMaterial3D_lab_stripe")
+
+[node name="StripeWestB" type="CSGBox3D" parent="Lab" unique_id=122248728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 1.05, 1.725)
+size = Vector3(0.02, 0.12, 2.55)
+material = SubResource("StandardMaterial3D_lab_stripe")
+
+[node name="BaseNorth" type="CSGBox3D" parent="Lab" unique_id=1752932638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0.05, -2.99)
+size = Vector3(6, 0.1, 0.02)
+material = SubResource("StandardMaterial3D_lab_base")
+
+[node name="BaseSouth" type="CSGBox3D" parent="Lab" unique_id=1524977670]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0.05, 2.99)
+size = Vector3(6, 0.1, 0.02)
+material = SubResource("StandardMaterial3D_lab_base")
+
+[node name="BaseEast" type="CSGBox3D" parent="Lab" unique_id=423337062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.19, 0.05, 0)
+size = Vector3(0.02, 0.1, 6)
+material = SubResource("StandardMaterial3D_lab_base")
+
+[node name="BaseWestA" type="CSGBox3D" parent="Lab" unique_id=81035211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 0.05, -1.725)
+size = Vector3(0.02, 0.1, 2.55)
+material = SubResource("StandardMaterial3D_lab_base")
+
+[node name="BaseWestB" type="CSGBox3D" parent="Lab" unique_id=98698199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 0.05, 1.725)
+size = Vector3(0.02, 0.1, 2.55)
+material = SubResource("StandardMaterial3D_lab_base")
+
+[node name="Panel1" type="MeshInstance3D" parent="Lab" unique_id=978873612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 2.985, -1.5)
+mesh = SubResource("BoxMesh_lab_panel")
+
+[node name="Panel2" type="MeshInstance3D" parent="Lab" unique_id=1505622415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 2.985, 1.5)
+mesh = SubResource("BoxMesh_lab_panel")
+
+[node name="Panel3" type="MeshInstance3D" parent="Lab" unique_id=1257542790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 2.985, -1.5)
+mesh = SubResource("BoxMesh_lab_panel")
+
+[node name="Panel4" type="MeshInstance3D" parent="Lab" unique_id=1364163889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 2.985, 1.5)
+mesh = SubResource("BoxMesh_lab_panel")
+
+[node name="Light1" type="OmniLight3D" parent="Lab" unique_id=1381245992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 2.6, 0)
+light_color = Color(0.92, 0.97, 1, 1)
+light_energy = 0.5
 shadow_enabled = true
-omni_range = 3.0
 
-[node name="Exit" type="Area3D" parent="Vestibule" unique_id=624239208]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 0, 0)
+[node name="Light2" type="OmniLight3D" parent="Lab" unique_id=317230426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 2.6, 0)
+light_color = Color(0.92, 0.97, 1, 1)
+light_energy = 0.5
+shadow_enabled = true
+
+[node name="CompleteSign" type="Node3D" parent="Lab" unique_id=731744482]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.17, 0, 0)
+visible = false
+
+[node name="Title" type="Label3D" parent="Lab/CompleteSign" unique_id=162357243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+texture_filter = 0
+modulate = Color(0.051, 0.047, 0.043, 1)
+text = "LEVEL 0 COMPLETE"
+font = ExtResource("43_monogram")
+font_size = 160
+outline_size = 0
+
+[node name="Subtitle" type="Label3D" parent="Lab/CompleteSign" unique_id=1078137660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+texture_filter = 0
+modulate = Color(0.16, 0.55, 0.58, 1)
+text = "Recruitment test passed"
+font = ExtResource("43_monogram")
+font_size = 64
+outline_size = 0
+
+[node name="Exit" type="Area3D" parent="Lab" unique_id=222099458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, 0, 0)
 script = ExtResource("25_exit")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Vestibule/Exit" unique_id=1988869638]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Lab/Exit" unique_id=1942954083]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_exit")
 
@@ -709,4 +891,4 @@ shape = SubResource("BoxShape3D_exit")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.98, 0.52, 2.32)
 freeze = true
 
-[connection signal="body_entered" from="Vestibule/Exit" to="Vestibule/Exit" method="_on_body_entered"]
+[connection signal="body_entered" from="Lab/Exit" to="Lab/Exit" method="_on_body_entered"]

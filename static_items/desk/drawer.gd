@@ -8,6 +8,11 @@ class_name Drawer
 @export var locked: bool = false
 @export var lock_id: String = ""
 
+const OPEN_SOUND: AudioStream = preload("res://audio/sfx/world/drawer_open.wav")
+const CLOSE_SOUND: AudioStream = preload("res://audio/sfx/world/drawer_close.wav")
+const LOCKED_SOUND: AudioStream = preload("res://audio/sfx/world/door_locked.wav")
+const UNLOCK_SOUND: AudioStream = preload("res://audio/sfx/world/unlock.wav")
+
 var is_pulled: bool = false
 var is_moving: bool = false
 var closed_position: Vector3
@@ -31,6 +36,7 @@ func toggle_lock(key_id: String) -> void:
 	if key_id != lock_id or lock_id.is_empty() or is_pulled or is_moving:
 		return
 	locked = not locked
+	AudioManager.play_sfx(UNLOCK_SOUND, global_position)
 	update_prompt()
 
 func update_prompt() -> void:
@@ -44,6 +50,7 @@ func rattle() -> void:
 	if is_moving:
 		return
 	is_moving = true
+	AudioManager.play_sfx(LOCKED_SOUND, global_position)
 	var tween: Tween = create_tween()
 	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.tween_property(self, "position", closed_position + transform.basis.z.normalized() * 0.012, 0.05)
@@ -56,6 +63,7 @@ func toggle_pull() -> void:
 		return
 	is_moving = true
 	is_pulled = !is_pulled
+	AudioManager.play_sfx(OPEN_SOUND if is_pulled else CLOSE_SOUND, global_position)
 	var target: Vector3 = closed_position
 	if is_pulled:
 		target += transform.basis.z.normalized() * pull_distance

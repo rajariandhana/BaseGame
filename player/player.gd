@@ -47,7 +47,7 @@ func _ready() -> void:
 	GameManager.set_player(self)
 	if not inventory.request_drop_equipped.is_connected(drop_item_to_world):
 		inventory.request_drop_equipped.connect(drop_item_to_world)
-	inventory.bind_functions(drop_equipped, equip_from_storage, drop_from_storage)
+	inventory.bind_functions(drop_equipped, equip_from_storage, drop_from_storage, unequip_to_storage)
 	state_machine.init(self)
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -97,6 +97,9 @@ func _physics_process(delta: float) -> void:
 # (Item.hold_position/rotation/scale); the item itself keeps an identity transform,
 # so its own animations still work and physics bodies are never scaled.
 
+const PICKUP_SOUND: AudioStream = preload("res://audio/sfx/world/pickup.wav")
+const IMPACT_SOUND: SoundData = preload("res://audio/sfx/world/impact_soft.tres")
+
 const DROP_REACH: float = 2.0          # how far away an item can be placed on a surface
 const DROP_FORWARD: float = 0.6        # where an item is tossed when not aiming at anything
 const DROP_TOSS_SPEED: float = 1.5     # forward speed given to a tossed item
@@ -107,16 +110,19 @@ func equip(item: Item):
 		stow_equipped()
 	var item_data: ItemData = ItemDB.get_item(item.item_ID)
 	inventory.equip(item_data, item.display_name)
+	AudioManager.play_sfx(PICKUP_SOUND, null, &"World")
 	set_hand(item)
 
-# Puts the held item into storage (keeping its node), or drops it if storage is full
-func stow_equipped() -> void:
+# Puts the held item into storage (keeping its node). If storage is full it's
+# dropped, or with `drop_if_full` off it stays in hand.
+func stow_equipped(drop_if_full: bool = true) -> void:
 	var held: Item = get_equipped()
 	if held == null:
 		return
 	var slot_ID: int = inventory.unequip()
 	if slot_ID == -1:
-		drop_equipped(0, null)
+		if drop_if_full:
+			drop_equipped(0, null)
 		return
 	grip.remove_child(held)
 	inventory.stow(slot_ID, held)
@@ -158,6 +164,7 @@ func pickup(item: Item):
 	var slot_ID: int = inventory.pickup(item_data, item.display_name)
 	if slot_ID == -1:
 		return # storage full: leave the item where it is
+	AudioManager.play_sfx(PICKUP_SOUND, null, &"World")
 	set_item(item, true)
 	if item.get_parent():
 		item.get_parent().remove_child(item)
@@ -211,10 +218,63 @@ func drop_item_to_world(item: Item):
 		body.angular_velocity = Vector3.ZERO
 		if placed:
 			body.linear_velocity = Vector3.ZERO
+			AudioManager.play_sfx(IMPACT_SOUND, drop_position)
 		elif on_surface:
 			body.linear_velocity = velocity # set against a wall: just let it fall
+			thud_on_landing(body)
 		else:
 			body.linear_velocity = velocity + forward * DROP_TOSS_SPEED
+			thud_on_landing(body)
+
+# A tossed item thuds when it first hits something
+func thud_on_landing(body: RigidBody3D) -> void:
+	var was_monitoring: bool = body.contact_monitor
+	body.contact_monitor = true
+	body.max_contacts_reported = maxi(body.max_contacts_reported, 1)
+	body.body_entered.connect(func(_other: Node) -> void:
+		AudioManager.play_sfx(IMPACT_SOUND, body.global_position)
+		body.set_deferred("contact_monitor", was_monitoring), CONNECT_ONE_SHOT)
+
+# ---------------------------------------------------------------------------
+# Footsteps: one every STRIDE metres walked on the floor, plus one on landing.
+# A floor picks its sound with metadata "footstep" ("tile"); anything else is wood.
+
+const STRIDE: float = 1.9
+const FOOTSTEPS: Dictionary[String, SoundData] = {
+	"wood": preload("res://audio/sfx/player/footstep_wood.tres"),
+	"tile": preload("res://audio/sfx/player/footstep_tile.tres"),
+}
+var stride_left: float = STRIDE * 0.5
+var was_on_floor: bool = true
+
+# Called by the Moveable state after move_and_slide()
+func update_footsteps(delta: float) -> void:
+	var on_floor: bool = is_on_floor()
+	if on_floor and not was_on_floor:
+		play_footstep()
+		stride_left = STRIDE * 0.5
+	was_on_floor = on_floor
+	if not on_floor:
+		return
+	var speed: float = Vector2(velocity.x, velocity.z).length()
+	if speed < 0.5:
+		stride_left = STRIDE * 0.5 # next step comes soon after starting to walk
+		return
+	stride_left -= speed * delta
+	if stride_left <= 0.0:
+		stride_left += STRIDE
+		play_footstep()
+
+func play_footstep() -> void:
+	var surface: String = "wood"
+	for i in get_slide_collision_count():
+		var collision: KinematicCollision3D = get_slide_collision(i)
+		if collision.get_normal().y > 0.7:
+			var floor_node: Object = collision.get_collider()
+			if floor_node and floor_node.has_meta(&"footstep"):
+				surface = floor_node.get_meta(&"footstep")
+			break
+	AudioManager.play_sfx(FOOTSTEPS.get(surface, FOOTSTEPS["wood"]))
 
 # Item-space bounds of all of the item's meshes
 func _item_bounds(item: Node3D) -> AABB:
@@ -255,6 +315,10 @@ func equip_from_storage(slot_ID: int, item_data: ItemData):
 		item = item_data.scene.instantiate()
 	equip(item)
 	inventory.remove_from_storage(slot_ID)
+
+# "Unequip" in the equipped slot's menu: back into storage, kept in hand if it's full
+func unequip_to_storage(_slot_ID: int, _item_data: ItemData) -> void:
+	stow_equipped(false)
 
 func drop_from_storage(slot_ID: int, item_data: ItemData):
 	#print("drop_from_storage ", item_data.display_name)

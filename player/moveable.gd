@@ -60,6 +60,7 @@ func handle_move(delta: float) -> void:
 		parent.velocity.y = 0
 
 	parent.move_and_slide()
+	parent.update_footsteps(delta)
 
 func process_input(event: InputEvent) -> State:
 	if event.is_action_pressed("ui_cancel"):

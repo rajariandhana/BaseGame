@@ -1,33 +1,6 @@
-[gd_resource type="Theme" format=3]
+[gd_resource type="Theme" format=3 uid="uid://db5vjllw33sa0"]
 
-; Retro computer theme: black and white monochrome (black text on warm beige-white),
-; square corners and hard pixel shadows. Font is Monogram (CC0, datagoblin): a pixel font
-; drawn on a 16px em, so every font size must be a multiple of 16 to stay crisp.
-; BeigePanel is the 80s computer case look,
-; SlotPanel is a flat inner card for list rows (inventory item slots).
-; Palette:
-;   screen  Color(0.925, 0.898, 0.835)   beige-white screen
-;   ink     Color(0.051, 0.047, 0.043)   near-black text and borders
-;   dim     Color(0.420, 0.400, 0.357)   idle borders, captions
-;   black   Color(0.000, 0.000, 0.000)   black: focus, accents
-;   beige   Color(0.851, 0.824, 0.749)   computer case
-
-[ext_resource type="FontFile" path="res://UI/fonts/monogram/monogram-extended.ttf" id="monogram"]
-
-[sub_resource type="StyleBoxFlat" id="panel"]
-content_margin_left = 32.0
-content_margin_top = 24.0
-content_margin_right = 32.0
-content_margin_bottom = 24.0
-bg_color = Color(0.925, 0.898, 0.835, 0.97)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.051, 0.047, 0.043, 1)
-shadow_color = Color(0, 0, 0, 0.6)
-shadow_size = 1
-shadow_offset = Vector2(8, 8)
+[ext_resource type="FontFile" uid="uid://c6u7ylitj0ddw" path="res://UI/fonts/monogram/monogram-extended.ttf" id="monogram"]
 
 [sub_resource type="StyleBoxFlat" id="panel_beige"]
 content_margin_left = 32.0
@@ -40,53 +13,8 @@ border_width_top = 2
 border_width_right = 4
 border_width_bottom = 4
 border_color = Color(0.471, 0.443, 0.384, 1)
-shadow_color = Color(0, 0, 0, 0.6)
 shadow_size = 1
 shadow_offset = Vector2(8, 8)
-
-[sub_resource type="StyleBoxFlat" id="panel_slot"]
-bg_color = Color(0.851, 0.820, 0.745, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.765, 0.737, 0.675, 1)
-
-[sub_resource type="StyleBoxFlat" id="btn_normal"]
-content_margin_left = 24.0
-content_margin_top = 10.0
-content_margin_right = 24.0
-content_margin_bottom = 10.0
-bg_color = Color(0.925, 0.898, 0.835, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.420, 0.400, 0.357, 1)
-
-[sub_resource type="StyleBoxFlat" id="btn_hover"]
-content_margin_left = 24.0
-content_margin_top = 10.0
-content_margin_right = 24.0
-content_margin_bottom = 10.0
-bg_color = Color(0.851, 0.820, 0.745, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.051, 0.047, 0.043, 1)
-
-[sub_resource type="StyleBoxFlat" id="btn_pressed"]
-content_margin_left = 24.0
-content_margin_top = 10.0
-content_margin_right = 24.0
-content_margin_bottom = 10.0
-bg_color = Color(0.051, 0.047, 0.043, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.051, 0.047, 0.043, 1)
 
 [sub_resource type="StyleBoxFlat" id="btn_disabled"]
 content_margin_left = 24.0
@@ -113,17 +41,84 @@ expand_margin_top = 4.0
 expand_margin_right = 4.0
 expand_margin_bottom = 4.0
 
-[sub_resource type="StyleBoxFlat" id="edit_normal"]
-content_margin_left = 16.0
+[sub_resource type="StyleBoxFlat" id="btn_hover"]
+content_margin_left = 24.0
 content_margin_top = 10.0
-content_margin_right = 16.0
+content_margin_right = 24.0
 content_margin_bottom = 10.0
+bg_color = Color(0.851, 0.82, 0.745, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.051, 0.047, 0.043, 1)
+
+[sub_resource type="StyleBoxFlat" id="btn_pressed"]
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+bg_color = Color(0.051, 0.047, 0.043, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.051, 0.047, 0.043, 1)
+
+[sub_resource type="StyleBoxFlat" id="btn_normal"]
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+bg_color = Color(0.925, 0.898, 0.835, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.42, 0.4, 0.357, 1)
+
+[sub_resource type="StyleBoxLine" id="sep"]
+color = Color(0.42, 0.4, 0.357, 1)
+thickness = 2
+
+[sub_resource type="Gradient" id="grabber_colour"]
+colors = PackedColorArray(0.051, 0.047, 0.043, 1, 0.051, 0.047, 0.043, 1)
+
+[sub_resource type="GradientTexture2D" id="grabber"]
+gradient = SubResource("grabber_colour")
+width = 14
+height = 30
+
+[sub_resource type="Gradient" id="grabber_hover_colour"]
+colors = PackedColorArray(0.42, 0.4, 0.357, 1, 0.42, 0.4, 0.357, 1)
+
+[sub_resource type="GradientTexture2D" id="grabber_hover"]
+gradient = SubResource("grabber_hover_colour")
+width = 14
+height = 30
+
+[sub_resource type="Gradient" id="tick_colour"]
+colors = PackedColorArray(0.42, 0.4, 0.357, 1, 0.42, 0.4, 0.357, 1)
+
+[sub_resource type="GradientTexture2D" id="tick"]
+gradient = SubResource("tick_colour")
+width = 2
+height = 8
+
+[sub_resource type="StyleBoxFlat" id="slider_fill"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.051, 0.047, 0.043, 1)
+
+[sub_resource type="StyleBoxFlat" id="slider_track"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
 bg_color = Color(0.965, 0.945, 0.898, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.420, 0.400, 0.357, 1)
+border_color = Color(0.42, 0.4, 0.357, 1)
 
 [sub_resource type="StyleBoxFlat" id="edit_focus"]
 content_margin_left = 16.0
@@ -137,6 +132,64 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0, 0, 0, 1)
 
+[sub_resource type="StyleBoxFlat" id="edit_normal"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.965, 0.945, 0.898, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.42, 0.4, 0.357, 1)
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+content_margin_left = 32.0
+content_margin_top = 24.0
+content_margin_right = 32.0
+content_margin_bottom = 24.0
+bg_color = Color(0.925, 0.898, 0.835, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.051, 0.047, 0.043, 1)
+shadow_size = 1
+shadow_offset = Vector2(8, 8)
+
+[sub_resource type="StyleBoxFlat" id="bar_bg"]
+bg_color = Color(0.965, 0.945, 0.898, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.42, 0.4, 0.357, 1)
+
+[sub_resource type="StyleBoxFlat" id="bar_fill"]
+bg_color = Color(0.051, 0.047, 0.043, 1)
+expand_margin_left = -4.0
+expand_margin_top = -4.0
+expand_margin_right = -4.0
+expand_margin_bottom = -4.0
+
+[sub_resource type="StyleBoxFlat" id="panel_slot"]
+bg_color = Color(0.851, 0.82, 0.745, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.765, 0.737, 0.675, 1)
+
+[sub_resource type="StyleBoxFlat" id="tab_panel"]
+content_margin_left = 0.0
+content_margin_top = 24.0
+content_margin_right = 0.0
+content_margin_bottom = 8.0
+draw_center = false
+border_width_top = 2
+border_color = Color(0.051, 0.047, 0.043, 1)
+
 [sub_resource type="StyleBoxFlat" id="tooltip"]
 content_margin_left = 12.0
 content_margin_top = 8.0
@@ -149,27 +202,8 @@ border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="bar_bg"]
-bg_color = Color(0.965, 0.945, 0.898, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.420, 0.400, 0.357, 1)
-
-[sub_resource type="StyleBoxFlat" id="bar_fill"]
-bg_color = Color(0.051, 0.047, 0.043, 1)
-expand_margin_left = -4.0
-expand_margin_top = -4.0
-expand_margin_right = -4.0
-expand_margin_bottom = -4.0
-
-[sub_resource type="StyleBoxLine" id="sep"]
-color = Color(0.420, 0.400, 0.357, 1)
-thickness = 2
-
 [sub_resource type="StyleBoxLine" id="vsep"]
-color = Color(0.420, 0.400, 0.357, 1)
+color = Color(0.42, 0.4, 0.357, 1)
 thickness = 2
 vertical = true
 
@@ -186,7 +220,7 @@ BeigePanel/base_type = &"PanelContainer"
 BeigePanel/styles/panel = SubResource("panel_beige")
 BoxContainer/constants/separation = 12
 Button/colors/font_color = Color(0.051, 0.047, 0.043, 1)
-Button/colors/font_disabled_color = Color(0.420, 0.400, 0.357, 0.6)
+Button/colors/font_disabled_color = Color(0.42, 0.4, 0.357, 0.6)
 Button/colors/font_focus_color = Color(0.051, 0.047, 0.043, 1)
 Button/colors/font_hover_color = Color(0.051, 0.047, 0.043, 1)
 Button/colors/font_hover_pressed_color = Color(0.925, 0.898, 0.835, 1)
@@ -198,7 +232,7 @@ Button/styles/hover_pressed = SubResource("btn_pressed")
 Button/styles/normal = SubResource("btn_normal")
 Button/styles/pressed = SubResource("btn_pressed")
 CaptionLabel/base_type = &"Label"
-CaptionLabel/colors/font_color = Color(0.420, 0.400, 0.357, 1)
+CaptionLabel/colors/font_color = Color(0.42, 0.4, 0.357, 1)
 CaptionLabel/colors/font_shadow_color = Color(0, 0, 0, 0)
 CaptionLabel/font_sizes/font_size = 32
 GridContainer/constants/h_separation = 8
@@ -206,6 +240,13 @@ GridContainer/constants/v_separation = 8
 HBoxContainer/constants/separation = 12
 HSeparator/constants/separation = 16
 HSeparator/styles/separator = SubResource("sep")
+HSlider/constants/center_grabber = 1
+HSlider/icons/grabber = SubResource("grabber")
+HSlider/icons/grabber_highlight = SubResource("grabber_hover")
+HSlider/icons/tick = SubResource("tick")
+HSlider/styles/grabber_area = SubResource("slider_fill")
+HSlider/styles/grabber_area_highlight = SubResource("slider_fill")
+HSlider/styles/slider = SubResource("slider_track")
 HeaderLabel/base_type = &"Label"
 HeaderLabel/colors/font_color = Color(0.051, 0.047, 0.043, 1)
 HeaderLabel/font_sizes/font_size = 96
@@ -217,7 +258,7 @@ Label/constants/shadow_offset_y = 0
 Label/constants/shadow_outline_size = 8
 LineEdit/colors/caret_color = Color(0.051, 0.047, 0.043, 1)
 LineEdit/colors/font_color = Color(0.051, 0.047, 0.043, 1)
-LineEdit/colors/font_placeholder_color = Color(0.420, 0.400, 0.357, 1)
+LineEdit/colors/font_placeholder_color = Color(0.42, 0.4, 0.357, 1)
 LineEdit/colors/font_selected_color = Color(0.925, 0.898, 0.835, 1)
 LineEdit/colors/selection_color = Color(0.051, 0.047, 0.043, 0.8)
 LineEdit/constants/caret_width = 12
@@ -231,6 +272,15 @@ ProgressBar/styles/background = SubResource("bar_bg")
 ProgressBar/styles/fill = SubResource("bar_fill")
 SlotPanel/base_type = &"PanelContainer"
 SlotPanel/styles/panel = SubResource("panel_slot")
+TabContainer/colors/font_hovered_color = Color(0.051, 0.047, 0.043, 1)
+TabContainer/colors/font_selected_color = Color(0.925, 0.898, 0.835, 1)
+TabContainer/colors/font_unselected_color = Color(0.42, 0.4, 0.357, 1)
+TabContainer/constants/side_margin = 0
+TabContainer/styles/panel = SubResource("tab_panel")
+TabContainer/styles/tab_focus = SubResource("focus")
+TabContainer/styles/tab_hovered = SubResource("btn_hover")
+TabContainer/styles/tab_selected = SubResource("btn_pressed")
+TabContainer/styles/tab_unselected = SubResource("btn_normal")
 TooltipLabel/colors/font_color = Color(0.051, 0.047, 0.043, 1)
 TooltipPanel/styles/panel = SubResource("tooltip")
 VBoxContainer/constants/separation = 12

@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cmepnq7pdcy3o"]
 
+[ext_resource type="Script" path="res://UI/audio_settings/audio_settings.gd" id="90_audio"]
 [ext_resource type="Script" uid="uid://cdtub6od8b4ox" path="res://player/player.gd" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://bxknucvncojfk" path="res://player/inventory.gd" id="2_g1dw6"]
 [ext_resource type="PackedScene" uid="uid://c5fcpueadqbab" path="res://storage/storage.tscn" id="2_rkbax"]
@@ -397,8 +398,20 @@ theme_override_font_sizes/font_size = 64
 text = "Menu"
 horizontal_alignment = 1
 
-[node name="ControlsGuide" parent="Menu/CenterContainer/PanelContainer/VBoxContainer" unique_id=420684927 instance=ExtResource("22_bjvpn")]
+[node name="TabContainer" type="TabContainer" parent="Menu/CenterContainer/PanelContainer/VBoxContainer" unique_id=144552500]
 layout_mode = 2
+use_hidden_tabs_for_min_size = true
+clip_tabs = false
+
+[node name="Controls" parent="Menu/CenterContainer/PanelContainer/VBoxContainer/TabContainer" unique_id=420684927 instance=ExtResource("22_bjvpn")]
+layout_mode = 2
+
+[node name="Label" parent="Menu/CenterContainer/PanelContainer/VBoxContainer/TabContainer/Controls" index="0"]
+visible = false
+
+[node name="Audio" type="VBoxContainer" parent="Menu/CenterContainer/PanelContainer/VBoxContainer/TabContainer"]
+layout_mode = 2
+script = ExtResource("90_audio")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Menu/CenterContainer/PanelContainer/VBoxContainer" unique_id=63675343]
 layout_mode = 2
@@ -412,21 +425,9 @@ text = "Resume"
 layout_mode = 2
 text = "Main Menu"
 
-[node name="TabBar" type="TabBar" parent="Menu/CenterContainer/PanelContainer/VBoxContainer" unique_id=1637323850]
-visible = false
-layout_mode = 2
-current_tab = 0
-clip_tabs = false
-tab_count = 2
-tab_0/title = "Controls"
-tab_1/title = "Options"
-
-[node name="TabContainer" type="TabContainer" parent="Menu/CenterContainer/PanelContainer/VBoxContainer" unique_id=144552500]
-visible = false
-layout_mode = 2
-clip_tabs = false
-
 [connection signal="text_changed" from="DialoguePanel/OEQContainer/OEQSlot/OEInput" to="DialoguePanel/StateMachine/WaitOEQ" method="_on_oe_input_text_changed"]
 [connection signal="pressed" from="DialoguePanel/OEQContainer/OEQSlot/OESubmitButton" to="DialoguePanel/StateMachine/WaitOEQ" method="_on_oe_submit_button_pressed"]
 [connection signal="pressed" from="Menu/CenterContainer/PanelContainer/VBoxContainer/VBoxContainer/ButtonResume" to="Menu" method="_on_button_resume_pressed"]
 [connection signal="pressed" from="Menu/CenterContainer/PanelContainer/VBoxContainer/VBoxContainer/ButtonMainMenu" to="Menu" method="_on_button_main_menu_pressed"]
+
+[editable path="Menu/CenterContainer/PanelContainer/VBoxContainer/TabContainer/Controls"]

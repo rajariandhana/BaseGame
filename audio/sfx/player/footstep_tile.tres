@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SoundData" format=3]
+
+[ext_resource type="Script" path="res://audio/sound_data.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://audio/sfx/player/footstep_tile_01.wav" id="2_s"]
+[ext_resource type="AudioStream" path="res://audio/sfx/player/footstep_tile_02.wav" id="3_s"]
+[ext_resource type="AudioStream" path="res://audio/sfx/player/footstep_tile_03.wav" id="4_s"]
+[ext_resource type="AudioStream" path="res://audio/sfx/player/footstep_tile_04.wav" id="5_s"]
+
+[resource]
+script = ExtResource("1_script")
+streams = Array[AudioStream]([ExtResource("2_s"), ExtResource("3_s"), ExtResource("4_s"), ExtResource("5_s")])
+volume_db = -6.0
+pitch_min = 0.9
+pitch_max = 1.1
+bus = &"World"
+max_distance = 20.0
+cooldown = 0.15

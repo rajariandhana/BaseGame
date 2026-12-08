@@ -8,6 +8,7 @@ const loading_scene: String = "res://UI/loading/loading.tscn"
 
 const level_0_scene: String ="res://levels/level_0/level_0.tscn"
 const apartment_unit_scene: String ="res://levels/apartment_unit/apartment_unit.tscn"
+const item_showcase_scene: String = "res://levels/item_showcase/item_showcase.tscn"
 
 func _ready() -> void:
 	pass

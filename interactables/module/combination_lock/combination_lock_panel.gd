@@ -56,6 +56,7 @@ func turn(_dial: StaticBody3D, index: int) -> void:
 	if unlocked:
 		return
 	digits[index] = (digits[index] + 1) % DIGITS
+	AudioManager.play_sfx(preload("res://audio/sfx/world/dial_tick.tres"))
 	module.state["digits"] = digits.duplicate()
 	# keep turning the same way, past 9 back to 0
 	var dial: StaticBody3D = dials[index]

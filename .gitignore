@@ -3,3 +3,11 @@
 /android/
 exports/
 .DS_Store
+
+# Archify diagrams
+.archify/
+
+ignore/
+
+# Developer tools (asset generators)
+tools/

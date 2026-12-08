@@ -12,8 +12,12 @@ var current_panel: ModulePanel
 func _ready() -> void:
 	close()
 
+const OPEN_SOUND: AudioStream = preload("res://audio/sfx/ui/open_panel.wav")
+const CLOSE_SOUND: AudioStream = preload("res://audio/sfx/ui/close_panel.wav")
+
 func begin(module: Module) -> void:
 	close()
+	AudioManager.play_sfx(OPEN_SOUND)
 	var panel: Node = module.panel_scene.instantiate()
 	if not panel is ModulePanel:
 		push_error(module.name, ": panel_scene root must extend ModulePanel")
@@ -38,6 +42,7 @@ func end() -> void:
 func close() -> void:
 	visible = false
 	if current_panel:
+		AudioManager.play_sfx(CLOSE_SOUND)
 		current_panel.teardown()
 		current_panel.queue_free()
 		current_panel = null
