@@ -8,3 +8,6 @@ exports/
 .archify/
 
 ignore/
+
+# Developer tools (asset generators)
+tools/
