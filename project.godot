@@ -22,6 +22,10 @@ boot_splash/use_filter=false
 boot_splash/image="uid://inhb26cbbjp7"
 config/icon="uid://cs0i1ds8ntby0"
 
+[audio]
+
+buses/default_bus_layout="res://audio/bus_layout.tres"
+
 [autoload]
 
 Utils="*res://utils.gd"
@@ -29,6 +33,7 @@ ItemDB="*res://items/item_db.gd"
 GameManager="*res://game_manager.gd"
 Scenes="*res://scenes.gd"
 DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
+AudioManager="*res://audio/audio_manager.gd"
 
 [debug]
 
